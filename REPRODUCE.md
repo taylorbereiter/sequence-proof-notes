@@ -4,6 +4,10 @@ Most Python checks use the standard library. From the repository root, run:
 
 ```sh
 python -B congruences/check_duchon.py
+python -B congruences/check_a376466.py
+python -B congruences/check_a376466_cartier.py
+python -B congruences/check_a376466_high_levels.py
+python -B congruences/check_a376466_ternary.py
 python -B congruences/check_exceptional.py
 python -B congruences/check_binomial_levels.py
 python -B congruences/check_a079489.py

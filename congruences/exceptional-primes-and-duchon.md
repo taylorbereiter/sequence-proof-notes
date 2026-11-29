@@ -4,6 +4,8 @@
 
 Roberto Blanco Gómez established the cubic towers at $p\ge5$ in A362732 and A362733, including the iterates, and explicitly left their ternary cases open. His earlier order-two transfer theorem applies at odd primes and treats A362724, A362725 and A362731 at $p\ge5$. We give the ternary proof for the multinomial family, treat the exceptional primes of the Apéry and Franel transforms, and prove an extra power in a pure-prime congruence for inputs supported on odd indices. [Cubic towers, Theorems 1–2 and Proposition 3](https://doi.org/10.5281/zenodo.23433600) · [Order-two transfer, Theorem A](https://doi.org/10.5281/zenodo.23430779)
 
+Sarvesh Kapre posted and obtained merged Lean proofs for the exceptional prime 3 earlier on November 29, 2026. They cover every positive iterate. The argument below is an independent derivation. [Earlier A362732 formal proof](https://github.com/lefttosolve2/open-math-agents/pull/56056) · [Earlier A362733 formal proof](https://github.com/lefttosolve2/open-math-agents/pull/54936)
+
 ## A362732 and A362733: the remaining prime 3
 
 Set $b_n=(3n)!/(n!)^3$, $E=\exp(\sum b_nx^n/n)$, and $U_s(N)=[x^N]E^{sN}$. The sources [A362732](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A362/A362732.seq) and [A362733](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A362/A362733.seq) identify the $i$-th iterate with $U_i(N)/i$. One can also derive this equality by iterating the usual Lagrange change of variables, as proved in Proposition 3 of Blanco Gómez's paper. The source's separate $p=3$ conjectures concern $i=1,2$. The proof here works for every $i$.
