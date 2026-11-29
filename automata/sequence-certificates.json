@@ -1,0 +1,13611 @@
+[
+ {
+  "id": "A264797",
+  "rule": 342,
+  "observation": "population",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   8,
+   24,
+   17,
+   53,
+   32,
+   96
+  ],
+  "source_terms_checked": 51,
+  "source_terms_sha256": "0645b74e73e8b31d807f6266c8af027d8dc12d33dd8c684883396bcea1e6e413",
+  "derived_gf": [
+   [
+    1,
+    5,
+    6,
+    14,
+    1,
+    5
+   ],
+   [
+    1,
+    0,
+    -2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     -2,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 8
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    6,
+    14,
+    1,
+    5
+   ],
+   [
+    1,
+    0,
+    -2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A269782",
+  "rule": 65,
+  "observation": "population",
+  "proof": "Square",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   1,
+   4,
+   5,
+   36,
+   9,
+   96,
+   17,
+   188
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "f36c85db356f4295aed1b1f8fbc7cc894967021659201bdfdcf8a5dd72a01df6",
+  "derived_gf": [
+   [
+    1,
+    4,
+    2,
+    24,
+    -3,
+    0,
+    4,
+    4,
+    -8,
+    0,
+    4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 9,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [
+     10
+    ],
+    "valid_from": 11
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    4,
+    2,
+    24,
+    -3,
+    0,
+    4,
+    4,
+    -8,
+    0,
+    4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(11-(-1)^n+4*(-1)^n*n-4*(-1+(-1)^n)*n^2)/2",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "8",
+         "12",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2*n+5",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2-2*n+6",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "8",
+         "12",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A269876",
+  "rule": 43,
+  "observation": "population",
+  "proof": "Square",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   5,
+   37,
+   13,
+   97,
+   25,
+   185
+  ],
+  "source_terms_checked": 50,
+  "source_terms_sha256": "eab11b585b09ac162e933634b7a913803f7332a250e448c0aba5a494f5432682",
+  "derived_gf": [
+   [
+    1,
+    5,
+    2,
+    22,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    2,
+    22,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(1+3*(-1)^n-2*(-3+(-1)^n)*n+(8-6*(-1)^n)*n^2)/4",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "2",
+         "2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "18",
+         "14"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(n^2+2*n+2)/2",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "2",
+         "2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(7*n^2+4*n-1)/2",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "18",
+         "14"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A269906",
+  "rule": 1,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   4,
+   1,
+   44,
+   1,
+   116,
+   1,
+   220
+  ],
+  "source_terms_checked": 59,
+  "source_terms_sha256": "ca3b0ff7cbeae708685bca45dee8b7057094fb80531b1914cccf2a6621db6986",
+  "derived_gf": [
+   [
+    1,
+    4,
+    -2,
+    32,
+    1,
+    -4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    4,
+    -2,
+    32,
+    1,
+    -4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-3+5*(-1)^n-4*(-1+(-1)^n)*n-4*(-1+(-1)^n)*n^2)/2",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "1",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n-4",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A269910",
+  "rule": 3,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   1,
+   45,
+   1,
+   117,
+   1,
+   221
+  ],
+  "source_terms_checked": 59,
+  "source_terms_sha256": "8e9e9e92b3e412e77c5d4f9fe83f36646f3c2c60d7845665c9967684403bcdf7",
+  "derived_gf": [
+   [
+    1,
+    5,
+    -2,
+    30,
+    1,
+    -3
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    -2,
+    30,
+    1,
+    -3
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-1+2*(-1)^n-2*(-1+(-1)^n)*n-2*(-1+(-1)^n)*n^2)",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "1",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n-3",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270006",
+  "rule": 5,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   8,
+   0,
+   49,
+   0,
+   121,
+   0,
+   225
+  ],
+  "source_terms_checked": 59,
+  "source_terms_sha256": "b1a0bce643f929e8e3d1dcb51906c12f8fb4ab8d485828773a174e516c5d0799",
+  "derived_gf": [
+   [
+    1,
+    8,
+    -3,
+    25,
+    3,
+    -2,
+    -1,
+    1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 8
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    -3,
+    25,
+    3,
+    -2,
+    -1,
+    1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(1-(-1)^n)*(2*n+1)^2/2",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "0",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(2*n+1)^2",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270008",
+  "rule": 5,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   1,
+   9,
+   9,
+   58,
+   58,
+   179,
+   179,
+   404
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "20e0b00ad01021687275d6b2f655c7b0c4526181fb3d4ceddfd5db94456d7a07",
+  "derived_gf": [
+   [
+    1,
+    8,
+    -3,
+    25,
+    3,
+    -2,
+    -1,
+    1
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    -3,
+    25,
+    3,
+    -2,
+    -1,
+    1
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(9-9*(-1)^n+(22-24*(-1)^n)*n-12*(-2+(-1)^n)*n^2+8*n^3)/12",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "-1/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+6*n^2-n)/6",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "-1/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+18*n^2+23*n+9)/6",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270010",
+  "rule": 7,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   9,
+   0,
+   49,
+   0,
+   121,
+   0,
+   225
+  ],
+  "source_terms_checked": 59,
+  "source_terms_sha256": "61e31e321ad70e72cd997fa32519b4a843324c3e76748fb8bb0df9005918d3d8",
+  "derived_gf": [
+   [
+    1,
+    9,
+    -3,
+    22,
+    3,
+    1,
+    -1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    9,
+    -3,
+    22,
+    3,
+    1,
+    -1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-1)*((-1+(-1)^n)*(1+2*n)^2)/2",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "0",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n+1",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270012",
+  "rule": 7,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   10,
+   10,
+   59,
+   59,
+   180,
+   180,
+   405
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "6827e4120905e480852c117389e8aff37acc627a0cb3bf9b985aa2e3b6a065cb",
+  "derived_gf": [
+   [
+    1,
+    9,
+    -3,
+    22,
+    3,
+    1,
+    -1
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    9,
+    -3,
+    22,
+    3,
+    1,
+    -1
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "1/4*(7-3*(-1)^n)+(11/6-2*(-1)^n)*n-(-2+(-1)^n)*n^2+(2*n^3)/3",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-1/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "10",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+6*n^2-n+6)/6",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-1/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+18*n^2+23*n+15)/6",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "10",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270013",
+  "rule": 7,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   8,
+   -9,
+   49,
+   -49,
+   121,
+   -121,
+   225,
+   -225
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "7b918110398a73a8c054196bf5cef0d8cbf442e41e5987c07a4fea3c7c949b15",
+  "derived_gf": [
+   [
+    8,
+    -1,
+    24,
+    2,
+    0,
+    -1
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    8,
+    -1,
+    24,
+    2,
+    0,
+    -1
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "4*n^2+12*n+9",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-4*n^2-4*n-1",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-9",
+         "-24",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270085",
+  "rule": 65,
+  "observation": "partial sum",
+  "proof": "Square",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   10,
+   46,
+   55,
+   151,
+   168,
+   356
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "41bf72a7e2ae59766b9e709f38331844e6976c26cf3d07505789ea3138d92dce",
+  "derived_gf": [
+   [
+    1,
+    4,
+    2,
+    24,
+    -3,
+    0,
+    4,
+    4,
+    -8,
+    0,
+    4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 9,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [
+     10
+    ],
+    "valid_from": 11
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    4,
+    2,
+    24,
+    -3,
+    0,
+    4,
+    4,
+    -8,
+    0,
+    4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "1/4*(-45+(-1)^n)+(35*n)/6-(-1+(-1)^n)*n^2+(2*n^3)/3",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-11",
+         "35/3",
+         "0",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-3",
+         "71/3",
+         "16",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+35*n-66)/6",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-11",
+         "35/3",
+         "0",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+12*n^2+35*n-69)/6",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-3",
+         "71/3",
+         "16",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270086",
+  "rule": 65,
+  "observation": "difference",
+  "proof": "Square",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   3,
+   1,
+   31,
+   -27,
+   87,
+   -79,
+   171,
+   -167
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "b981590d66e508718e941a3b7bd57180af8c719b4e3c12a923cc011f8d308dce",
+  "derived_gf": [
+   [
+    3,
+    4,
+    26,
+    -4,
+    -1,
+    4,
+    4,
+    -8,
+    0,
+    4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [
+     9
+    ],
+    "valid_from": 10
+   }
+  ],
+  "proposed_gf": [
+   [
+    3,
+    4,
+    26,
+    -4,
+    -1,
+    4,
+    4,
+    -8,
+    0,
+    4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "2+(-1)^n+4*n+4*(-1)^n*n^2",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "3",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-8",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n+3",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "3",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-4*n^2+4*n+1",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-8",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270089",
+  "rule": 73,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   10,
+   50,
+   50,
+   171,
+   171,
+   396
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "27baa254b5935a5e1d67c1a7207b99f3b7d1c0126fc0e4478b0ccd9c8418c6e4",
+  "derived_gf": [
+   [
+    1,
+    4,
+    2,
+    28,
+    -12,
+    13,
+    14,
+    -22,
+    -5,
+    9
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 10,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 10
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    4,
+    2,
+    28,
+    -12,
+    13,
+    14,
+    -22,
+    -5,
+    9
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-87-9*(-1)^n+(22-24*(-1)^n)*n-12*(-2+(-1)^n)*n^2+8*n^3)/12",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-8",
+         "-1/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+6*n^2-n-48)/6",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-8",
+         "-1/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+18*n^2+23*n-39)/6",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270090",
+  "rule": 73,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   3,
+   1,
+   35,
+   -40,
+   121,
+   -121,
+   225,
+   -225
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "49d7b4379169e1f8efb69930149a79b22066bfe76004539304c820d58c8178e7",
+  "derived_gf": [
+   [
+    3,
+    4,
+    30,
+    -13,
+    12,
+    14,
+    -22,
+    -5,
+    9
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 9,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 9
+   }
+  ],
+  "proposed_gf": [
+   [
+    3,
+    4,
+    30,
+    -13,
+    12,
+    14,
+    -22,
+    -5,
+    9
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "4+5*(-1)^n+(4+8*(-1)^n)*n+4*(-1)^n*n^2",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-9",
+         "-24",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+12*n+9",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-4*n^2-4*n-1",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-9",
+         "-24",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270129",
+  "rule": 89,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   4,
+   5,
+   44,
+   0,
+   121,
+   0,
+   225
+  ],
+  "source_terms_checked": 59,
+  "source_terms_sha256": "2d8cca48853efc042ed9ce21807e8bd2052a8357be7e9cbf58089c83ef6a4cb2",
+  "derived_gf": [
+   [
+    1,
+    4,
+    2,
+    32,
+    -12,
+    1,
+    14,
+    -10,
+    -5,
+    5
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 10,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 10
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    4,
+    2,
+    32,
+    -12,
+    1,
+    14,
+    -10,
+    -5,
+    5
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "-1/2*(-1+(-1)^n)*(1+2*n)^2",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "0",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n+1",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270131",
+  "rule": 89,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   10,
+   54,
+   54,
+   175,
+   175,
+   400
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "50567e9aa0d79c4381c4ba93fbfd091e4b774f9805d017b8953586ace36e0810",
+  "derived_gf": [
+   [
+    1,
+    4,
+    2,
+    32,
+    -12,
+    1,
+    14,
+    -10,
+    -5,
+    5
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 10,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 10
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    4,
+    2,
+    32,
+    -12,
+    1,
+    14,
+    -10,
+    -5,
+    5
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "1/12*(-39-9*(-1)^n+(22-24*(-1)^n)*n-12*(-2+(-1)^n)*n^2+8*n^3)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-4",
+         "-1/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+6*n^2-n-24)/6",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-4",
+         "-1/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+18*n^2+23*n-15)/6",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270164",
+  "rule": 107,
+  "observation": "population",
+  "proof": "Square",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   5,
+   41,
+   12,
+   109,
+   16,
+   197
+  ],
+  "source_terms_checked": 50,
+  "source_terms_sha256": "2717afffd96282ea7f73a30714970aecac4810b79dbfad1f3b25e287177c5ce0",
+  "derived_gf": [
+   [
+    1,
+    5,
+    2,
+    26,
+    0,
+    1,
+    -6,
+    -12,
+    23,
+    16,
+    -24,
+    -12,
+    8,
+    4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 14,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 14
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    2,
+    26,
+    0,
+    1,
+    -6,
+    -12,
+    23,
+    16,
+    -24,
+    -12,
+    8,
+    4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "1/4*(3-3*(-1)^n+(10-6*(-1)^n)*n+(8-6*(-1)^n)*n^2)",
+    "first": 8,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "2",
+         "2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "22",
+         "14"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(n^2+2*n)/2",
+    "first": 8,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "2",
+         "2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(7*n^2+8*n+3)/2",
+    "first": 8,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "22",
+         "14"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270166",
+  "rule": 107,
+  "observation": "partial sum",
+  "proof": "Square",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   6,
+   11,
+   52,
+   64,
+   173,
+   189,
+   386
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "19650907d6e6531540b655e896c466e0f74e15d1057535172a8f8871a54b5a8d",
+  "derived_gf": [
+   [
+    1,
+    5,
+    2,
+    26,
+    0,
+    1,
+    -6,
+    -12,
+    23,
+    16,
+    -24,
+    -12,
+    8,
+    4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 14,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 14
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    2,
+    26,
+    0,
+    1,
+    -6,
+    -12,
+    23,
+    16,
+    -24,
+    -12,
+    8,
+    4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "1/12*(-9*(23+(-1)^n)+(28-18*(-1)^n)*n-9*(-3+(-1)^n)*n^2+8*n^3)",
+    "first": 7,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-18",
+         "5/3",
+         "6",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-9",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+9*n^2+5*n-108)/6",
+    "first": 7,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-18",
+         "5/3",
+         "6",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+18*n^2+23*n-99)/6",
+    "first": 7,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-9",
+         "71/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270167",
+  "rule": 107,
+  "observation": "difference",
+  "proof": "Square",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   4,
+   0,
+   36,
+   -29,
+   97,
+   -93,
+   181,
+   -157
+  ],
+  "source_terms_checked": 44,
+  "source_terms_sha256": "e325e1028c57a86e02cf63c7f7bd987a33c386588c0244f7d5db4b6f518d2b3c",
+  "derived_gf": [
+   [
+    4,
+    4,
+    28,
+    -1,
+    0,
+    -6,
+    -12,
+    23,
+    16,
+    -24,
+    -12,
+    8,
+    4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 13,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 13
+   }
+  ],
+  "proposed_gf": [
+   [
+    4,
+    4,
+    28,
+    -1,
+    0,
+    -6,
+    -12,
+    23,
+    16,
+    -24,
+    -12,
+    8,
+    4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "9/2*(1+(-1)^n)+(4+6*(-1)^n)*n+3*(-1)^n*n^2",
+    "first": 8,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "20",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-5",
+         "-16",
+         "-12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "3*n^2+10*n+9",
+    "first": 8,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "20",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-3*n^2-2*n",
+    "first": 8,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-5",
+         "-16",
+         "-12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270454",
+  "rule": 163,
+  "observation": "population",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   9,
+   33,
+   25,
+   85,
+   49,
+   161
+  ],
+  "source_terms_checked": 49,
+  "source_terms_sha256": "0db7ac26e7d51f489cfeb7d07d1a436a7a08b7c33ca5d1aae48480e7ed36e417",
+  "derived_gf": [
+   [
+    1,
+    5,
+    6,
+    18,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    6,
+    18,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(1+(-1)^n+4*n-2*(-2+(-1)^n)*n^2)/2",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "4",
+         "4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "16",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "n^2+2*n+1",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "4",
+         "4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "3*n^2+2*n",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "16",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270455",
+  "rule": 163,
+  "observation": "partial sum",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   6,
+   15,
+   48,
+   73,
+   158,
+   207,
+   368
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "8873e75a7d30fd5a235bd61a50818e9c3364534af3235b5077eee04fc6fa1558",
+  "derived_gf": [
+   [
+    1,
+    5,
+    6,
+    18,
+    1,
+    1
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    6,
+    18,
+    1,
+    1
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(3*(3+(-1)^n)+(22-6*(-1)^n)*n-6*(-4+(-1)^n)*n^2+8*n^3)/12",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "8/3",
+         "6",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "56/3",
+         "18",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+9*n^2+8*n+6)/6",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "8/3",
+         "6",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+15*n^2+14*n+3)/6",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "56/3",
+         "18",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270456",
+  "rule": 163,
+  "observation": "difference",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   4,
+   4,
+   24,
+   -8,
+   60,
+   -36,
+   112,
+   -80
+  ],
+  "source_terms_checked": 45,
+  "source_terms_sha256": "00d0a452fe2f84880301d7e03cc8ae2aa5b52d4ab4878c80c563d8d49de3344e",
+  "derived_gf": [
+   [
+    4,
+    8,
+    20
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    4,
+    8,
+    20
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "2*((1+n)*(2+(-1)^n*n))",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "12",
+         "8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "-4",
+         "-8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2*n^2+6*n+4",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "12",
+         "8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-2*n^2+2*n+4",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "-4",
+         "-8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270681",
+  "rule": 190,
+  "observation": "population",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   12,
+   24,
+   32,
+   52,
+   60,
+   88
+  ],
+  "source_terms_checked": 50,
+  "source_terms_sha256": "ce4c3ff6b4e2a3697febe2deb625da16612fef48000ddcadcdb18ff521a0d2ed",
+  "derived_gf": [
+   [
+    1,
+    4,
+    5,
+    4,
+    -5,
+    0,
+    -1
+   ],
+   [
+    1,
+    -1,
+    -2,
+    2,
+    1,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     1,
+     2,
+     -2,
+     -1,
+     1
+    ],
+    "exceptions": [
+     6
+    ],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    4,
+    5,
+    4,
+    -5,
+    0,
+    -1
+   ],
+   [
+    1,
+    -1,
+    -2,
+    2,
+    1,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "3/2*(-1+(-1)^n)-(-5+(-1)^n)*n+n^2",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "8",
+         "4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "16",
+         "4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "n^2+4*n",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "8",
+         "4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "n^2+6*n-3",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "16",
+         "4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270683",
+  "rule": 190,
+  "observation": "partial sum",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   6,
+   18,
+   42,
+   74,
+   126,
+   186,
+   274
+  ],
+  "source_terms_checked": 44,
+  "source_terms_sha256": "b4d06c2d637d5f0ab78707253dca01d270b21e60f58e8f070f5bbe9a2dd8635d",
+  "derived_gf": [
+   [
+    1,
+    4,
+    5,
+    4,
+    -5,
+    0,
+    -1
+   ],
+   [
+    1,
+    -2,
+    -1,
+    4,
+    -1,
+    -2,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     2,
+     1,
+     -4,
+     1,
+     2,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    4,
+    5,
+    4,
+    -5,
+    0,
+    -1
+   ],
+   [
+    1,
+    -2,
+    -1,
+    4,
+    -1,
+    -2,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(9+3*(-1)^n+7*n-3*(-1)^n*n+18*n^2+2*n^3)/6",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "2",
+         "4/3",
+         "12",
+         "8/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "52/3",
+         "16",
+         "8/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(n^3+9*n^2+2*n+6)/3",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "2",
+         "4/3",
+         "12",
+         "8/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(n^3+9*n^2+5*n+3)/3",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "52/3",
+         "16",
+         "8/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270684",
+  "rule": 190,
+  "observation": "difference",
+  "proof": "Radial",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   4,
+   7,
+   12,
+   8,
+   20,
+   8,
+   28,
+   8
+  ],
+  "source_terms_checked": 68,
+  "source_terms_sha256": "0514840baa3ae4068d0618e26c7bdd398f42cf0dd91fcb1e15f1a9c6b747904d",
+  "derived_gf": [
+   [
+    4,
+    7,
+    4,
+    -6,
+    0,
+    -1
+   ],
+   [
+    1,
+    0,
+    -2,
+    0,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 4,
+    "weights": [
+     0,
+     2,
+     0,
+     -1
+    ],
+    "exceptions": [
+     5
+    ],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    4,
+    7,
+    4,
+    -6,
+    0,
+    -1
+   ],
+   [
+    1,
+    0,
+    -2,
+    0,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "2*(3-(-1)^n+n+(-1)^n*n)",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n+4",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "8",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270934",
+  "rule": 221,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   8,
+   4,
+   44,
+   9,
+   116,
+   9,
+   220
+  ],
+  "source_terms_checked": 59,
+  "source_terms_sha256": "df262a4d9d6a793d5b9a5fb29f37354245a13a90936a9e595ffd886765560eb4",
+  "derived_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    0,
+    8,
+    -7,
+    -4,
+    5
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 9,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 9
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    0,
+    8,
+    -7,
+    -4,
+    5
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(5+13*(-1)^n-4*(-1+(-1)^n)*n-4*(-1+(-1)^n)*n^2)/2",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "9",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n-4",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270936",
+  "rule": 221,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   9,
+   13,
+   57,
+   66,
+   182,
+   191,
+   411
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "6861513a73e8070a21cac851aebf155d2bb68f3faf06c1bbe287c355ba3c0086",
+  "derived_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    0,
+    8,
+    -7,
+    -4,
+    5
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 9,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 9
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    0,
+    8,
+    -7,
+    -4,
+    5
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(33*(-1+(-1)^n)+(46-24*(-1)^n)*n-12*(-2+(-1)^n)*n^2+8*n^3)/12",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "11/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "83/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+6*n^2+11*n)/6",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "11/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+18*n^2+35*n-33)/6",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "83/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A270937",
+  "rule": 221,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   7,
+   -4,
+   40,
+   -35,
+   107,
+   -107,
+   211,
+   -211
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "d2e26c3527aa6b5457e778ccd64c67dd55f83e3730849dfa23ac61a52184ac00",
+  "derived_gf": [
+   [
+    7,
+    3,
+    22,
+    -1,
+    7,
+    -7,
+    -4,
+    5
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 8
+   }
+  ],
+  "proposed_gf": [
+   [
+    7,
+    3,
+    22,
+    -1,
+    7,
+    -7,
+    -4,
+    5
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "4-9*(-1)^n+(4+8*(-1)^n)*n+4*(-1)^n*n^2",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-5",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "-24",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+12*n-5",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-5",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-4*n^2-4*n+13",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "-24",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A271004",
+  "rule": 245,
+  "observation": "population",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   1,
+   8,
+   4,
+   44,
+   13,
+   112,
+   25,
+   208
+  ],
+  "source_terms_checked": 51,
+  "source_terms_sha256": "9a2965c8f936bf4a5fb25f1fc4b9435b267cd17463d57e8d3a9063ad6a0ac00f",
+  "derived_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    4,
+    4,
+    -3,
+    -4,
+    -3,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 10,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [
+     11
+    ],
+    "valid_from": 12
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    4,
+    4,
+    -3,
+    -4,
+    -3,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-13-9*(-1)^n+4*(2+(-1)^n)*n-4*(-1+(-1)^n)*n^2)/2",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-11",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "20",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "6*n-11",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-11",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+2*n-2",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "20",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A271006",
+  "rule": 245,
+  "observation": "partial sum",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   1,
+   9,
+   13,
+   57,
+   70,
+   182,
+   207,
+   415
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "72524eab87c62c126d164eb2cbff84f572eeb645cc9e0bd4334ea4e8ee656bc4",
+  "derived_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    4,
+    4,
+    -3,
+    -4,
+    -3,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 10,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [
+     11
+    ],
+    "valid_from": 12
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    4,
+    4,
+    -3,
+    -4,
+    -3,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "1/4*(71-7*(-1)^n)-(25*n)/6-(-3+(-1)^n)*n^2+(2*n^3)/3",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "16",
+         "-25/3",
+         "8",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "20",
+         "35/3",
+         "24",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+12*n^2-25*n+96)/6",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "16",
+         "-25/3",
+         "8",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+24*n^2-25*n+117)/6",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "20",
+         "35/3",
+         "24",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A271007",
+  "rule": 245,
+  "observation": "difference",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   7,
+   -4,
+   40,
+   -31,
+   99,
+   -87,
+   183,
+   -171
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "8aff0166d56b1fb7ad0c343730736a2c7f480d4ccaa6d3688b8113ccba7d05d2",
+  "derived_gf": [
+   [
+    7,
+    3,
+    22,
+    3,
+    3,
+    -3,
+    -4,
+    -3,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 9,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [
+     10
+    ],
+    "valid_from": 11
+   }
+  ],
+  "proposed_gf": [
+   [
+    7,
+    3,
+    22,
+    3,
+    3,
+    -3,
+    -4,
+    -3,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "6+9*(-1)^n+4*n+4*(-1)^n*n^2",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "15",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-3",
+         "-8",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n+15",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "15",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-4*n^2+4*n-3",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-3",
+         "-8",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A271051",
+  "rule": 253,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   8,
+   4,
+   44,
+   13,
+   116,
+   13,
+   220
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "64ebc3397b4e09de8bae68f3c7cc663487ccda3d5b8eb59a640c6239f5bdce3b",
+  "derived_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    4,
+    8,
+    -15,
+    -4,
+    9
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    1,
+    20,
+    4,
+    8,
+    -15,
+    -4,
+    9
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 9,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 9
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "13",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "13"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*(n^2 + n - 1)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A271053",
+  "rule": 253,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   7,
+   -4,
+   40,
+   -31,
+   103,
+   -103,
+   207,
+   -207
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "a1b2dee898aaf2982bd2be4b34cf391e6d5ae24875032b33a3d2539d4413077c",
+  "derived_gf": [
+   [
+    7,
+    3,
+    22,
+    3,
+    7,
+    -15,
+    -4,
+    9
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf": [
+   [
+    7,
+    3,
+    22,
+    3,
+    7,
+    -15,
+    -4,
+    9
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 8
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "4*n^2 + 12*n - 9",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-4*n^2 - 4*n + 17",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "-24",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A271060",
+  "rule": 261,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   8,
+   1,
+   48,
+   1,
+   120,
+   1,
+   224
+  ],
+  "source_terms_checked": 59,
+  "source_terms_sha256": "5b2de14693a48cfe0758e78cdc99a6cc24f493741728f28ec86680272a96bd38",
+  "derived_gf": [
+   [
+    1,
+    8,
+    -2,
+    24,
+    1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    -2,
+    24,
+    1
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A271091",
+  "rule": 275,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   5,
+   40,
+   5,
+   112,
+   5,
+   216
+  ],
+  "source_terms_checked": 59,
+  "source_terms_sha256": "98a03693311a080118d664a75eecdccdc865f3d274e07f0484ec1794db3b9a6e",
+  "derived_gf": [
+   [
+    1,
+    5,
+    2,
+    25,
+    -7,
+    7,
+    4,
+    -5
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 8
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    2,
+    25,
+    -7,
+    7,
+    4,
+    -5
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-3+13*(-1)^n-4*(-1+(-1)^n)*n-4*(-1+(-1)^n)*n^2)/2",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "5"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "5",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "5"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n-8",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A271093",
+  "rule": 275,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   6,
+   11,
+   51,
+   56,
+   168,
+   173,
+   389
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "b60eba548301ba9150b1b195db2e6619224759f575fe24e8a7f2c64e5653dbfd",
+  "derived_gf": [
+   [
+    1,
+    5,
+    2,
+    25,
+    -7,
+    7,
+    4,
+    -5
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 8
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    2,
+    25,
+    -7,
+    7,
+    4,
+    -5
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(39+33*(-1)^n-2*(1+12*(-1)^n)*n-12*(-2+(-1)^n)*n^2+8*n^3)/12",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "-13/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "59/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+6*n^2-13*n+36)/6",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "-13/3",
+         "4",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+18*n^2+11*n+3)/6",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "59/3",
+         "20",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A271094",
+  "rule": 275,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   4,
+   0,
+   35,
+   -35,
+   107,
+   -107,
+   211,
+   -211
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "c7dffe0689b04930a19891a6257bf77c6e35cf36ebb475e3e430f53d2f2050a8",
+  "derived_gf": [
+   [
+    4,
+    4,
+    27,
+    -8,
+    6,
+    4,
+    -5
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    4,
+    4,
+    27,
+    -8,
+    6,
+    4,
+    -5
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "4-9*(-1)^n+(4+8*(-1)^n)*n+4*(-1)^n*n^2",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-5",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "-24",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+12*n-5",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-5",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-4*n^2-4*n+13",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "-24",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A271256",
+  "rule": 323,
+  "observation": "difference",
+  "proof": "Square",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   4,
+   0,
+   31,
+   -27,
+   87,
+   -79,
+   171,
+   -167
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "53633a244fe1b99437f98990aa87b3f56799b5fc0f4797d62afedada34ef55cb",
+  "derived_gf": [
+   [
+    4,
+    4,
+    23,
+    -4,
+    2,
+    4,
+    3,
+    -8,
+    0,
+    4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [
+     9
+    ],
+    "valid_from": 10
+   }
+  ],
+  "proposed_gf": [
+   [
+    4,
+    4,
+    23,
+    -4,
+    2,
+    4,
+    3,
+    -8,
+    0,
+    4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "2+(-1)^n+4*n+4*(-1)^n*n^2",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "3",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-8",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n+3",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "3",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-4*n^2+4*n+1",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-8",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A272007",
+  "rule": 413,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   8,
+   5,
+   48,
+   5,
+   120,
+   5,
+   224
+  ],
+  "source_terms_checked": 59,
+  "source_terms_sha256": "dc30eef0a000a746c0686502cc7da741d5f9cb5c639b332fbea4d4f8443ec604",
+  "derived_gf": [
+   [
+    1,
+    8,
+    2,
+    24,
+    -7,
+    0,
+    4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    2,
+    24,
+    -7,
+    0,
+    4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A272009",
+  "rule": 413,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   9,
+   14,
+   62,
+   67,
+   187,
+   192,
+   416
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "993052dc2bb9ff02addd0d5373ad804a08a16d99db9d000c64caf2deaebddd4c",
+  "derived_gf": [
+   [
+    1,
+    8,
+    2,
+    24,
+    -7,
+    0,
+    4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    2,
+    24,
+    -7,
+    0,
+    4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A272010",
+  "rule": 413,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   7,
+   -3,
+   43,
+   -43,
+   115,
+   -115,
+   219,
+   -219
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "550ac9badb6f0c564af85c71d9c0ba08248cc37e69ccab69cc4d787b0c05830b",
+  "derived_gf": [
+   [
+    7,
+    4,
+    26,
+    -8,
+    -1,
+    4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "equals_after_zero": {
+   "rule": 1,
+   "observation": "difference",
+   "id": "A269909"
+  }
+ },
+ {
+  "id": "A272564",
+  "rule": 501,
+  "observation": "population",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   1,
+   8,
+   5,
+   44,
+   13,
+   112,
+   25,
+   208
+  ],
+  "source_terms_checked": 51,
+  "source_terms_sha256": "1f4df610466dd8fa2009e41aaff2504970052c07ffb6eed44b7b04a2dc748751",
+  "derived_gf": [
+   [
+    1,
+    8,
+    2,
+    20,
+    1,
+    4,
+    0,
+    -4,
+    -4,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     0,
+     3,
+     0,
+     -3,
+     0,
+     1
+    ],
+    "exceptions": [
+     7,
+     8,
+     9,
+     11
+    ],
+    "valid_from": 12
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    2,
+    20,
+    1,
+    4,
+    0,
+    -4,
+    -4,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    0,
+    -3,
+    0,
+    3,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-13-9*(-1)^n+4*(2+(-1)^n)*n-4*(-1+(-1)^n)*n^2)/2",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-11",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "20",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "6*n-11",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-11",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+2*n-2",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "20",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A272566",
+  "rule": 501,
+  "observation": "partial sum",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   1,
+   9,
+   14,
+   58,
+   71,
+   183,
+   208,
+   416
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "558458d8d79aaee5b782b33c34ee5683b16872966832507dfb8f123f62dfccc1",
+  "derived_gf": [
+   [
+    1,
+    8,
+    2,
+    20,
+    1,
+    4,
+    0,
+    -4,
+    -4,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 10,
+    "weights": [
+     1,
+     3,
+     -3,
+     -3,
+     3,
+     1,
+     -1
+    ],
+    "exceptions": [
+     11
+    ],
+    "valid_from": 12
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    2,
+    20,
+    1,
+    4,
+    0,
+    -4,
+    -4,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    -1,
+    -3,
+    3,
+    3,
+    -3,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "1/4*(75-7*(-1)^n)-(25*n)/6-(-3+(-1)^n)*n^2+(2*n^3)/3",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "17",
+         "-25/3",
+         "8",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "21",
+         "35/3",
+         "24",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+12*n^2-25*n+102)/6",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "17",
+         "-25/3",
+         "8",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(4*n^3+24*n^2-25*n+123)/6",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "21",
+         "35/3",
+         "24",
+         "16/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A272567",
+  "rule": 501,
+  "observation": "difference",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   7,
+   -3,
+   39,
+   -31,
+   99,
+   -87,
+   183,
+   -171
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "b5d17723ce1e5d654993b05c5f45e024fcce2d186eebadea82cde359aca0d554",
+  "derived_gf": [
+   [
+    7,
+    4,
+    22,
+    0,
+    3,
+    0,
+    -4,
+    -4,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     -1,
+     2,
+     2,
+     -1,
+     -1
+    ],
+    "exceptions": [
+     6,
+     7,
+     8,
+     10
+    ],
+    "valid_from": 11
+   }
+  ],
+  "proposed_gf": [
+   [
+    7,
+    4,
+    22,
+    0,
+    3,
+    0,
+    -4,
+    -4,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    1,
+    -2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "6+9*(-1)^n+4*n+4*(-1)^n*n^2",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "15",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-3",
+         "-8",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n+15",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "15",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "-4*n^2+4*n-3",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-3",
+         "-8",
+         "-16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273144",
+  "rule": 597,
+  "observation": "population",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   8,
+   20,
+   41,
+   57,
+   104,
+   116,
+   193
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "b19f3acefe08e02df8986ca8589b0825440d1537c2e1bebfdc4c52d917f55779",
+  "derived_gf": [
+   [
+    1,
+    8,
+    18,
+    25,
+    17,
+    22,
+    4,
+    1
+   ],
+   [
+    1,
+    0,
+    -2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     -2,
+     0,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 8
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    8,
+    18,
+    25,
+    17,
+    22,
+    4,
+    1
+   ],
+   [
+    1,
+    0,
+    -2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A273147",
+  "rule": 597,
+  "observation": "difference",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   7,
+   12,
+   21,
+   16,
+   47,
+   12,
+   77,
+   0
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "82a340175703ee3075239d4a8862b29c2c891f5fbb609b261275395b96adabcf",
+  "derived_gf": [
+   [
+    7,
+    19,
+    26,
+    18,
+    23,
+    3
+   ],
+   [
+    1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    7,
+    19,
+    26,
+    18,
+    23,
+    3
+   ],
+   [
+    1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A273309",
+  "rule": 641,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   1,
+   4,
+   17,
+   40,
+   73,
+   112,
+   161,
+   216
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "ddf94efc052cf6a7e47b2f06eb66433e126a9705f7ef88d015f72c354fd477c7",
+  "derived_gf": [
+   [
+    1,
+    2,
+    9,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    -2,
+    0,
+    2,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 4,
+    "weights": [
+     2,
+     0,
+     -2,
+     1
+    ],
+    "exceptions": [
+     5
+    ],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    9,
+    8,
+    0,
+    -4
+   ],
+   [
+    1,
+    -2,
+    0,
+    2,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-15+(-1)^n+8*n+8*n^2)/2",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-7",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n-7",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-7",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n-8",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273312",
+  "rule": 641,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "initial_terms": [
+   3,
+   13,
+   23,
+   33,
+   39,
+   49,
+   55,
+   65
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "2fbd2828667ddd631a60db8db9df74e3692e21b55f4108c3e5f06d025a3513c9",
+  "derived_gf": [
+   [
+    3,
+    10,
+    7,
+    0,
+    -4
+   ],
+   [
+    1,
+    -1,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 3,
+    "weights": [
+     1,
+     1,
+     -1
+    ],
+    "exceptions": [
+     4
+    ],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    3,
+    10,
+    7,
+    0,
+    -4
+   ],
+   [
+    1,
+    -1,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "8-(-1)^n+8*n",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "7",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "17",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "8*n+7",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "7",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "8*n+9",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "17",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273316",
+  "rule": 645,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   9,
+   33,
+   81,
+   161,
+   281,
+   449,
+   673
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "fa0059129085ec66f030690cbacbfe30d663a9350eaedf237ccad057d918243f",
+  "derived_gf": [
+   [
+    1,
+    5,
+    3,
+    -1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 4,
+    "weights": [
+     4,
+     -6,
+     4,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 4
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    3,
+    -1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(4*n^3+12*n^2+8*n+3)/3",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "16/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "88/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273334",
+  "rule": 657,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   4,
+   17,
+   48,
+   80,
+   120,
+   168,
+   224
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "9a2d444f1c1ad18d3461bfc4f5a5378f7acc2efc6dfa4a17f187783520657b4d",
+  "derived_gf": [
+   [
+    1,
+    1,
+    8,
+    8,
+    -17,
+    7
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     3,
+     -3,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    8,
+    8,
+    -17,
+    7
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "4*n*(1+n)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "8",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273336",
+  "rule": 657,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   22,
+   70,
+   150,
+   270,
+   438,
+   662
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "6595e72701e4c4f7861fca41e3c34623c4d90c5773076b994558e465d1843afd",
+  "derived_gf": [
+   [
+    1,
+    1,
+    8,
+    8,
+    -17,
+    7
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     4,
+     -6,
+     4,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    8,
+    8,
+    -17,
+    7
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "2/3*(2*n^3+6*n^2+4*n-15)",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-10",
+         "16/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-2",
+         "88/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273337",
+  "rule": 657,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   3,
+   13,
+   31,
+   32,
+   40,
+   48,
+   56,
+   64
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "e29528f668641bb879ec0b3c51fb60f62940e6e0bcc00956ede924bc24abb489",
+  "derived_gf": [
+   [
+    3,
+    7,
+    8,
+    -17,
+    7
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     2,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    3,
+    7,
+    8,
+    -17,
+    7
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "8*(1+n)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "16",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273384",
+  "rule": 659,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   17,
+   49,
+   81,
+   121,
+   169,
+   225
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "62f724775eb3f6cdc5ad9b00ac0f329a637b83adff78c7b3053fb1136b5d4d56",
+  "derived_gf": [
+   [
+    1,
+    2,
+    5,
+    12,
+    -20,
+    8
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     3,
+     -3,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    5,
+    12,
+    -20,
+    8
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(1+2*n)^2",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273386",
+  "rule": 659,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   6,
+   23,
+   72,
+   153,
+   274,
+   443,
+   668
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "982f1a141620f470e0b205f74b189036257a59bb8c38d69c50aa5235a2d6614c",
+  "derived_gf": [
+   [
+    1,
+    2,
+    5,
+    12,
+    -20,
+    8
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     4,
+     -6,
+     4,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    5,
+    12,
+    -20,
+    8
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(11*n)/3+4*n^2+(4*n^3)/3-11",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-11",
+         "22/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-2",
+         "94/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273387",
+  "rule": 659,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   4,
+   12,
+   32,
+   32,
+   40,
+   48,
+   56,
+   64
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "4c4cb7d76133c806223944fbeb94a406b3a05899ae20a124798e2e05e76b25a3",
+  "derived_gf": [
+   [
+    4,
+    4,
+    12,
+    -20,
+    8
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     2,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    4,
+    4,
+    12,
+    -20,
+    8
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "8*(1+n)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "16",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273405",
+  "rule": 673,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   4,
+   21,
+   44,
+   77,
+   116,
+   165,
+   220
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "1727bd4e6c08219c9cfd4bcf77b821d3c14530ec2f70426bf899851e8970efcd",
+  "derived_gf": [
+   [
+    1,
+    2,
+    13,
+    4,
+    -4
+   ],
+   [
+    1,
+    -2,
+    0,
+    2,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     2,
+     0,
+     -2,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    13,
+    4,
+    -4
+   ],
+   [
+    1,
+    -2,
+    0,
+    2,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "((-1)^n+8*n+8*n^2-7)/2",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-3",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n-3",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-3",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*(n^2+n-1)",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "4",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273406",
+  "rule": 673,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   26,
+   70,
+   147,
+   263,
+   428,
+   648
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "e09c4225c3cbb5d046a58b92bbaf6281e800f9f2aa08c7027a1e046defb338e1",
+  "derived_gf": [
+   [
+    1,
+    2,
+    13,
+    4,
+    -4
+   ],
+   [
+    1,
+    -3,
+    2,
+    2,
+    -3,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     3,
+     -2,
+     -2,
+     3,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    13,
+    4,
+    -4
+   ],
+   [
+    1,
+    -3,
+    2,
+    2,
+    -3,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(9+3*(-1)^n-10*n+48*n^2+16*n^3)/12",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-5/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "67/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(8*n^3+24*n^2-5*n+6)/6",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-5/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(8*n^3+24*n^2-5*n+3)/6",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "67/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273408",
+  "rule": 675,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   6,
+   27,
+   72,
+   149,
+   266,
+   431,
+   652
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "47717228e19f58c3f505f97a44f4d987ff9a46c443711b9395ae118b0dd0f390",
+  "derived_gf": [
+   [
+    1,
+    2,
+    9,
+    -4
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 4,
+    "weights": [
+     4,
+     -6,
+     4,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 4
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    9,
+    -4
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(4*n^3+12*n^2-n+3)/3",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-2/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "70/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273417",
+  "rule": 705,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   4,
+   21,
+   41,
+   72,
+   113,
+   160,
+   217
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "d17ff389b55d026af905f6672f9bc9ed1866b2573c0258e89c8eb7c6e1661d58",
+  "derived_gf": [
+   [
+    1,
+    2,
+    13,
+    1,
+    -3,
+    7,
+    -5
+   ],
+   [
+    1,
+    -2,
+    0,
+    2,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     2,
+     0,
+     -2,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    13,
+    1,
+    -3,
+    7,
+    -5
+   ],
+   [
+    1,
+    -2,
+    0,
+    2,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-15-(-1)^n+8*n+8*n^2)/2",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-8",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*(n^2+n-2)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-8",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n-7",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273419",
+  "rule": 705,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   26,
+   67,
+   139,
+   252,
+   412,
+   629
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "cc79748504a89e1d6a7dea19e9f7010cd7f83aa32f86831566da2dc1b056d51c",
+  "derived_gf": [
+   [
+    1,
+    2,
+    13,
+    1,
+    -3,
+    7,
+    -5
+   ],
+   [
+    1,
+    -3,
+    2,
+    2,
+    -3,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     3,
+     -2,
+     -2,
+     3,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    13,
+    1,
+    -3,
+    7,
+    -5
+   ],
+   [
+    1,
+    -3,
+    2,
+    2,
+    -3,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(111-3*(-1)^n-58*n+48*n^2+16*n^3)/12",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "-29/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "10",
+         "43/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(8*n^3+24*n^2-29*n+54)/6",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "-29/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(8*n^3+24*n^2-29*n+57)/6",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "10",
+         "43/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273420",
+  "rule": 705,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   3,
+   17,
+   20,
+   31,
+   41,
+   47,
+   57,
+   63
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "6d0676e019f5b533737d6f699fb3648100f16a3e236b1d51079592810085c85a",
+  "derived_gf": [
+   [
+    3,
+    14,
+    0,
+    -3,
+    7,
+    -5
+   ],
+   [
+    1,
+    -1,
+    -1,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     1,
+     1,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    3,
+    14,
+    0,
+    -3,
+    7,
+    -5
+   ],
+   [
+    1,
+    -1,
+    -1,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "8+(-1)^n+8*n",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "15",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "8*n+9",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "8*n+7",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "15",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273443",
+  "rule": 721,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   4,
+   21,
+   41,
+   80,
+   120,
+   168,
+   224
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "1b884a6602db7fdebb5e6be58287c36080002f7185b9ad10e4c64035327c7eeb",
+  "derived_gf": [
+   [
+    1,
+    1,
+    12,
+    -11,
+    16,
+    -18,
+    7
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     3,
+     -3,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    12,
+    -11,
+    16,
+    -18,
+    7
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "4*n*(1+n)",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "8",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273481",
+  "rule": 737,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   3,
+   21,
+   24,
+   32,
+   40,
+   48,
+   56,
+   64
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "b3eb0558314268be709db9094379758f47f33924fd9024e41d58138b6b6842bf",
+  "derived_gf": [
+   [
+    3,
+    15,
+    -15,
+    5
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 4,
+    "weights": [
+     2,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 4
+   }
+  ],
+  "proposed_gf": [
+   [
+    3,
+    15,
+    -15,
+    5
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A273675",
+  "rule": 833,
+  "observation": "population",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   4,
+   17,
+   33,
+   56,
+   85,
+   120,
+   161
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "3574695009f3cbba620379336435d07f1bc158ad1e57a0650badb1fdc4f1cb97",
+  "derived_gf": [
+   [
+    1,
+    1,
+    8,
+    -7,
+    4,
+    -1
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     3,
+     -3,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    8,
+    -7,
+    4,
+    -1
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "n*(2+3*n)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "4",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "16",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273677",
+  "rule": 833,
+  "observation": "partial sum",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   22,
+   55,
+   111,
+   196,
+   316,
+   477
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "b6b0546f25a71da4ac4f11db6cb12074e0aa9b3eab0ddf9b84ff667871ffd520",
+  "derived_gf": [
+   [
+    1,
+    1,
+    8,
+    -7,
+    4,
+    -1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     4,
+     -6,
+     4,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    8,
+    -7,
+    4,
+    -1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(2*n^3+5*n^2+3*n+2)/2",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "3",
+         "10",
+         "8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "19",
+         "22",
+         "8"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273678",
+  "rule": 833,
+  "observation": "difference",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   3,
+   13,
+   16,
+   23,
+   29,
+   35,
+   41,
+   47
+  ],
+  "source_terms_checked": 55,
+  "source_terms_sha256": "a6aa1ee72d8baff03905fb0c4ee0b65a038e4e2abad26b35ccd0b001febc881b",
+  "derived_gf": [
+   [
+    3,
+    7,
+    -7,
+    4,
+    -1
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     2,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    3,
+    7,
+    -7,
+    4,
+    -1
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "5+6*n",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "11",
+         "12"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273743",
+  "rule": 901,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   8,
+   25,
+   49,
+   81,
+   121,
+   169,
+   225
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "c7160fe3eb1e5c8bfb1be6f3854c7e598b754aedd304a9f5ccd1ae6e82f6663a",
+  "derived_gf": [
+   [
+    1,
+    5,
+    4,
+    -3,
+    1
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     3,
+     -3,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    4,
+    -3,
+    1
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A273744",
+  "rule": 901,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   9,
+   34,
+   83,
+   164,
+   285,
+   454,
+   679
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "f457d6b96cad99910797bf8de615e0d7f40291429f272290b1e592efbd69e6a2",
+  "derived_gf": [
+   [
+    1,
+    5,
+    4,
+    -3,
+    1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     4,
+     -6,
+     4,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    5,
+    4,
+    -3,
+    1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "n*(11+12*n+4*n^2)/3",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "22/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "94/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273745",
+  "rule": 901,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   7,
+   17,
+   24,
+   32,
+   40,
+   48,
+   56,
+   64
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "af093bfffb9eff7c8ea0864ef89a9d90d42e756f693dc3bc6779a21dbaf9f274",
+  "derived_gf": [
+   [
+    7,
+    3,
+    -3,
+    1
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 4,
+    "weights": [
+     2,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 4
+   }
+  ],
+  "proposed_gf": [
+   [
+    7,
+    3,
+    -3,
+    1
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A273768",
+  "rule": 913,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   22,
+   70,
+   151,
+   272,
+   441,
+   666
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "14a1201499c032b6f5148130d10e654b344b1bea64448e9a93c1788403e1e61f",
+  "derived_gf": [
+   [
+    1,
+    1,
+    8,
+    8,
+    -16,
+    5,
+    1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     4,
+     -6,
+     4,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    8,
+    8,
+    -16,
+    5,
+    1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(4*n^3+12*n^2+11*n-39)/3",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-13",
+         "22/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-4",
+         "94/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273769",
+  "rule": 913,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   3,
+   13,
+   31,
+   33,
+   40,
+   48,
+   56,
+   64
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "402dc8b13cd95b7ee5ef8acbf931ef5f93e62c2ced82753355bfac25907ec594",
+  "derived_gf": [
+   [
+    3,
+    7,
+    8,
+    -16,
+    5,
+    1
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     2,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "proposed_gf": [
+   [
+    3,
+    7,
+    8,
+    -16,
+    5,
+    1
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "8*(1+n)",
+    "first": 4,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "16",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273781",
+  "rule": 929,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   26,
+   74,
+   155,
+   276,
+   445,
+   670
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "824ad432760ec34d879815979024d7c690c27cfa72515a25fc54e01617224277",
+  "derived_gf": [
+   [
+    1,
+    1,
+    12,
+    -4,
+    -4,
+    1,
+    1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     4,
+     -6,
+     4,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    12,
+    -4,
+    -4,
+    1,
+    1
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(n-1)*(4*n^2+16*n+27)/3",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-9",
+         "22/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "0",
+         "94/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273789",
+  "rule": 931,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   25,
+   49,
+   81,
+   121,
+   169,
+   225
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "5d5c63fafb40daf44531a878b87056deeee1934381463380b4a5e0c187c54a2b",
+  "derived_gf": [
+   [
+    1,
+    2,
+    13,
+    -12,
+    4
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     3,
+     -3,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    13,
+    -12,
+    4
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A273790",
+  "rule": 931,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   6,
+   31,
+   80,
+   161,
+   282,
+   451,
+   676
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "853bad22e7e01a36a264bc4220238f0134169e122cfdb819dca31fe6df7fbe4c",
+  "derived_gf": [
+   [
+    1,
+    2,
+    13,
+    -12,
+    4
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     4,
+     -6,
+     4,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    13,
+    -12,
+    4
+   ],
+   [
+    1,
+    -4,
+    6,
+    -4,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(4*n^3+12*n^2+11*n-9)/3",
+    "first": 1,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-3",
+         "22/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "94/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273791",
+  "rule": 931,
+  "observation": "difference",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   4,
+   20,
+   24,
+   32,
+   40,
+   48,
+   56,
+   64
+  ],
+  "source_terms_checked": 54,
+  "source_terms_sha256": "2d09dbca968fbf99ca1504d10bf49e037e7ee64c3bccc118acb84840546dfdf8",
+  "derived_gf": [
+   [
+    4,
+    12,
+    -12,
+    4
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 4,
+    "weights": [
+     2,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 4
+   }
+  ],
+  "proposed_gf": [
+   [
+    4,
+    12,
+    -12,
+    4
+   ],
+   [
+    1,
+    -2,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A273831",
+  "rule": 961,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   4,
+   21,
+   45,
+   76,
+   117,
+   164,
+   221
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "2f38e80ad8c1229d77f2d2fe27950c939f46629267ac5ac4aa534e018109e95a",
+  "derived_gf": [
+   [
+    1,
+    2,
+    13,
+    5,
+    -7,
+    3,
+    -1
+   ],
+   [
+    1,
+    -2,
+    0,
+    2,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     2,
+     0,
+     -2,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    13,
+    5,
+    -7,
+    3,
+    -1
+   ],
+   [
+    1,
+    -2,
+    0,
+    2,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(-7-(-1)^n+8*n+8*n^2)/2",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-4",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*(n^2+n-1)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "-4",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "4*n^2+4*n-3",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "5",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273833",
+  "rule": 961,
+  "observation": "partial sum",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   5,
+   26,
+   71,
+   147,
+   264,
+   428,
+   649
+  ],
+  "source_terms_checked": 42,
+  "source_terms_sha256": "5dbd6ab307eae7875032d880857e273d7746424238c6fc25a73a9b8485e14a21",
+  "derived_gf": [
+   [
+    1,
+    2,
+    13,
+    5,
+    -7,
+    3,
+    -1
+   ],
+   [
+    1,
+    -3,
+    2,
+    2,
+    -3,
+    1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     3,
+     -2,
+     -2,
+     3,
+     -1
+    ],
+    "exceptions": [],
+    "valid_from": 7
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    13,
+    5,
+    -7,
+    3,
+    -1
+   ],
+   [
+    1,
+    -3,
+    2,
+    2,
+    -3,
+    1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(16*n^3+48*n^2-10*n-3*((-1)^n-5))/12",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-5/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "67/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(8*n^3+24*n^2-5*n+6)/6",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "-5/3",
+         "16",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(8*n^3+24*n^2-5*n+9)/6",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "6",
+         "67/3",
+         "32",
+         "32/3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A273847",
+  "rule": 969,
+  "observation": "population",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "initial_terms": [
+   1,
+   4,
+   21,
+   45,
+   76,
+   121,
+   169,
+   225
+  ],
+  "source_terms_checked": 47,
+  "source_terms_sha256": "50267bf0a80a033a7e95c865357fe87622bff33bf4b660e663ac7e05d5a0b304",
+  "derived_gf": [
+   [
+    1,
+    1,
+    12,
+    -7,
+    0,
+    7,
+    -11,
+    5
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "recurrences": [
+   {
+    "first_n": 8,
+    "weights": [
+     3,
+     -3,
+     1
+    ],
+    "exceptions": [],
+    "valid_from": 8
+   }
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    12,
+    -7,
+    0,
+    7,
+    -11,
+    5
+   ],
+   [
+    1,
+    -3,
+    3,
+    -1
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "(1+2*n)^2",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1",
+         "8",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "9",
+         "24",
+         "16"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A286519",
+  "rule": 659,
+  "observation": "origin to corner",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "base": 10,
+  "initial_terms": [
+   1,
+   11,
+   101,
+   1111,
+   11111,
+   111111,
+   1111111,
+   11111111
+  ],
+  "source_terms_checked": 20,
+  "source_terms_sha256": "2785fb3d63237ec8685e40c501e57cc5820701d26a3a610b9f7f8b3804f2a93f",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -10,
+    110,
+    -100
+   ],
+   [
+    1,
+    -11,
+    10
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -10,
+    110,
+    -100
+   ],
+   [
+    1,
+    -11,
+    10
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     11,
+     -10
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "(10^(1+n) - 1) / 9",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "100",
+        [
+         "10/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "100",
+        [
+         "100/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A286521",
+  "rule": 659,
+  "observation": "origin to corner",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   3,
+   5,
+   15,
+   31,
+   63,
+   127,
+   255
+  ],
+  "source_terms_checked": 33,
+  "source_terms_sha256": "b66a74e618fbf167a5a055bfd8c4af04962c9c6408c26472a437513372871ef8",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -2,
+    6,
+    -4
+   ],
+   [
+    1,
+    -3,
+    2
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -2,
+    6,
+    -4
+   ],
+   [
+    1,
+    -3,
+    2
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     3,
+     -2
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "2^(1+n) - 1",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "2"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "4"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A286770",
+  "rule": 221,
+  "observation": "corner to origin",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   0,
+   1110,
+   1,
+   111110,
+   1,
+   11111110
+  ],
+  "source_terms_checked": 27,
+  "source_terms_sha256": "061ab67fae264a2fb08a3ba983299617fedc0be197176b2f9b59c36b45991328",
+  "derived_gf": [
+   [
+    1,
+    10,
+    -101,
+    100,
+    101,
+    0,
+    -100
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    10,
+    -101,
+    100,
+    101,
+    0,
+    -100
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     101,
+     0,
+     -100
+    ],
+    "exceptions": [
+     6
+    ],
+    "valid_from": 7
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "1",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "10*(10^n - 1)/9",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "100",
+        [
+         "100/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-10/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A286771",
+  "rule": 221,
+  "observation": "origin to corner",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   1,
+   0,
+   111,
+   10000,
+   11111,
+   1000000,
+   1111111
+  ],
+  "source_terms_checked": 20,
+  "source_terms_sha256": "c87c74b27cf8e291816366709ba77cb3e0c343afa01d24e06a1b27a9c55215ea",
+  "derived_gf": [
+   [
+    1,
+    1,
+    -101,
+    10,
+    10100,
+    0,
+    -10000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    -101,
+    10,
+    10100,
+    0,
+    -10000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     101,
+     0,
+     -100
+    ],
+    "exceptions": [
+     6
+    ],
+    "valid_from": 7
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "10^n",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "100",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(10^n - 1)/9",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "100",
+        [
+         "10/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A286772",
+  "rule": 221,
+  "observation": "corner to origin",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   2,
+   0,
+   14,
+   1,
+   62,
+   1,
+   254
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "cf282cf6c087800ade8f10ed65ef4732da933c0f8d5ad18a95ef68b4296d3bfc",
+  "derived_gf": [
+   [
+    1,
+    2,
+    -5,
+    4,
+    5,
+    0,
+    -4
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    -5,
+    4,
+    5,
+    0,
+    -4
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     5,
+     0,
+     -4
+    ],
+    "exceptions": [
+     6
+    ],
+    "valid_from": 7
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "1",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "first_counterexample": 3
+     }
+    ]
+   },
+   {
+    "formula": "2^(n+1) - 2",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "2"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-2"
+        ]
+       ]
+      ],
+      "first_counterexample": 4
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "4"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A286773",
+  "rule": 221,
+  "observation": "origin to corner",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   0,
+   7,
+   16,
+   31,
+   64,
+   127
+  ],
+  "source_terms_checked": 34,
+  "source_terms_sha256": "66b4a757b84c2f2a756959283392cb07c30e09a43f181436250bcff12cb9ce75",
+  "derived_gf": [
+   [
+    1,
+    -1,
+    -3,
+    8,
+    4,
+    -8
+   ],
+   [
+    1,
+    -2,
+    -1,
+    2
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    -1,
+    -3,
+    8,
+    4,
+    -8
+   ],
+   [
+    1,
+    -2,
+    -1,
+    2
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     2,
+     1,
+     -2
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "2^n",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^n - 1",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "2"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A287129",
+  "rule": 245,
+  "observation": "corner to origin",
+  "proof": "Arms",
+  "status": "catalog credits a solution",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   0,
+   1110,
+   11,
+   111110,
+   11,
+   11111100
+  ],
+  "source_terms_checked": 26,
+  "source_terms_sha256": "d9627c54b513cb77624b27689b1c8a021a398e9f15b05ffece5d8aaf63c18df2",
+  "derived_gf": [
+   [
+    1,
+    10,
+    -101,
+    100,
+    111,
+    0,
+    -1100,
+    -10,
+    0,
+    1000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    10,
+    -101,
+    100,
+    111,
+    0,
+    -1100,
+    -10,
+    0,
+    1000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "11",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "11"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "10*(10^n - 10)/9",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "100",
+        [
+         "100/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-100/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A287130",
+  "rule": 245,
+  "observation": "origin to corner",
+  "proof": "Arms",
+  "status": "catalog credits a solution",
+  "base": 10,
+  "initial_terms": [
+   1,
+   1,
+   0,
+   111,
+   11000,
+   11111,
+   1100000,
+   111111
+  ],
+  "source_terms_checked": 21,
+  "source_terms_sha256": "234c00b2a04b45d469c95118f82e6228dd1ee404f8a09c61ae3fcceb6ba5a758",
+  "derived_gf": [
+   [
+    1,
+    1,
+    -101,
+    10,
+    11100,
+    0,
+    -11000,
+    -1000000,
+    0,
+    1000000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    -101,
+    10,
+    11100,
+    0,
+    -11000,
+    -1000000,
+    0,
+    1000000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "11*10^(n - 1)",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "100",
+        [
+         "11/10"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(10^n - 10)/90",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "100",
+        [
+         "1/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A287131",
+  "rule": 245,
+  "observation": "corner to origin",
+  "proof": "Arms",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   2,
+   0,
+   14,
+   3,
+   62,
+   3,
+   252
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "79e2b4cd5b362bdd17a948288f355ff07fd58fa57de341f8e98a771f3626e9ae",
+  "derived_gf": [
+   [
+    1,
+    2,
+    -5,
+    4,
+    7,
+    0,
+    -12,
+    -2,
+    0,
+    8
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    -5,
+    4,
+    7,
+    0,
+    -12,
+    -2,
+    0,
+    8
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "3",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^(n+1) - 4",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "4"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A287132",
+  "rule": 245,
+  "observation": "origin to corner",
+  "proof": "Arms",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   0,
+   7,
+   24,
+   31,
+   96,
+   63
+  ],
+  "source_terms_checked": 34,
+  "source_terms_sha256": "4aecc6f946395b5a837122f46191621f0a702660be0d7fde73973fb4c9a11558",
+  "derived_gf": [
+   [
+    1,
+    1,
+    -5,
+    2,
+    28,
+    0,
+    -24,
+    -64,
+    0,
+    64
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    -5,
+    2,
+    28,
+    0,
+    -24,
+    -64,
+    0,
+    64
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "closed_forms": [
+   {
+    "formula": "3*2^(n-1)",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "3/2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^(n-1) - 1",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "1"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A287190",
+  "rule": 253,
+  "observation": "corner to origin",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   0,
+   1110,
+   11,
+   111110,
+   11,
+   11111110
+  ],
+  "source_terms_checked": 26,
+  "source_terms_sha256": "b0fc3f24a334570c2c80d2d2cbd25acdb8a08e0be0b831dda53864984d3865a7",
+  "derived_gf": [
+   [
+    1,
+    10,
+    -101,
+    100,
+    111,
+    0,
+    -1100
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    10,
+    -101,
+    100,
+    111,
+    0,
+    -1100
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     101,
+     0,
+     -100
+    ],
+    "exceptions": [
+     6
+    ],
+    "valid_from": 7
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "11",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "11"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "10*(10^n - 1)/9",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "100",
+        [
+         "100/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-10/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A287191",
+  "rule": 253,
+  "observation": "origin to corner",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   1,
+   0,
+   111,
+   11000,
+   11111,
+   1100000,
+   1111111
+  ],
+  "source_terms_checked": 20,
+  "source_terms_sha256": "8a2a4e78f4c1d5e17878ae6bc3fbe42651077f7725ddd2a29f28691922214556",
+  "derived_gf": [
+   [
+    1,
+    1,
+    -101,
+    10,
+    11100,
+    0,
+    -11000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    -101,
+    10,
+    11100,
+    0,
+    -11000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     101,
+     0,
+     -100
+    ],
+    "exceptions": [
+     6
+    ],
+    "valid_from": 7
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "(1/180)*(-10 + 89*(-10)^n + 10*(-1)^n + 109*10^n)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "100",
+        [
+         "11/10"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-1/9"
+        ]
+       ],
+       [
+        "100",
+        [
+         "10/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A287192",
+  "rule": 253,
+  "observation": "corner to origin",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   2,
+   0,
+   14,
+   3,
+   62,
+   3,
+   254
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "58912d61f8b5f31c683d244b2bc0aa19718e3f25dbfcc1120b9d01ade0b715f2",
+  "derived_gf": [
+   [
+    1,
+    2,
+    -5,
+    4,
+    7,
+    0,
+    -12
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    -5,
+    4,
+    7,
+    0,
+    -12
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     5,
+     0,
+     -4
+    ],
+    "exceptions": [
+     6
+    ],
+    "valid_from": 7
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "3",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2*(2^n - 1)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "4"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A287193",
+  "rule": 253,
+  "observation": "origin to corner",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   0,
+   7,
+   24,
+   31,
+   96,
+   127
+  ],
+  "source_terms_checked": 34,
+  "source_terms_sha256": "2c5380b46bd1a57e34cfabd6258c8a55bed90f6198c6cd2971f83c75d68bd43e",
+  "derived_gf": [
+   [
+    1,
+    1,
+    -5,
+    2,
+    28,
+    0,
+    -24
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    -5,
+    2,
+    28,
+    0,
+    -24
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     5,
+     0,
+     -4
+    ],
+    "exceptions": [
+     6
+    ],
+    "valid_from": 7
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "(1/4)*(-2 + (-2)^n + 2*(-1)^n + 5*2^n)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "3/2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     },
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ],
+       [
+        "4",
+        [
+         "2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A287199",
+  "rule": 259,
+  "observation": "origin to corner",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   3,
+   4,
+   3,
+   16,
+   15,
+   64,
+   63
+  ],
+  "source_terms_checked": 34,
+  "source_terms_sha256": "35b6be1bde04f91f851e02edcd078f7646d53075b875325f60ee4f881b093f4f",
+  "derived_gf": [
+   [
+    1,
+    3,
+    -1,
+    -12,
+    0,
+    12
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    3,
+    -1,
+    -12,
+    0,
+    12
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 4,
+    "weights": [
+     0,
+     5,
+     0,
+     -4
+    ],
+    "exceptions": [
+     5
+    ],
+    "valid_from": 6
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "2^n",
+    "first": 2,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^(n-1) - 1",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "1"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A288020",
+  "rule": 501,
+  "observation": "corner to origin",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   1,
+   1110,
+   11,
+   111110,
+   11,
+   11111100
+  ],
+  "source_terms_checked": 26,
+  "source_terms_sha256": "b58b3b3bcde08df719a521b3adc28aca6fc00f687967ddece8dc0eef1556273d",
+  "derived_gf": [
+   [
+    1,
+    10,
+    -100,
+    100,
+    10,
+    0,
+    -1000,
+    -10,
+    0,
+    1000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    10,
+    -100,
+    100,
+    10,
+    0,
+    -1000,
+    -10,
+    0,
+    1000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     101,
+     0,
+     -100
+    ],
+    "exceptions": [
+     6,
+     7,
+     9
+    ],
+    "valid_from": 10
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "11",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "11"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "10*(10^n - 10)/9",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "100",
+        [
+         "100/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-100/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A288761",
+  "rule": 501,
+  "observation": "origin to corner",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   1,
+   100,
+   111,
+   11000,
+   11111,
+   1100000,
+   111111
+  ],
+  "source_terms_checked": 21,
+  "source_terms_sha256": "d098f8d4509b66ff9543bb00e8de735bf210b65bfd5e8f15fbbede5adcd91519",
+  "derived_gf": [
+   [
+    1,
+    1,
+    -1,
+    10,
+    1000,
+    0,
+    -1000,
+    -1000000,
+    0,
+    1000000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    -1,
+    10,
+    1000,
+    0,
+    -1000,
+    -1000000,
+    0,
+    1000000
+   ],
+   [
+    1,
+    0,
+    -101,
+    0,
+    100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     101,
+     0,
+     -100
+    ],
+    "exceptions": [
+     6,
+     7,
+     9
+    ],
+    "valid_from": 10
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "11*10^(n - 1)",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "100",
+        [
+         "11/10"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(10^n - 10)/90",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "100",
+        [
+         "1/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A288762",
+  "rule": 501,
+  "observation": "corner to origin",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   2,
+   1,
+   14,
+   3,
+   62,
+   3,
+   252
+  ],
+  "source_terms_checked": 43,
+  "source_terms_sha256": "650f2b81c06cc695ef704e1f94daca5c2b8bdb0f9d97b6a528335910af88804f",
+  "derived_gf": [
+   [
+    1,
+    2,
+    -4,
+    4,
+    2,
+    0,
+    -8,
+    -2,
+    0,
+    8
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    2,
+    -4,
+    4,
+    2,
+    0,
+    -8,
+    -2,
+    0,
+    8
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     5,
+     0,
+     -4
+    ],
+    "exceptions": [
+     6,
+     7,
+     9
+    ],
+    "valid_from": 10
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "3",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "1",
+        [
+         "3"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2*(2^n - 2)",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "4"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-4"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A288763",
+  "rule": 501,
+  "observation": "origin to corner",
+  "proof": "Arms",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   4,
+   7,
+   24,
+   31,
+   96,
+   63
+  ],
+  "source_terms_checked": 34,
+  "source_terms_sha256": "5f537d3706dce7ea229f163b1dbacd60480e92ef009cde3880505fe3560895d1",
+  "derived_gf": [
+   [
+    1,
+    1,
+    -1,
+    2,
+    8,
+    0,
+    -8,
+    -64,
+    0,
+    64
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    1,
+    -1,
+    2,
+    8,
+    0,
+    -8,
+    -64,
+    0,
+    64
+   ],
+   [
+    1,
+    0,
+    -5,
+    0,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     0,
+     5,
+     0,
+     -4
+    ],
+    "exceptions": [
+     6,
+     7,
+     9
+    ],
+    "valid_from": 10
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "3*2^(n - 1)",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "3/2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^(n - 1) - 1",
+    "first": 6,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "1"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A289150",
+  "rule": 597,
+  "observation": "corner to origin",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   110,
+   1101,
+   11101,
+   111010,
+   1111010,
+   11110101
+  ],
+  "source_terms_checked": 20,
+  "source_terms_sha256": "7c3d3ce5ee6ea8eb2d00b0c0bbfeedf051b9aea9858e34abf3814a6e4eefcf38",
+  "derived_gf": [
+   [
+    1,
+    -1,
+    1,
+    0,
+    -10
+   ],
+   [
+    1,
+    -11,
+    1,
+    99,
+    -100,
+    110,
+    -100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    -1,
+    1,
+    0,
+    -10
+   ],
+   [
+    1,
+    -11,
+    1,
+    99,
+    -100,
+    110,
+    -100
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A289405",
+  "rule": 566,
+  "observation": "origin to corner",
+  "proof": "Frontier",
+  "status": "catalog credits a solution",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   110,
+   1100,
+   11100,
+   111000,
+   1111000,
+   11110000
+  ],
+  "source_terms_checked": 20,
+  "source_terms_sha256": "094752cad94417c737326c98683d8c594786250c7c616db7ec6666c23e6495f2",
+  "derived_gf": [
+   [
+    1
+   ],
+   [
+    1,
+    -10,
+    -10,
+    100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1
+   ],
+   [
+    1,
+    -10,
+    -10,
+    100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 3,
+    "weights": [
+     10,
+     10,
+     -100
+    ],
+    "exceptions": [],
+    "valid_from": 3
+   }
+  ]
+ },
+ {
+  "id": "A289764",
+  "rule": 597,
+  "observation": "corner to origin",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   2,
+   6,
+   13,
+   29,
+   58,
+   122,
+   245
+  ],
+  "source_terms_checked": 33,
+  "source_terms_sha256": "60292a2ebc16ed288405645e71145e4f85d33dd746b453fa45b231c04bb74f38",
+  "derived_gf": [
+   [
+    1,
+    -1,
+    1,
+    0,
+    -2
+   ],
+   [
+    1,
+    -3,
+    1,
+    3,
+    -4,
+    6,
+    -4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    -1,
+    1,
+    0,
+    -2
+   ],
+   [
+    1,
+    -3,
+    1,
+    3,
+    -4,
+    6,
+    -4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 6,
+    "weights": [
+     3,
+     -1,
+     -3,
+     4,
+     -6,
+     4
+    ],
+    "exceptions": [],
+    "valid_from": 6
+   }
+  ]
+ },
+ {
+  "id": "A289765",
+  "rule": 597,
+  "observation": "origin to corner",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   3,
+   11,
+   23,
+   23,
+   47,
+   175
+  ],
+  "source_terms_checked": 34,
+  "source_terms_sha256": "79af69a387095cbe251a8cb46cf3a6193c37cab644c8858b79c6c609d9e32745",
+  "derived_gf": [
+   [
+    1,
+    -2,
+    4,
+    0,
+    -8
+   ],
+   [
+    1,
+    -3,
+    4,
+    -6,
+    -4,
+    24,
+    -16
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    -2,
+    4,
+    0,
+    -8
+   ],
+   [
+    1,
+    -3,
+    4,
+    -6,
+    -4,
+    24,
+    -16
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A290070",
+  "rule": 641,
+  "observation": "corner to origin",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   101,
+   1100,
+   11101,
+   111100,
+   1111101,
+   11111100
+  ],
+  "source_terms_checked": 20,
+  "source_terms_sha256": "91867272d967de0e3d6fd37b04719ea8dc823ed3444adb7c6c707d9969f0de00",
+  "derived_gf": [
+   [
+    1,
+    0,
+    0,
+    90,
+    100
+   ],
+   [
+    1,
+    -10,
+    -1,
+    10
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    0,
+    90,
+    100
+   ],
+   [
+    1,
+    -10,
+    -1,
+    10
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A290074",
+  "rule": 641,
+  "observation": "origin to corner",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   5,
+   3,
+   23,
+   15,
+   95,
+   63
+  ],
+  "source_terms_checked": 34,
+  "source_terms_sha256": "264932a947da58bd24d498e144fdb08700adca38bad1d8ec2dec77464cc9b76d",
+  "derived_gf": [
+   [
+    1,
+    0,
+    0,
+    -2,
+    4
+   ],
+   [
+    1,
+    -1,
+    -4,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    0,
+    -2,
+    4
+   ],
+   [
+    1,
+    -1,
+    -4,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     1,
+     4,
+     -4
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ]
+ },
+ {
+  "id": "A290192",
+  "rule": 705,
+  "observation": "corner to origin",
+  "proof": "Cycle",
+  "status": "catalog credits a solution",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   101,
+   1101,
+   11100,
+   111101,
+   1111100,
+   11111101
+  ],
+  "source_terms_checked": 20,
+  "source_terms_sha256": "a1f5a16e5ae576160220320df19e8481d6fb1f074870606d16eb804ceb4f2371",
+  "derived_gf": [
+   [
+    1,
+    0,
+    0,
+    91,
+    89,
+    10
+   ],
+   [
+    1,
+    -10,
+    -1,
+    10
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    0,
+    91,
+    89,
+    10
+   ],
+   [
+    1,
+    -10,
+    -1,
+    10
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A290195",
+  "rule": 705,
+  "observation": "origin to corner",
+  "proof": "Cycle",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   5,
+   11,
+   7,
+   47,
+   31,
+   191
+  ],
+  "source_terms_checked": 34,
+  "source_terms_sha256": "a3a970a9d9534bde6e44416b3c150642d6126a0dbe234f7aeb23c2005e6e8cba",
+  "derived_gf": [
+   [
+    1,
+    0,
+    0,
+    6,
+    -20,
+    16
+   ],
+   [
+    1,
+    -1,
+    -4,
+    4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    0,
+    6,
+    -20,
+    16
+   ],
+   [
+    1,
+    -1,
+    -4,
+    4
+   ]
+  ],
+  "proposed_gf_correct": true
+ },
+ {
+  "id": "A290233",
+  "rule": 773,
+  "observation": "origin to corner",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "base": 10,
+  "initial_terms": [
+   1,
+   1,
+   111,
+   11,
+   11111,
+   111,
+   1111111,
+   1111
+  ],
+  "source_terms_checked": 23,
+  "source_terms_sha256": "fbecae8f5ffff70d17d5a838f1db839b917945081f31b5be5e3f0a2e9920ffc7",
+  "derived_gf": [
+   [
+    1,
+    0,
+    0,
+    -100
+   ],
+   [
+    1,
+    -1,
+    -110,
+    110,
+    1000,
+    -1000
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    0,
+    -100
+   ],
+   [
+    1,
+    -1,
+    -110,
+    110,
+    1000,
+    -1000
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     1,
+     110,
+     -110,
+     -1000,
+     1000
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "(10^(n+1) - 1)/9",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "100",
+        [
+         "10/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "(10^((n+1)/2) - 1)/9",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "10",
+        [
+         "10/9"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1/9"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A290234",
+  "rule": 773,
+  "observation": "corner to origin",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   2,
+   7,
+   12,
+   31,
+   56,
+   127,
+   240
+  ],
+  "source_terms_checked": 33,
+  "source_terms_sha256": "83e15cac1abb41269120fd1de6362f2957c82975135e7b8e02d9a59085c33f42",
+  "derived_gf": [
+   [
+    1,
+    0,
+    0,
+    -2
+   ],
+   [
+    1,
+    -2,
+    -3,
+    6,
+    2,
+    -4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    0,
+    -2
+   ],
+   [
+    1,
+    -2,
+    -3,
+    6,
+    2,
+    -4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     2,
+     3,
+     -6,
+     -2,
+     4
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "2^(n+1) - 1",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "2"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^(n+1) - 2^((n+1)/2)",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "4"
+        ]
+       ],
+       [
+        "2",
+        [
+         "-2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A290235",
+  "rule": 773,
+  "observation": "origin to corner",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   7,
+   3,
+   31,
+   7,
+   127,
+   15
+  ],
+  "source_terms_checked": 37,
+  "source_terms_sha256": "a13c864b4eb4fbe9bfc6e8a484d34fa2f22d75acc556bc3887bd49d7b81c5d17",
+  "derived_gf": [
+   [
+    1,
+    0,
+    0,
+    -4
+   ],
+   [
+    1,
+    -1,
+    -6,
+    6,
+    8,
+    -8
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    0,
+    -4
+   ],
+   [
+    1,
+    -1,
+    -6,
+    6,
+    8,
+    -8
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     1,
+     6,
+     -6,
+     -8,
+     8
+    ],
+    "exceptions": [],
+    "valid_from": 5
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "2^(n+1) - 1",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "2"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^((n+1)/2) - 1",
+    "first": 0,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "2",
+        [
+         "2"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A290412",
+  "rule": 785,
+  "observation": "corner to origin",
+  "proof": "Paired",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   101,
+   1110,
+   11001,
+   111111,
+   1110000,
+   11111111
+  ],
+  "source_terms_checked": 20,
+  "source_terms_sha256": "237b771b98267798ed5f7bcebc28c23b8c6439ba685c11b12b25b14dce9ff39e",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -10,
+    100,
+    -100,
+    1,
+    -11,
+    0,
+    110,
+    -100
+   ],
+   [
+    1,
+    -10,
+    -11,
+    110,
+    10,
+    -100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -10,
+    100,
+    -100,
+    1,
+    -11,
+    0,
+    110,
+    -100
+   ],
+   [
+    1,
+    -10,
+    -11,
+    110,
+    10,
+    -100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     10,
+     11,
+     -110,
+     -10,
+     100
+    ],
+    "exceptions": [
+     8,
+     9
+    ],
+    "valid_from": 10
+   }
+  ]
+ },
+ {
+  "id": "A290413",
+  "rule": 785,
+  "observation": "origin to corner",
+  "proof": "Paired",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   1,
+   101,
+   111,
+   10011,
+   111111,
+   111,
+   11111111
+  ],
+  "source_terms_checked": 23,
+  "source_terms_sha256": "b00a32cc50afb05dbb694606e08c6d35c00e271d33e22ebfc1b2127ef0e81b02",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -10,
+    10,
+    -100,
+    100000,
+    -1100000,
+    0,
+    11000000,
+    -10000000
+   ],
+   [
+    1,
+    -1,
+    -110,
+    110,
+    1000,
+    -1000
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -10,
+    10,
+    -100,
+    100000,
+    -1100000,
+    0,
+    11000000,
+    -10000000
+   ],
+   [
+    1,
+    -1,
+    -110,
+    110,
+    1000,
+    -1000
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     1,
+     110,
+     -110,
+     -1000,
+     1000
+    ],
+    "exceptions": [
+     8,
+     9
+    ],
+    "valid_from": 10
+   }
+  ]
+ },
+ {
+  "id": "A290414",
+  "rule": 785,
+  "observation": "corner to origin",
+  "proof": "Paired",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   2,
+   5,
+   14,
+   25,
+   63,
+   112,
+   255
+  ],
+  "source_terms_checked": 33,
+  "source_terms_sha256": "d989b833e507c56c3b334eb424975ae5b7987d30ff795ed475d1a9d5d26c69b9",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -2,
+    4,
+    -4,
+    1,
+    -3,
+    0,
+    6,
+    -4
+   ],
+   [
+    1,
+    -2,
+    -3,
+    6,
+    2,
+    -4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -2,
+    4,
+    -4,
+    1,
+    -3,
+    0,
+    6,
+    -4
+   ],
+   [
+    1,
+    -2,
+    -3,
+    6,
+    2,
+    -4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     2,
+     3,
+     -6,
+     -2,
+     4
+    ],
+    "exceptions": [
+     8,
+     9
+    ],
+    "valid_from": 10
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "2^(n/2+1)*(2^(n/2) - 1)",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "2"
+        ]
+       ],
+       [
+        "2",
+        [
+         "-2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^(n+1) - 1",
+    "first": 5,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "4"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A290415",
+  "rule": 785,
+  "observation": "origin to corner",
+  "proof": "Paired",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   5,
+   7,
+   19,
+   63,
+   7,
+   255
+  ],
+  "source_terms_checked": 37,
+  "source_terms_sha256": "cff57bbfeea21a1e6627dffb013e5677c46e76636e0b271da009bfcb4c40469b",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -2,
+    2,
+    -4,
+    32,
+    -96,
+    0,
+    192,
+    -128
+   ],
+   [
+    1,
+    -1,
+    -6,
+    6,
+    8,
+    -8
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -2,
+    2,
+    -4,
+    32,
+    -96,
+    0,
+    192,
+    -128
+   ],
+   [
+    1,
+    -1,
+    -6,
+    6,
+    8,
+    -8
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 7,
+    "weights": [
+     1,
+     6,
+     -6,
+     -8,
+     8
+    ],
+    "exceptions": [
+     8,
+     9
+    ],
+    "valid_from": 10
+   }
+  ]
+ },
+ {
+  "id": "A290525",
+  "rule": 833,
+  "observation": "corner to origin",
+  "proof": "Radial",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   10,
+   101,
+   1111,
+   11000,
+   111111,
+   1110000,
+   11111111
+  ],
+  "source_terms_checked": 20,
+  "source_terms_sha256": "43228b93e5cc8a242da1ec50beab2b4808ea540dfb9fcaf68f6b66219542eeb0",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -10,
+    101,
+    -111,
+    0,
+    110,
+    -100
+   ],
+   [
+    1,
+    -10,
+    -11,
+    110,
+    10,
+    -100
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -10,
+    101,
+    -111,
+    0,
+    110,
+    -100
+   ],
+   [
+    1,
+    -10,
+    -11,
+    110,
+    10,
+    -100
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     10,
+     11,
+     -110,
+     -10,
+     100
+    ],
+    "exceptions": [
+     6,
+     7
+    ],
+    "valid_from": 8
+   }
+  ]
+ },
+ {
+  "id": "A290526",
+  "rule": 833,
+  "observation": "origin to corner",
+  "proof": "Radial",
+  "status": "catalog flags a statement mismatch",
+  "base": 10,
+  "initial_terms": [
+   1,
+   1,
+   101,
+   1111,
+   11,
+   111111,
+   111,
+   11111111
+  ],
+  "source_terms_checked": 23,
+  "source_terms_sha256": "d2844009ca779b1e365ce1a90f3f8dc846adb47bd1f52dcfe67804443d8cb6e0",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -10,
+    1010,
+    -11100,
+    0,
+    110000,
+    -100000
+   ],
+   [
+    1,
+    -1,
+    -110,
+    110,
+    1000,
+    -1000
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -10,
+    1010,
+    -11100,
+    0,
+    110000,
+    -100000
+   ],
+   [
+    1,
+    -1,
+    -110,
+    110,
+    1000,
+    -1000
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     1,
+     110,
+     -110,
+     -1000,
+     1000
+    ],
+    "exceptions": [
+     6,
+     7
+    ],
+    "valid_from": 8
+   }
+  ]
+ },
+ {
+  "id": "A290527",
+  "rule": 833,
+  "observation": "corner to origin",
+  "proof": "Radial",
+  "status": "catalog flags a statement mismatch",
+  "base": 2,
+  "initial_terms": [
+   1,
+   2,
+   5,
+   15,
+   24,
+   63,
+   112,
+   255
+  ],
+  "source_terms_checked": 33,
+  "source_terms_sha256": "a320e3b0dd6240f457a6eef3cd00c3530422575b561214c730d12b40a0636d4f",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -2,
+    5,
+    -7,
+    0,
+    6,
+    -4
+   ],
+   [
+    1,
+    -2,
+    -3,
+    6,
+    2,
+    -4
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -2,
+    5,
+    -7,
+    0,
+    6,
+    -4
+   ],
+   [
+    1,
+    -2,
+    -3,
+    6,
+    2,
+    -4
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     2,
+     3,
+     -6,
+     -2,
+     4
+    ],
+    "exceptions": [
+     6,
+     7
+    ],
+    "valid_from": 8
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "2^(n/2+1) * (2^(n/2) - 1)",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "4",
+        [
+         "2"
+        ]
+       ],
+       [
+        "2",
+        [
+         "-2"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^(n+1) - 1",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "4"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "A290528",
+  "rule": 833,
+  "observation": "origin to corner",
+  "proof": "Radial",
+  "status": "catalog credits a solution",
+  "base": 2,
+  "initial_terms": [
+   1,
+   1,
+   5,
+   15,
+   3,
+   63,
+   7,
+   255
+  ],
+  "source_terms_checked": 37,
+  "source_terms_sha256": "e08898e4ab22793e28f6404c51787996f4c647d8853ff1c601f81972d791be83",
+  "derived_gf": [
+   [
+    1,
+    0,
+    -2,
+    10,
+    -28,
+    0,
+    48,
+    -32
+   ],
+   [
+    1,
+    -1,
+    -6,
+    6,
+    8,
+    -8
+   ]
+  ],
+  "proposed_gf": [
+   [
+    1,
+    0,
+    -2,
+    10,
+    -28,
+    0,
+    48,
+    -32
+   ],
+   [
+    1,
+    -1,
+    -6,
+    6,
+    8,
+    -8
+   ]
+  ],
+  "proposed_gf_correct": true,
+  "recurrences": [
+   {
+    "first_n": 5,
+    "weights": [
+     1,
+     6,
+     -6,
+     -8,
+     8
+    ],
+    "exceptions": [
+     6,
+     7
+    ],
+    "valid_from": 8
+   }
+  ],
+  "closed_forms": [
+   {
+    "formula": "2^(n/2) - 1",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 0,
+      "terms": [
+       [
+        "2",
+        [
+         "1"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   },
+   {
+    "formula": "2^(n+1) - 1",
+    "first": 3,
+    "phases": [
+     {
+      "parity": 1,
+      "terms": [
+       [
+        "4",
+        [
+         "4"
+        ]
+       ],
+       [
+        "1",
+        [
+         "-1"
+        ]
+       ]
+      ],
+      "exceptions": []
+     }
+    ]
+   }
+  ]
+ }
+]

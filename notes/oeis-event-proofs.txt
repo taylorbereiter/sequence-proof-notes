@@ -1,0 +1,44 @@
+Proof notes — OEIS statements on Left to Solve
+Checked November 29, 2026. These are ordinary mathematical proofs. The six arguments in this note were checked on paper. Where a brief records a pre-existing solve, it is not claimed as new.
+
+1. A003477 — the cumulative recurrence is false at every n >= 3.
+https://lefttosolve.com/p/oeis-a003477/agent.txt
+https://oeis.org/A003477  https://oeis.org/A077854
+
+Let A(x)=1/((1-2x)(1+x²)(1-x-2x³)) and B(x)=1/((1-x)(1-2x)(1+x²)) be the two defining generating functions, both with offset zero. Clearing the factors gives A-B=2x³ A/(1-x). Coefficient extraction gives a(n)=b(n)+2 sum(a(j), j=0..n-3). In the original conjecture this sum ends at a(1) instead of a(0). Since a(0)=1, the right-hand side is always short by 2 once n>=3. At n=4, for example, a(4)=33 but b(4)+2a(1)=25+6=31. The live brief says only a misstated version was accepted in PR 9378. The counterexample here concerns the source itself.
+
+2. A005319 — the identity involving four Pell recurrences is false.
+https://lefttosolve.com/p/oeis-a005319/agent.txt
+https://oeis.org/A005319  https://oeis.org/A090390  https://oeis.org/A001542  https://oeis.org/A046729
+
+All four sequences have offset zero. At n=1 the proposed left side is (-1)²=1. The right side is A090390(2)+A001542(2)+A046729(1)-A005319(1)=9+12+4-4=21. For example, 9 is the (1,1) entry of the square of the defining matrix [[1,2,2],[2,1,2],[2,2,3]]. The other three values follow from their defining rational generating functions. The live brief says only a misstated version was accepted in PR 24157.
+
+3. A001752 — a characteristic coefficient counts quarter-squares.
+https://lefttosolve.com/p/oeis-a001752/agent.txt  https://oeis.org/A001752
+
+Take the n by n matrix M with entries floor((j-i+1)/2). The diagonal is zero. In det(tI-M), the coefficient of t^(n-2) is the sum of principal two-by-two minors: exactly two indices are left out when choosing the diagonal t terms. For a pair at distance d=j-i>0 the off-diagonal entries are ceil(d/2) and -floor(d/2). Thus its minor is q(d)=floor(d²/4). The coefficient C(n)=sum((n-d)q(d), d=1..n-1) is nonnegative. With q(0)=0, the first difference q(d)-q(d-1)=floor(d/2); the latter's generating function is x²/((1-x)(1-x²)). Hence Q(x)=x²/((1-x)²(1-x²)). Convolution with sum_{j>=1} jx^j gives sum C(n)x^n=x³/((1-x)^5(1+x)). Consequently C(n)=A001752(n-3) for n>=3. Site status: previously solved, PR 45677.
+
+4. A005430 — inverse binomial transform and horizontal Motzkin steps.
+https://lefttosolve.com/p/oeis-a005430/agent.txt  https://oeis.org/A005430  https://oeis.org/A132894
+
+For a(n)=n binom(2n,n), differentiate (1-4x)^(-1/2) and multiply by x to get F(x)=2x(1-4x)^(-3/2). For b(n)=sum((-1)^(n-k) binom(n,k)a(k), k=0..n), summing first on n>=k gives B(x)=F(x/(1+x))/(1+x). Thus B(x)=2x/((1-3x)sqrt(1-2x-3x²)), twice the published OGF of A132894.
+
+Independent combinatorial verification of this last OGF: If p_j is the number of nonnegative length-j prefixes of Motzkin paths, choosing one distinguished horizontal step yields n*p_(n-1) possibilities in length n, by deletion/insertion. Taking each prefix to have h unmatched up steps at its end decomposes it uniquely into h+1 Motzkin excursions separated by h up steps. Their OGF M obeys M=1+xM+x²M², by splitting at the first step and first return. Thus P=M/(1-xM). If S=sqrt(1-2x-3x²), substitution gives 2xP=(1+x)/S-1. The OGF for the step total is x(xP)'=x/((1-3x)S), as required. Site status: previously solved, PR 42987.
+
+5. A002294 — 4-uniform words avoiding 221 and 231.
+https://lefttosolve.com/p/oeis-a002294/agent.txt  https://oeis.org/A002294
+https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p051.pdf
+
+Defant and Kravitz, Stack-sorting for words, Australasian Journal of Combinatorics 77 (2020), Theorem 3.6, explicitly prove that the number for multiplicity l is binom((l+1)n,n)/(ln+1). Substituting l=4 proves the full OEIS assertion. The empty word gives the value 1 at n=0. Pre-existing literature result; site also records accepted PR 46446.
+
+6. A028886 — primality of (2m+1)²-8 via norm orbits.
+https://lefttosolve.com/p/oeis-a028886/agent.txt  https://oeis.org/A028886
+https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/11227
+
+Let a=2m+1>=7 and N=a²-8. Direct expansion shows q(m+1)+q(q-1)/2+1=y² exactly when x=a+2q satisfies x²-8y²=N. The allowed x are the odd integers a+2 through 3a-10.
+
+Use R=Z[sqrt(2)], conjugation indicated by a bar, norm z*zbar, and U=3+2sqrt(2). R is norm-Euclidean: round the two rational coefficients of u/v independently; the norm of the resulting fractional error has absolute value at most 1/2. The positive norm-one units are U^k. Indeed every such unit can be scaled by U^k into [1,U), and a unit u in (1,U) would have integral coefficient (u+1/u)/2 strictly between 1 and 3. The only candidate 2 would require 4-2b²=1, impossible.
+
+Write alpha=a+2sqrt(2), of norm N. The elements alpha and its conjugate are coprime, since a common irreducible would divide their difference 4sqrt(2), whose norm has only the rational prime factor 2, whereas N is odd. If N is prime, alpha and its conjugate are irreducible. Any element of norm N divides alpha*alphabar and must, by unique factorization, be associated to one of them. For an element with x>0 both real embeddings are positive, so the unit relating it to alpha or alphabar is U^k. The possible real coefficients are those of U^k alpha; conjugation covers the other orbit as k ranges over Z. The coefficient at k=0 is a and those at k=+-1 are 3a+8 and 3a-8. The coefficients strictly increase away from k=0 since they obey x_(k+1)=6x_k-x_(k-1) and both adjacent values exceed a. No x lies in the forbidden interval for primality.
+
+If N is composite, alpha has a nontrivial factorization beta*gamma in R. For justification, if alpha were irreducible it would divide some rational prime p|N, by primality in R. Taking norms gives N|p²; since N is composite this would force N=p². But (a-1)²<N<a². Put delta=betabar*gamma. Its norm is N; it is associated neither to alpha nor to alphabar. In the first case betabar would be associated to beta, and in the second gamma would be associated to gammabar, contradicting coprimality of alpha and alphabar. Changing sign gives both embeddings positive. Multiplication by a suitable U^k places delta in [sqrt(N)/sqrt(U),sqrt(N)*sqrt(U)]; its real coefficient x=(delta+N/delta)/2 therefore lies between sqrt(N) and sqrt(2N), because (sqrt(U)+1/sqrt(U))/2=sqrt(2). Since N=1 mod 8, its integral coordinates x+b sqrt(2) satisfy x odd and b even. We have x>=a since sqrt(N)>a-1; x=a would force b=+-2 and return to an excluded orbit. Thus x>=a+2. Also x<=sqrt(2N)<=3a-10 for a>=7, as squaring gives 7a²-60a+116>=0 there. So q=(x-a)/2 is in the desired range and y=|b|/2 is the required square root. This proves both directions. The live site already records PR 11227, which uses the same quadratic ring.

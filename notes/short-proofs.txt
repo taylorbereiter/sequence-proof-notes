@@ -1,0 +1,69 @@
+Short proofs and one formal refutation
+
+A005103. The proposed generating function forces a(9) = −64.
+
+Write a(n)=0 for negative indices. Equating coefficients at zero
+through nine forces 1,3,8,16,32,48,64,64,32,−64. In particular
+a(9)=2·32−2·64=−64, impossible for a natural-valued sequence.
+This refutes the displayed identity without having to classify even
+one norm-3 lattice. The paragraph in the OEIS entry itself expresses
+doubt about the proposed formula. The companion Lean file LatticeGF.lean
+checks the stronger statement for every function from ℕ to ℕ, using
+Mathlib's actual formal power-series type and its coefficient maps.
+Earlier public Lean proofs give this counterexample. Two were independently compiled:
+https://github.com/lefttosolve2/open-math-agents/pull/89150
+https://github.com/lefttosolve2/open-math-agents/pull/97286
+https://oeis.org/A005103
+https://lefttosolve.com/p/oeis-a005103/agent.txt
+
+
+A002070. The weighted gcd expression equals the indicated eta-product
+coefficient for every prime p.
+
+Let C count ordered pairs x,y of residues mod p for which
+x³−x²−y²−y=0 modulo p. The gcd in the source is either 1 or p.
+The weight A023900 is the Dirichlet inverse of Euler's totient, so its
+two needed values are 1 and −φ(p)=1−p. The sum is consequently
+[(p²−C)+(1−p)C]/p = p−C.
+
+The map y ↦ −y changes the affine equation to Y²−Y=X³−X². The classical
+level-11 identity identifies its affine point count with p−a_p, where
+a_p is the coefficient of q^p in η(z)²η(11z)². The defining product
+for η gives exactly q times the product in A002070. This proves the
+identity. At the bad prime 11 one can also do everything directly:
+for x=0 through 10 the successive counts are 2,2,0,0,0,2,0,1,1,0,2.
+They sum to 10. The coefficient of q^10 in ∏_{k=1}^{10}(1−q^k)² is
+1. Thus the two sides also agree at 11, without a good-reduction
+qualification. The catalog had already proved the gcd reduction; the
+remaining point-count identity appears explicitly in Zagier's work.
+
+Sources:
+https://oeis.org/A002070
+https://oeis.org/A023900
+https://lefttosolve.com/p/oeis-a002070/agent.txt
+https://people.mpim-bonn.mpg.de/zagier/files/doi/10.4171/176-1/33/HirzebruchLectureECM2016.pdf
+https://www.lmfdb.org/EllipticCurve/Q/11/a/3
+
+
+A324478. The suggested C(r)=(4r)!/(8r!) works for every r≥1.
+In fact the removed power of 2 is the largest uniform one possible.
+
+For k≥2, define R=(kn)!(kr)!/[n!r!((n+r)!)^(k−1)]. For a prime
+power q write z=(n mod q)/q and w=(r mod q)/q. Its contribution
+to the Legendre valuation sum for R is
+
+  floor(kz)+floor(kw)−(k−1)floor(z+w).
+
+This is nonnegative. If z+w<1 both floors are nonnegative. If z+w≥1
+their sum is at least floor(k(z+w))−1≥k−1. Hence R is integral.
+For k=4 let s(t) denote the binary digit sum. Using
+v₂(t!)=t−s(t) and s(4t)=s(t) gives v₂(R)=3s(n+r). This is at
+least three for r≥1. For each fixed r one can choose n≥0 so that
+n+r is a power of two, proving sharpness of that universal power of 2.
+Dividing R by 8 gives exactly the proposed expression. More generally
+k=p^d gives v_p(R)=(k−1)s_p(n+r)/(p−1).
+
+The live site already credits a solution for A324478. The uniform
+two-adic calculation above is included as a reusable short proof.
+https://oeis.org/A324478
+https://lefttosolve.com/p/oeis-a324478/agent.txt

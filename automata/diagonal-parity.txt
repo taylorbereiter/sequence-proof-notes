@@ -1,0 +1,50 @@
+Rule 785. Diagonal theorem from a parity invariant on the square lattice
+
+Let r(z)=|z1|+|z2|. Start with one live cell at the origin, and use bit c+2s for center state c and s live von Neumann neighbors. For rule 785 a dead cell becomes live exactly when s is even. A live cell stays live exactly when all four neighbors are live. Outside r<=t, everything is live from time t=1 onwards: the untouched all-zero background becomes all-one at step 1 and remains so.
+
+For every odd t>=5:
+ (i) every mixed-parity site (one coordinate even, one odd) in r<=t is dead;
+ (ii) every odd-odd site in the plane is live;
+ (iii) every main-diagonal site (d,d) in the plane is live.
+
+The proof does not require a formula for the other even-even sites. For the finite start, all live cells within r<=t have the following representatives (u,v)=(max(|z1|,|z2|),min(|z1|,|z2|)), obtained from the five-neighbor update:
+
+t      live representatives in the diamond
+0      00
+1      none
+2      00
+3      11
+4      00,10,20
+5      00,11,22,31
+
+For the inductive step write X(z) for the state at odd t and Y(z) for the next even state. All same-parity sites with r<=t+1 toggle, so Y(z)=1-X(z). Those with r<=t-1 see four dead mixed neighbors, making a live cell die and a dead one turn on. Those on the even shell r=t+1 were live outside the diamond, and at least one inward mixed neighbor was dead, so they turn off. More distant sites stay live.
+
+At any mixed site y write A and B for the states X at the two adjacent even-even sites. The other two neighboring sites are odd-odd and live. Thus
+
+                  Y(y) = 1 + A + B (mod 2).
+
+Indeed mixed sites inside the diamond were dead and turn on with even neighbor count. Outside, their odd radius is at least t+2 and their entire previous neighborhood was live, consistent with A=B=1.
+
+Consequently an odd-odd site z with r<=t+1, which just toggled off, has even live-neighbor count in Y: the four adjacent mixed sites correspond to the four edges of the square of four even-even sites at z+(±1,±1). Summing their displayed expressions counts each even-even vertex twice. Hence z turns back on at t+2. Odd-odd sites further out remain in the live background.
+
+Reflection in the main diagonal pairs the four neighbors of every diagonal point, ensuring its Y neighbor count is even. By induction all diagonal points were live at t. Those in r<=t+1 have just toggled off, so turn back on at t+2. Other diagonal points remain in the live exterior.
+
+For a mixed site y inside the old diamond let h be its X live-neighbor count. Its odd-odd neighbors ensure h>=2. At t+1 all four neighbors have toggled and have count 4-h. If h is odd then Y(y)=0 and 4-h is odd, so it stays dead. If h is even then Y(y)=1 but 4-h<4, so it dies. For the new mixed shell r=t+2, the previous intermediate center was live and has a dead inward neighbor with r=t+1; hence it also dies. This proves all three inductive assertions.
+
+It follows that the odd-time diagonal is all ones for t>=5. At even n>=6 the point (d,d) is live exactly when 2|d|>n. In the corner-to-origin word of length n+1, the initial words at n=0,...,4 are 1,10,101,1110,11001. For n=2k>=6 the word is k ones then k+1 zeros. Reversal swaps these runs. In either direction every bit is one at odd n>=5.
+
+For base b in {2,10}, the even tail value is b^(k+1)(b^k-1)/(b-1) corner-first and (b^k-1)/(b-1) origin-first. The odd tail is (b^(n+1)-1)/(b-1). The denominators after summing the geometric series are Dc=(1-x²)(1-bx)(1-bx²) corner-first, and Do=(1-x)(1-b²x²)(1-bx²) origin-first. The numerator coefficients in ascending order, obtained by multiplication with the initial words and the proven tails, are:
+
+OEIS     base direction  coefficients of D(x)G(x), indices 0..9
+A290412  10   corner     1,0,-10,100,-100,1,-11,0,110,-100
+A290413  10   origin     1,0,-10,10,-100,100000,-1100000,0,11000000,-10000000
+A290414   2   corner     1,0,-2,4,-4,1,-3,0,6,-4
+A290415   2   origin     1,0,-2,2,-4,32,-96,0,192,-128
+
+All four catalogued OGFs match. The additional parity formulas in A290414 match. For the listed linear recurrences the numerator is nonzero at n=8,9, contradicting the asserted n>6 condition in all four records. Exactly those two indices fail among n>6. All recurrences hold from n=10. Sources https://oeis.org/A290412 through https://oeis.org/A290415.
+
+Rule 566. Immortality on the diagonal and exact arrival time
+
+The rule maps a dead cell to a live cell iff s belongs to {1,2}. A live cell survives iff s belongs to {0,2,4}. The exterior of the radius-t diamond is dead by finite propagation and the quiescent zero background. The entire radius-t boundary is live at time t. This is true at t=0. Every site at radius t+1 is still dead at time t and has one inward neighbor if it is on an axis and two if it is off-axis; all are on the live radius-t boundary. The other neighbors are exterior. It therefore becomes live at t+1, proving the boundary induction.
+
+At any diagonal point, reflection pairs its four neighbors, so the neighbor count is even. An occupied diagonal point consequently stays occupied forever. Thus at time n the live points on the main diagonal are exactly those with 2|d|<=n. For a length-(n+1) corner-to-origin word there are ceil(n/2) initial zeros followed by floor(n/2)+1 ones. In base b this is (b^(floor(n/2)+1)-1)/(b-1). The reverse reading multiplies by b^ceil(n/2). This establishes the all-time diagonal formulas without a claim about cells in the interior away from the diagonal.

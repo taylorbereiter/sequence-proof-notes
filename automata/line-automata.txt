@@ -1,0 +1,137 @@
+One-dimensional cellular automata
+
+Use Wolfram's elementary rule convention. The triple of bits (l,c,r)
+produces bit number 4l+2c+r of the rule number. At time zero the single
+black cell is at the origin. Row t is the interval from −t to t.
+The infinite background follows its own uniform update.
+
+1. Rules 126 and 129. A267445 and A267447.
+
+Rule 126 is 1 precisely on nonconstant triples; rule 129 is its complement.
+Rule 126 is unchanged when all three inputs are flipped. From the shared
+initial condition the two evolutions therefore give complementary states
+at every t≥1, by induction. The comparisons with the OFF and ON counts
+of rule 126, A071050 and A071051 respectively, follow for all n>0.
+https://oeis.org/A267445  https://oeis.org/A267447  https://oeis.org/A071035
+
+2. Rule 37. A266595.
+
+At t=2 the infinite state is three consecutive 1s in a background of 0s.
+The next state is five consecutive 0s in a background of 1s, centered at
+the same point. Applying the same local rule once more reproduces the
+three 1s. This follows by checking the block and one cell on each end,
+since every other cell sees a constant triple. The white counts at even
+t≥2 are 2t−2; at odd t≥3 they are 5. Initially the counts are 0 and 2.
+This proves the stated closed form and rational generating function.
+The printed recurrence fails at t=5: it predicts 2·5−2=8 in place of 5.
+It holds at every t≥6.
+https://oeis.org/A266595
+
+3. Rule 81. The divisor-sum conjecture in A266982.
+
+At t=1 the evolving background is 1, and exactly the sites −1 and 0
+are 0. At every t≥1 there are just two exceptional cells, at −t,1−t.
+The background is t modulo 2. Substituting either possible two-defect
+block in its homogeneous background shows that one update complements
+the background and moves the exceptional block one step left.
+The flattening of row t starts at position t², since the previous row
+lengths sum to t². The two initial digits in the row have value 1−(t mod 2)
+and the other digits have value t mod 2. At an index N≥2 this is exactly
+floor(sqrt(N−2)) modulo 2, apart from the already correct initial
+truncated empty-sum convention at N=2. The sum of floor((N−2)/i)
+counts the divisors of every integer up through N−2. Only squares have
+odd divisor count. This proves the conjecture, including N=1 by an
+empty sum and N=0 by the given initial value.
+https://oeis.org/A266982
+
+4. Rule 206. A267708 and its comparison with A351319.
+
+The full state at time t is a block of 1s from −t to 0. Every black
+cell in this block survives, and exactly its left exterior neighbor is
+born, by the truth table of rule 206 (including the single-cell case).
+Thus in the flattened row the 1s occupy N=t²,...,t²+t. These are
+precisely the indices t²≤N<(t+1/2)². Consequently the bit is
+(1+(−1)^floor(2sqrt(N)))/2 for every N≥0. Among positive N the
+nearest-square formula in A351319 gives the same bit except at N=2:
+it chooses t² on that first interval and (t+1)² on the remainder.
+For t≥2 the ratio N/t² is less than 2 on the first interval. At N=2
+the nearest square is 1 and the floor ratio is 2.
+https://oeis.org/A267708  https://oeis.org/A351319
+
+5. Rule 169. A267588 and A267589.
+
+The first six center bits at t=0,...,5 are 1,0,1,0,0,1. At t=5 all
+sites x≥0 are 1, including the exterior, as five direct updates show.
+Both (0,1,1) and (1,1,1) map to 1, so the whole right half-line
+remains 1. In base b=10 or 2, read the center bits in time order.
+Appending a 1 sends the accumulated integer z to bz+1. Thus the
+generating function is (1−x+x²−x³+x⁵)/((1−x)(1−bx)), as in both
+records. The homogeneous recurrence printed for n>3 fails precisely
+at n=5 within that range; multiplication by the denominator shows its
+residual there is 1. It holds everywhere from n=6.
+https://oeis.org/A267588  https://oeis.org/A267589
+
+6. Rule 233. A267876, A267877 and A267882.
+
+The successive initial row words are 1, 000, 10101, 1110111, and
+111111111. At t=4 the whole infinite lattice, exterior included, is 1
+and remains so. In either base b the encoded row for t≥4 is
+(b^(2t+1)−1)/(b−1). Substituting the four initial words proves the two
+listed rational generating functions. Both printed homogeneous
+recurrences fail just at t=5 within t>3; their denominator residuals
+are −100000 in base 10 and −32 in base 2. The cumulative ON count is
+(t+1)²−6 for t≥3 and initially 1,1,4. Its OGF and EGF are respectively
+(1−2x+4x²−x⁵)/(1−x)³ and exp(x)(x²+3x−5)+x²/2+3x+6. The printed
+cumulative recurrence also fails just at t=5 within t>2.
+https://oeis.org/A267876  https://oeis.org/A267877  https://oeis.org/A267882
+
+7. Rule 182. A267610, including the GF claim and a false indexing identity.
+
+At time t every position x≡t (mod 2) inside the observed row is black.
+On positions x=2k−(t+1), 0≤k≤t+1, the white bit is binomial(t+1,k)
+modulo 2, counting the two immediately exterior white cells at k=0,t+1.
+This holds in the single-cell initial state. At the next time, interior
+cells of the new all-black parity see two black neighbors and turn black
+regardless of their center. At the two new endpoints a single inner black
+neighbor makes the exterior cell black. At a cell of the old all-black
+parity, the center is black and the new white bit is 1 exactly when its
+neighbors differ. Hence the new white bits obey Pascal's addition modulo
+2, with the two new exterior boundary bits again 1. This proves both
+assertions inductively.
+
+In F₂[z], (1+z)^m is the product of (1+z^(2^i)) over the 1-bits of m.
+Thus row t contains 2^popcount(t+1)−2 white cells. The cumulative count
+through n is A006046(n+2)−2n−3 by its defining sum. Summing in n proves
+the proposed GF A(x)/x²−(1+x)/(x(1−x)²), where A(x) is the OGF for
+A006046. The other conjecture, A267610(n)=A267700(n)−n, already fails
+at n=2: the left side is 2 and the right side is 2−2=0. The same
+counterexample refutes the reciprocal claim on A267700.
+https://oeis.org/A267610  https://oeis.org/A267700  https://oeis.org/A006046
+
+8. Rule 155 and the triangular-grid spectrum. A263511.
+
+The proposed number of distinct adjacency eigenvalues fails at side length
+17. The graph has 171 vertices and exactly 85 distinct eigenvalues.
+The rule-155 cumulative sequence gives 87 at its corresponding index 9.
+The author's examples fix the indexing, namely side 2t−1 for index t.
+The distinct counts at sides 3,5,7,9,11,13,15 are 6,12,19,29,40,54,69,
+all equal to the corresponding sequence terms.
+
+Here is an exact way to check the counterexample. Use vertices (a,b,c) of
+nonnegative integers summing to 17 and transfer a unit from any nonzero
+coordinate to either of the other coordinates to obtain its neighbors.
+Let M be this graph's adjacency matrix. To compute tr(M^k), count closed
+k-step walks from each vertex using integer addition on the graph.
+Coordinate permutations preserve edges, so one need only do this at one
+representative per orbit and multiply by the orbit size. Newton's
+identities then recover every coefficient of the monic characteristic
+polynomial P from these traces for 1≤k≤171. An exact rational polynomial
+gcd gives deg(gcd(P,P'))=86. Hence the self-adjoint matrix has 171−86=85
+distinct real eigenvalues. As an independent algebra check, square-free
+decomposition gives 9 simple eigenvalues, 73 of multiplicity two, 2 of
+multiplicity four and 1 of multiplicity eight. The companion standard-
+library checker constructs the graph, computes the gcd, and runs the
+actual automaton. The site already credits a solution to its version.
+https://oeis.org/A263511
+https://math.stackexchange.com/questions/5080666/spectrum-of-triangular-grid-graph/5082596
+https://lefttosolve.com/p/oeis-a263511/agent.txt

@@ -1,0 +1,40 @@
+The prime values of the diagonal divisor power sum A023887
+
+Write σ_m(n)=∑_{d|n} d^m. The question whether 5 is the only prime
+σ_n(n) remains open. Besides n=2, any possible counterexample must
+have n=p^(p−1), where p≥7 is prime and p≡3 modulo 4.
+
+For a fixed m the divisor sum is multiplicative. At n>1 with at least
+two prime factors the product has at least two factors greater than 1.
+At n=p^e the sum is geometric. It factors if e+1 is composite, so
+write e+1=q prime. Then it is Φ_q(p^(p^e)), with Φ the cyclotomic
+polynomial. For p≠q the identity Φ_q(T^p)=Φ_q(T)Φ_pq(T) makes this
+composite, taking T=p^(p^(e−1)). Both factors evaluated there exceed
+one, as follows from pairing their nonreal primitive roots and the
+bound |T−ζ|>1 for T≥2 and ζ≠1. Thus p=q. At p=2 the sum is 5.
+At p=3 it factors as 109·433·8209.
+
+For odd p≡1 mod 4 put x=p^n=p y² and z=y sqrt(p); y is an integer
+since n=p^(p−1) is odd. In K=Q(ζ_p) use the standard quadratic Gauss
+sum, which places sqrt(p) in K and sends it to χ(t)sqrt(p) under
+σ_t: ζ_p↦ζ_p^t, where χ is the quadratic character mod p. Consider
+the products over 1≤a<p
+
+    ∏ (z+χ(a)ζ_p^a),     ∏ (z−χ(a)ζ_p^a).
+
+Each is a rational algebraic integer: σ_t permutes the factors with
+a common multiplier χ(t), and χ(t)^(p−1)=1. Their product is
+∏(z²−ζ_p^(2a))=Φ_p(x). Each has absolute value at least (z−1)^(p−1)>1.
+This proves compositeness for every p≡1 mod 4.
+
+The source also asks for the separate identity
+
+    σ_m(n)=σ(n^m rad(n)^(m−1))/σ(rad(n)^(m−1)).
+
+For p^e exactly dividing n, the quotient contributes
+(1+p+...+p^(me+m−1))/(1+p+...+p^(m−1))
+=1+p^m+...+p^(me). Multiplying over p proves the identity for all
+m,n≥1. This exact formula settles the secondary source claim.
+
+https://oeis.org/A023887
+https://mathoverflow.net/questions/512305/is-sigma-22-5-the-only-prime-value-of-the-diagonal-divisor-power-sum-si

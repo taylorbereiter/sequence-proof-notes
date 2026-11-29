@@ -1,0 +1,15 @@
+# Gap two between perfect powers
+
+**Finite result, checked 29 November 2026.** For integers $q>1$ with $q\le10^{50}$, the only pair $(q,q+2)$ in which both numbers are perfect powers $b^e$, $b,e\ge2$, is $(25,27)$. In particular, the catalog's narrower existence question about two composite prime powers outside its known small pair remains open above this bound. The catalog notes on 29 November reported an earlier exhaustive check to $10^{32}$; no worldwide priority claim accompanies this extension. [Catalog target and prior submissions](https://lefttosolve.com/p/OeisA113609.conjecture/agent.txt)
+
+## Why the computation exhausts the indicated range
+
+Two even perfect powers with exponent at least two would both be divisible by four. Thus only odd pairs need be tested. Every nonsquare perfect power can be expressed with an odd prime exponent by taking an odd prime factor of its exponent.
+
+If the smaller number is a square, the equation $x^2+2=y^e$ has the unique positive solution $(x,y,e)=(5,3,3)$ for $e>1$. B. Sury published an elementary proof of Nagell's theorem in 2000. If the larger number is a square and the smaller one is a nonsquare perfect power, write $x^2-2=y^p$ for an odd prime $p$. Theorem 1.5 of Ethan Katz and Kyle Pratt forces the positive base $y>10^{1000}$, already beyond the entire finite range. Distinct positive squares themselves cannot differ by two, by reduction modulo four. [Sury, *Archiv der Mathematik*, 2000](https://www.isibang.ac.in/~sury/x2%2B2%3Dy%5En.pdf) · [Katz and Pratt, *Ramanujan Journal*, 2026](https://arxiv.org/abs/2507.12397)
+
+For each odd prime exponent $e\ge7$, the program enumerates every odd base $b\ge3$ with $b^e\le 10^{50}+2$. It checks both neighbors $b^e\pm2$ with GMP's exact perfect-power predicate whenever the smaller member is at most the bound. The loop covered 6,969,354 choices of exponent and base, and found zero hits. [GMP exact perfect-power predicate](https://gmplib.org/manual/Number-Theoretic-Functions)
+
+The remaining nonsquare pairs are both expressible using exponents in $\{3,5\}$. Distinct positive integers raised to the same exponent $e\ge3$ have distance greater than two, leaving only a cube and a fifth power. For both signs the program enumerates every odd fifth-power base $b$ up to $\lfloor(10^{50}+2)^{1/5}\rfloor$. It filters out values for which $b^5\pm2$ fails to be a cubic residue modulo $2\cdot7\cdot9\cdot13\cdot19$, $31\cdot37\cdot43$, or $61\cdot67$. All tables are constructed by cubing every residue class. Each filter is a necessary condition. There were 1,441,057 surviving sign/base candidates, with zero cube hits after exact GMP and integer-root checks.
+
+The bounded computation was performed with `python all_powers.py 50` on the project Windows host, using the GMP library bundled with Git for Windows. Each limit and exponentiation uses exact integer arithmetic. A separate narrower enumeration `power_pairs.py` independently checked the bound $10^{40}$ for the prime-base problem. No program operation establishes the unbounded assertion.

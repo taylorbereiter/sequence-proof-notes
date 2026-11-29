@@ -1,0 +1,128 @@
+Why the two-dimensional certificates cover infinitely many generations
+
+The initial plane is zero except at the origin. If c is a site's bit
+and s is the sum at its four edge-neighbors, the next bit is bit c+2s
+of the rule number, numbered from zero. The observation window at time
+n is the centered square of side 2n+1. Digits on its geometric diagonal
+are the sites (d,d), 0≤d≤n, read in the indicated direction. The encoding
+base is 10 for a printed string of binary digits interpreted as a decimal
+number, and 2 for an ordinary evaluation in base two. Certain Mathematica
+snippets linked to diagonal records appear to sample a central axis.
+The ledger follows the named geometric diagonal, and reproduces all
+tabulated initial terms of each included sequence.
+
+1. Infinite plane, finite representation
+
+A uniform background b maps to the uniform background given by the rule at
+(b,4b). Represent any departure from b by its finite exceptional set.
+Only that set and its immediate neighbors can depart from the *next*
+background. State.advance applies the rule on precisely this finite union.
+At time n all exceptions lie inside the radius-n Manhattan diamond by
+induction. Thus a match of two whole-plane states, including their
+backgrounds, proves periodicity thereafter by determinism. Equality of
+displayed windows alone would not prove that assertion.
+
+2. Radial induction
+
+Write r=|x|+|y|, v=n−r. For each candidate, inside the radius-n diamond
+use a bit table indexed by time mod p, radius mod p, min(r,d), min(v,d).
+Outside the diamond use only the background. Learning the table proposes
+an invariant; its proof is a separate exhaustive check of the update.
+Check all sites at the starting generation, including the exterior
+background. A nonorigin axial site has one inward neighbor and three
+outward. A nonaxial site has two in each direction, and the origin has
+four outward neighbors. These are all geometries at a given r.
+
+Let B=start+d+2p+6. For r≥0, v≥−1, reduce either coordinate above B
+by multiples of p to (B−p,B]. This leaves the lookup for all inputs and
+the target identical, since the shifts to the arguments r and v are at
+most two, and all such reduced arguments remain above d. It also
+preserves time phases, the available axial/nonaxial types and n≥start.
+For v<−1 the update uses only background bits. Thus all infinitely many
+updates reduce to the finite checks in Radial.validate. Table discovery
+never needs to supply proof by extrapolation.
+
+3. Squares expanding at half speed
+
+For the four Square rules let u=max(|x|,|y|), a=min(|x|,|y|), b=u−a,
+c=floor(n/2)+margin−u. The bit with c≥0 depends only on the time phase
+modulo 2p, the residues of a,b,c mod p and the three arguments clipped
+above at depth d. Outside this square it is the background. This
+description permits differences between the diagonal, axes, boundary
+layers and periodic interior. A square symmetry suffices to take (u,a)
+as a representative of every orbit.
+
+The code first checks the complete initial state. An input at a neighboring
+site changes each spatial coordinate a,b,c by at most one, including at a
+reflection line. A one-step time increment changes floor(n/2) by at most
+one. Independently reduce large a,b,c modulo p, preserving
+n=2(a+b+c−margin)+parity ≥ start and preserving whether we are at a
+reflection line. Hence it suffices to check representatives up through
+B=start+d+2p+2margin+6 and c≥−1 for both time parities. For c<−1 all
+states in the update are homogeneous. The update is tested at each
+representative; a missing pattern key would fail this check.
+
+4. Geometric exceptions
+
+The separate notes growing-arms.txt and diagonal-parity.txt prove the
+invariants for rules 245/501, 785 and the diagonal-front class. Those
+proofs work on the infinite plane. Frontier and Paired only implement
+the diagonal observation their proofs establish.
+
+5. Turning an invariant into a generating function
+
+Fix a time residue modulo the model period P. For a periodic whole plane,
+the number of cells in the moving window is its area times the background
+plus a fixed signed exception count. For a radial invariant there are
+4r points on each nonzero shell. The interior contributes a sum of linear
+functions of r on arithmetic progressions, and the finitely many near-center
+and near-edge shells add constants or linear terms. The count is a polynomial
+of degree at most two in n on the chosen residue once the layers separate.
+
+In a half-speed square the orbit size is 8 off the axes and diagonals,
+4 on either line, and 1 at the origin. For each table entry the constrained
+coordinates a,b,c sum to floor(n/2)+margin. Each of them is either a fixed
+small integer or a fixed least admissible integer plus a nonnegative
+multiple of p. On a time residue modulo 2p, stars and bars gives, for k
+free coordinates, a binomial coefficient of degree k−1≤2 (or a single
+early occurrence for k=0). All least admissible integers are below d+p.
+The bound Square.polynomial_start places the sum above their total. Outside
+the square the area correction is also polynomial. Counts for the growing
+arms follow immediately by counting their sites.
+
+It follows that the denominator (1−x^P)^3 works for populations and
+first differences. A partial sum has denominator dividing (1−x^P)^4.
+For n=2^j−1 and P a power of two, the eventual residue is fixed. A
+quadratic evaluated there is a linear combination of 1,2^j,4^j.
+
+On a radial diagonal take r=2d. On a fixed phase n mod 2P the word
+splits into a fixed near-origin block, periodic interior, fixed-width
+transition at floor(n/2), and uniformly colored exterior. Summing each
+block as a base-b geometric series gives a linear combination of 1,
+b^((n−h)/2), b^(n−h) with phase-dependent coefficients, h=n mod 2P.
+The same split applies to a half-speed square with front at floor(n/2)
+plus its margin. A whole-plane cycle has a fixed exception word and
+uniform exterior; the arms, frontier and paired cases have the explicit
+blocks from the separate proofs. Reading the word in reverse yields the
+same possible rates. Thus over a step of length 2P the multipliers are
+1, b^P, b^(2P). The polynomial cutoff in check_catalog.py is deliberately
+larger than the sum of the finite boundary layers and their periods.
+
+Each recurrence just derived becomes exact after the bounded prefix.
+Multiplying by its denominator therefore produces a finite numerator.
+The program evaluates enough exact coefficients to determine every entry
+of that numerator. Comparing rational functions is an integer polynomial
+identity. For a claimed homogeneous recurrence, dividing its residual by
+the derived denominator gives every exception, including isolated failures
+after an apparently correct first step. For printed closed forms the JSON
+gives each parity as a sum of P(j)r^j, where n=2j+h. On the sequence side
+the program multiplies numerator and denominator by Q(−x) to extract the
+same parity. The subsequent rational-function comparison covers all j.
+
+The human-readable ledger identifies each individual check. Its scope is
+the listed generating functions, recurrences, closed forms and marked
+cross-reference. A catalog solution banner pertains to the site's formal
+statement. It can coexist with a false formula in the original OEIS entry.
+The ledger's algebraic/inductive checker is reproducible standard-library
+Python. These are reproducible certificates and paper proofs, without a blanket
+claim of independent priority or a Lean formalization of the automata.

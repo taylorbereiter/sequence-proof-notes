@@ -1,0 +1,35 @@
+# Reproducing the checks
+
+Most Python checks use the standard library. From the repository root, run:
+
+```sh
+python -B congruences/check_duchon.py
+python -B congruences/check_exceptional.py
+python -B congruences/check_binomial_levels.py
+python -B congruences/check_a079489.py
+python -B congruences/check_a008978_cubic.py
+python -B congruences/check_cubic_corollaries.py
+python -B primes/check_sqrtprime.py
+python -B primes/check_prime_sqrt.py
+python -B primes/check_square_root_square.py
+python -B primes/check_prime_cubes.py
+python -B automata/check_catalog.py
+python -B automata/check_line.py
+python -B automata/check_triangular_spectrum.py
+```
+
+The strip-walk check `python -B notes/check_strip_walks.py` uses SymPy. The full prime-count search `python -B bounds/sun_pi_sieve.py 1000000000` uses NumPy. The perfect-power search `python -B bounds/all_powers.py 50` uses a system GMP shared library. The two bounded checks cover every eligible input through the limits in the commands. [Dependencies and finite claims](bounds/)
+
+## Lean
+
+The checked versions were Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Start in the root of a configured Lake project using these versions and copy the `.lean` files from this repository's `lean/` directory into that project root. Create `.lake/build/lib/lean/` if needed. Compile the local dependencies first.
+
+```sh
+lake env lean Duchon.lean
+lake env lean LatticeGF.lean
+lake env lean PartitionShift.lean
+lake env lean -o .lake/build/lib/lean/SunFinite.olean SunFinite.lean
+lake env lean -o .lake/build/lib/lean/SunClassifier.olean SunClassifier.lean
+```
+
+In a project that also has the [formal-conjectures revision used here](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) built, run `lake env lean SunUpstream.lean` to verify the finite results against the upstream A237720 definitions. Run `lake env lean ProgressionPair.lean` for the elementary two-term case of progression avoidance. The infinite analytic tails in the prime manuscripts use the cited mathematical theorems in prose.

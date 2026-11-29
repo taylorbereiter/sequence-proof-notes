@@ -1,0 +1,43 @@
+Rules 245 and 501. Complete cross-shaped configuration proof
+
+Use the infinite square lattice, a single ON cell at the origin initially, and the r-th rule with the next cell equal to bit c+2s of r, indexed from bit zero, where c is its present state and s is the sum of its four neighbors. The homogeneous background alternates between 0 at even times and 1 at odd times. A defect is a cell with state different from this background. Dihedral symmetry allows coordinates (u,v)=(max(|x|,|y|),min(|x|,|y|)).
+
+For both rules, whenever k>=3 the exact defect sets are
+
+E(k), time 2k:    {v=0, u<=k} union {v=1, u<=k-1}
+O(k), time 2k+1:  {v=0, u<=k} union {(1,1)}.
+
+Here is the complete finite start, listing orbit representatives. In step 2 only rule 501 has the extra origin.
+
+time   defects
+0      00
+1      00
+2      10, plus 00 for rule 501
+3      00 10
+4      00 10 11 20
+5      00 10 20
+6      00 10 11 20 21 30
+
+The table follows by applying the stated update to each previous defect and its four neighbors, since all other sites evolve as the background.
+
+For the even-to-odd transition let h count adjacent defects, which are ON. In either rule an occupied cell becomes an odd-time defect (OFF) exactly when h is 0,1, or 4. An empty cell only becomes a defect if h=4 and the rule is 245. The complement of E(k) has no cells with h=4: the set is coordinatewise downward closed in absolute coordinates, so every exterior point has an exterior neighbor further from the origin. On the axes in E(k) the outer endpoints have h=1 and the others have h=4. The four diagonal cells of type (1,1) have h=4 since k>=3; the side cells of type (u,1), 2<=u<=k-1, have h=3 in the interior and h=2 at u=k-1. This proves E(k) maps to O(k).
+
+For the odd-to-even transition let h count adjacent defects, now OFF, so the number of ON neighbors is 4-h. On a defect, rule 501 outputs ON for all h, and rule 245 outputs ON for h>=1. Every defect in O(k) has a defect neighbor. On its complement both rules output ON exactly for h=1 or 2. A cell just outside O(k) either lies on the axis beyond the tip, has v=1 with u>=2, or has v>=2. In the axis case it has at most one defect neighbor. In the second case it has at most two, one on the axis and, when u=2, one of type (1,1). A cell with v>=2 has no defect neighbors. Therefore the even defect set is exactly O(k) together with its immediate lattice neighbors. This dilation includes the axis through radius k+1 and the side strips through radius k, and no other points. This is E(k+1). The proof is valid for every time by induction.
+
+For all n>=6 the corner-to-origin diagonal word of length n+1 consists of n-1 zeros followed by 11 when n is even, and n-1 ones followed by 00 when n is odd. The initial corner-to-origin words at n=0..5 are 1,10,00t,1110,00011,111110, with t=0 for 245 and t=1 for 501. For base b=2 or 10 and n>=6:
+even corner->origin = b+1;              even origin->corner = (b+1)*b^(n-1)
+odd corner->origin = b²*(b^(n-1)-1)/(b-1);  odd origin->corner = (b^(n-1)-1)/(b-1).
+
+The generating functions follow exactly from D(x)=(1-x²)(1-b²x²), since each parity tail is a linear combination of a constant and b^n. Numerator coefficients indexed 0..9 below are a(n)-(1+b²)a(n-2)+b²a(n-4), using zero when the index is negative. They vanish at every n>=10 by the tail proof.
+
+rule/base/direction   coefficients of D(x)G(x) in ascending order
+245/10/corner-first   1,10,-101,100,111,0,-1100,-10,0,1000
+245/10/origin-first   1,1,-101,10,11100,0,-11000,-1000000,0,1000000
+245/2/corner-first    1,2,-5,4,7,0,-12,-2,0,8
+245/2/origin-first    1,1,-5,2,28,0,-24,-64,0,64
+501/10/corner-first   1,10,-100,100,10,0,-1000,-10,0,1000
+501/10/origin-first   1,1,-1,10,1000,0,-1000,-1000000,0,1000000
+501/2/corner-first    1,2,-4,4,2,0,-8,-2,0,8
+501/2/origin-first    1,1,-1,2,8,0,-8,-64,0,64
+
+Consequently the recurrence a(n)=(1+b²)a(n-2)-b²a(n-4) fails precisely at n=6,7,9 among n>4 in all eight encodings. The four rule-501 entries explicitly assert that range in the conjecture; their generating functions and parity formulas are correct. At n=6 the four residuals are -1000,-1000,-8,-8 in the order above. Rule-245 A287129, A287130, A287131 and A287132 only conjecture the generating function and parity formulas, and all those statements hold. A287130's live brief records a previous solve in PR 35510. Its OEIS source is https://oeis.org/A287130.
