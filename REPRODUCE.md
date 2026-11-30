@@ -1,5 +1,7 @@
 # Reproducing the checks
 
+For A096352, run `python primes/check_dyadic_almost_prime_rows.py`. For A354073 and the A146542 extension, the [catalogue verification](notes/multiperfect-preimages.md) and [ordered preimage enumeration](notes/a146542-perfect-preimages.md) give commands and identify the two original input files. With the pinned Lean and Mathlib versions below, run `lake env lean lean/PerfectPreimage1279.lean` for the explicit perfect-number witness.
+
 Most Python checks use the standard library. From the repository root, run:
 
 ```sh
