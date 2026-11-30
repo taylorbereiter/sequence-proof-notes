@@ -2,6 +2,10 @@
 
 Mathematical proofs, counterexamples and reproducible checks released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The derivations, code and internal proof checks were AI-assisted. Each result identifies its source, verification method and known earlier work.
 
+## The shape of optimal square configurations
+
+Every sufficiently large configuration that maximizes the number of planar squares agrees, after a similarity, with a full lattice disk except at O(n^(1/3)) sites in a shrinking boundary annulus. This gives the bounded Hausdorff-distance version of Conjecture 5.5, proposed by Benoît Jubin in the paper of Kurz, Munn and van der Sanden. The maximum has a second term of −n/4, with error O(n^(5/6)). Munn's Conjecture 5.2 about exact disk optimality for almost every size remains open. This is an internally reviewed AI-assisted preprint. [Paper (PDF)](geometry/square-disk-stability.pdf) · [Main results and proofs](geometry/square-disk-stability.md) · [Original conjectures](https://oeis.org/A051602/a051602_2.pdf)
+
 ## The asymptotic maximum number of squares
 
 An AI-assisted preprint gives the asymptotic maximum number of squares spanned by n arbitrary planar points. Its leading coefficient is (π−2)/(4π), matching Peter Munn's lattice disk construction. At 452 points a one-point swap spans 18,454 squares while every circular lattice selection, including arbitrary choices on its boundary, spans at most 18,453. This disproves Conjecture 5.1 of Kurz, Munn and van der Sanden. The almost-every-size assertion, Conjecture 5.2, remains open. The proofs have been checked internally. External specialist review and worldwide priority are unverified. [Paper (PDF)](geometry/maximum-square-asymptotic.pdf) · [Full text](geometry/maximum-square-asymptotic.md) · [452-point certificate and diagram](geometry/circle-counterexample-452.md)

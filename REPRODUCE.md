@@ -1,5 +1,17 @@
 # Reproducing the checks
 
+## The shape and second term of the square maximum
+
+The analytic proof is in the [paper](geometry/square-disk-stability.pdf) and its [LaTeX source](geometry/square-disk-stability.tex). The following five Python programs use the standard library. They check integral formulas, lattice scores, small boundary configurations and disk deformations. The infinite-size claims use the proofs in the paper.
+
+```sh
+python -B geometry/check_disk_profile.py
+python -B geometry/check_swap_stability.py
+python -B geometry/check_radial_square_identity.py
+python -B geometry/check_disk_interpolation.py
+python -B geometry/check_mean_disk_squares.py
+```
+
 ## The asymptotic square maximum and the 452-point exception
 
 Run these standard-library programs from the repository root.
