@@ -1,5 +1,18 @@
 # Reproducing the checks
 
+## Digital prime conditions, factor counts and circular seatings
+
+Run from the repository root with Python 3. The scripts use the standard library. The manuscripts supply the infinite arguments and cite the analytic inputs.
+
+```sh
+python -B primes/check_conditional_digit_primes.py
+python -B primes/check_balazard_jensen.py
+python -B primes/check_balazard_harmonic_modes.py
+python -B primes/check_two_digit_primes.py
+python -B notes/check_seating_diagonals.py
+python -B primes/check_section_i.py
+```
+
 ## Digit permutations, prime distances and divisor matchings
 
 Run the following commands from the repository root. The second decimal compatibility check requires SymPy. All other Python checks in this group use the standard library.
