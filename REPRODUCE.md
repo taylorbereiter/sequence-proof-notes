@@ -1,5 +1,16 @@
 # Reproducing the checks
 
+## Discrete square bounds
+
+Run the two standard-library checks from the repository root.
+
+```sh
+python -B geometry/check_unrestricted_square_bound.py
+python -B geometry/check_square_window_integrals.py
+```
+
+The first verifies the numerical proof margins and the Gaussian integer decomposition on exact finite configurations. The second checks cell integrals and translation errors by rational arithmetic. The mathematical arguments for unbounded point sets are in the two accompanying manuscripts.
+
 ## Planar squares and prime digit frequencies
 
 These standard-library scripts check the finite calculations accompanying the proofs.

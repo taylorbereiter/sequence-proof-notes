@@ -26,6 +26,8 @@ In a Lake project with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dc
 
 | Result | What was established | Evidence |
 | --- | --- | --- |
+| Squares in arbitrary planar point sets | For every set of n points, the asymptotic upper coefficient for squares falls from 1/8 to at most 349/2800. The proof combines square diagonals in Gaussian integer residue classes with the robust sumset theorem of Shao and Xu. | [Universal bound](geometry/unrestricted-square-bound.md) |
+| Lattice windows and translation differences | The disk coefficient is sharp even when different lattice classes use different windows. A finite inequality bounds the excess for arbitrary point sets by their changes under two perpendicular translations. | [Mixed integral and finite bound](geometry/mixed-square-bound.md) |
 | Squares in a planar domain | The integral printed in Conjecture 5.6 of Kurz, Munn and van der Sanden exceeds their bound even on the disk. For the integral that counts lattice squares, the disk is the unique maximizer and the deficit controls distance to a disk. The rearrangement extends to finite patterns on a circle. | [Proof and normalization](geometry/squares-in-a-planar-domain.md) |
 | Prime frequencies of every decimal digit | For almost every even digit length there is an explicit asymptotic for the primes in which all ten digits occur a prime number of times. The reciprocal tail constant is 7/64. | [Proof and local factors](primes/ten-frequency-width-asymptotic.md) |
 | Antihydra halting inputs | Every finite run of consecutive even inputs can be translated into an arithmetic progression of all-halting runs. The conjectured density along the original positive inputs remains open. | [Proof and scope](notes/antihydra-halting-blocks.md) |
