@@ -18,6 +18,8 @@ python -B primes/check_prime_sqrt.py
 python -B primes/check_square_root_square.py
 python -B primes/check_prime_cubes.py
 python -B primes/check_bertrand_ratio.py
+python -B primes/check_disjoint_bertrand.py
+python -B primes/check_prime_array_limits.py
 python -B primes/check_bertrand_lower_constant.py
 python -B congruences/check_a362676_binary.py
 python -B notes/check_deficient_multiplier.py

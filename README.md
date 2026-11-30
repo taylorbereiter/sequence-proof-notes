@@ -26,6 +26,8 @@ In a Lake project with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dc
 
 | Result | What was established | Evidence |
 | --- | --- | --- |
+| A380277 | Every row of von Brömssen's duplicate-free array continues indefinitely. The rows partition all primes and start at the successive Ramanujan primes. | [Proof and original question](primes/disjoint-bertrand-rows.md) · [Finite certificate](primes/check_disjoint_bertrand.py) |
+| A229607–A229610 | Every row of Kimberling's four arrays has a positive finite scaled limit. Exact bounds certify all sixteen decimal prefixes reported in 2013. | [Proof and bounds](primes/prime-array-limits.md) · [Shevelev's earlier first-column characterization](primes/tripling-first-columns.md) |
 | A055496 and A006992 | Ordowski's two Bertrand prime sequences have a limiting ratio strictly between 5.1648264069 and 5.1648264086. Bounds also certify the reported nine and twelve decimals of the individually normalized limits. | [Ratio and historical numerical estimates](primes/bertrand-prime-ratio.md) · [Twelve-decimal proof](primes/bertrand-lower-constant.md) |
 | A362676 | The exponent of 2 in the nth term is $3v_2(n)+s_2(n)+1$, where $s_2(n)$ counts its binary ones. This treats the prime 2. Wentao Li previously proved the original conjecture for primes at least 5. | [Binary valuation and prior work](congruences/a362676-binary.md) |
 | A215926 | Every attained multiplier has a positive natural density. The density above threshold $y$ is asymptotic to $e^{-\gamma}/\log y$. This extends Li's structural analysis and applies a classical abundance estimate of Erdős. Marcus's original conjectures remain open. | [Distribution proof and sources](notes/deficient-multiplier-distribution.md) |
