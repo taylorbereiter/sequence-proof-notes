@@ -17,6 +17,10 @@ python -B primes/check_sqrtprime.py
 python -B primes/check_prime_sqrt.py
 python -B primes/check_square_root_square.py
 python -B primes/check_prime_cubes.py
+python -B primes/check_bertrand_ratio.py
+python -B primes/check_bertrand_lower_constant.py
+python -B congruences/check_a362676_binary.py
+python -B notes/check_deficient_multiplier.py
 python -B primes/check_factorial_prime_ratios.py
 python -B automata/check_catalog.py
 python -B automata/check_line.py
