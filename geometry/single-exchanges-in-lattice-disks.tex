@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,calc,graphicx,microtype,xcolor}
+\usepackage[colorlinks,linkcolor=teal!55!black,citecolor=teal!55!black,urlcolor=teal!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{When moving one lattice point improves a square count}
+\author{Research directed by \texttt{@taylorbereiter}\\
+\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}\maketitle
+
+Peter Munn asked whether, for almost every integer \(n\), some disk in a square lattice contains precisely \(n\) points and gives as many squares as any arrangement of \(n\) planar points. The center and radius can change with \(n\). Here “almost every” means that the proportion of exceptions among the first \(N\) integers tends to zero. In this paper we certify exceptions at consecutive sizes and prove estimates on the gain from a single exchange of lattice sites. Original problem, Conjecture 5.2 of Kurz, Munn and van der Sanden~\cite{r1}
+
+\subsection*{What can be gained by moving one point?}
+
+Fix \(n\), choose the center uniformly in a unit grid cell, and take its \(n\) nearest grid points. With probability tending to one as \(n\) increases, moving one occupied point to an empty grid site strictly increases the square count. Given any target probability below one, there is a constant \(c>0\) such that the gain exceeds \(c n^{1/4}\) with at least that probability for all sufficiently large \(n\). The proof identifies two specific boundary sites from columns near a tangent to the disk. \hyperref[sec:translated-disk-swap-gains]{Tangent calculation and center-area theorem}
+
+There is a second way to sample. Fix a center away from the four points with both coordinates integral or half-integral modulo the grid. Then for a density-one set of sizes the best exchange gains more than \(\eta_n n^{1/4}\), for every sequence \(\eta_n\to0\). This holds for every way to choose the final sites when their distances tie. It even holds in windows of \(H\) consecutive sizes beginning at \(N+1\), as long as \(H/\sqrt N\to\infty\). The center can be chosen afresh for each whole window subject to a fixed positive separation from those four points. A sampling theorem for translated lattice sites in annuli proves this version. \hyperref[sec:radial-sampling]{Radial sampling and exchanges}
+
+For a center selected to give the highest circular square count at each size, we prove a different statement. At almost every size, every such center has a nonzero difference in the limiting scores on opposite sides of at least one coordinate tangent. More precisely, the proportion with an optimizing center whose normalized difference is smaller than any given vanishing tolerance tends to zero. The proof also covers centers whose square counts fall within \(o(n^{3/4})\) of the best disk. It uses independent harmonics from primes representable as sums of two squares. To turn that difference into an exchange, the integer sites on both sides must be close enough to the circle. We prove the required rounding for typical centers and for prescribed centers. Obtaining it at a center selected to maximize the count separately for each size is the remaining gap. \hyperref[sec:optimal-centers-and-exchanges]{Proof for optimizing centers}
+
+\subsection*{Exact examples}
+
+For 1,221 points a single exchange produces 135,151 squares, compared with the maximum of 135,150 over all full disks. Two consecutive sizes, 2,144 and 2,145, also give strict gaps. In both examples one moves a site to the same previously omitted location. For 3,218 points the corresponding counts are 939,978 and 939,976. For 3,342 points they are 1,013,853 and 1,013,852. These examples place lower bounds on the unrestricted maximum. The upper bounds for the disks exhaust their possible centers using exact rational comparisons. At all five displayed sizes an exact boundary optimization shows that the witness beats even disks allowed to keep an arbitrary subset of sites on their circumference. A second count constructs the other two corners of each possible diagonal of the witness. The published proof gives each starting center and names the point to remove and the point to add. \hyperref[sec:more-full-disk-exceptions]{Exact certificates and verification program}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.90\linewidth]{single-disk-exchange.png}
+\caption{Left: the two sites changed in a disk that already attained the circular maximum. Right: the theoretical boundary profile for three fractional radii \(f\). An actual exchange also incurs the cost of rounding to grid sites.}
+\end{figure}
+
+A separate enumeration through circumcenters checks fifteen selected sizes, including the earlier 452-point example. At all fifteen a witness exceeds the maximum for full disks. At fourteen it even exceeds the maximum allowing arbitrary choices on the circumference. At 2,407 points the witness gives 525,754 squares, tying the best arbitrary boundary selection and beating the best full disk by one. The sizes were selected by searching for improvements and do not furnish an estimate of their frequency. Circumcenter certificate~\cite{r2} \enspace Complete data and witnesses~\cite{r3}
+
+We also give a sufficient condition for a positive upper density of exceptions. It asks how well a short list of quadratic residues with a real shift covers a circle. The condition concerns one real shift and an integer modulus, and the geometric implication is uniform over every disk center. Proving the required covering estimate is open here. \hyperref[sec:modular-parabola-cover]{Conditional reduction}
+
+The present results leave open whether infinitely many sizes defeat all disks and whether the exceptional sizes have positive upper density. Our earlier work gave an example at 452 points and an asymptotic formula for the highest circular square count. The new exchange estimates concern the change from an individual disk to a competing set. The geometric and probabilistic arguments build on the earlier site-score expansion and phase field. This preprint was prepared with OpenAI Codex under the direction of @taylorbereiter. It has received internal AI proof checks. External specialist review and priority remain unconfirmed. The earlier 452-point certificate~\cite{r4} \enspace The uniform third term~\cite{r5}
+
+\clearpage\section{A single exchange improves almost every translated lattice disk}\label{sec:translated-disk-swap-gains}
+
+For each cardinality \(n\), translate the center of a disk uniformly in the unit square and take its \(n\) nearest integer sites. Let \(M_n\) be the number of additional squares gained by the best single exchange of an occupied site for an omitted lattice site, with zero allowed. For every sequence \(\eta_n\to0\), the probability that \(M_n>\eta_n n^{1/4}\) tends to one. More quantitatively, the limiting upper proportion with gain at most \(h(n/\pi)^{1/4}\) is \(O(h^{2/3})\) for \(0<h\le1\). The cardinality is fixed throughout each center experiment. Peter Munn's conjecture asks whether at least one center attains the global optimum at almost every cardinality. The exceptional centers in this theorem can still include such a center. Original conjecture, \S{}5~\cite{r1}
+
+Let \(D=D_R(u)\), \(D^0=D_R(0)\), \(u=(a,b)\in[-1/2,1/2]^2\). Write \(\sigma_p={\bf1}_{D}(p)-{\bf1}_{D^0}(p)\) and \(e_\theta=(\cos\theta,\sin\theta)\). Use the angular discrepancy
+\[
+ T(\theta)=\sum_p\sigma_p{\bf1}_{p\cdot e_\theta>0}-2R u\cdot e_\theta .
+\]
+Either convention on a half-plane boundary changes this quantity by \(O(1)\) uniformly. The nonzero \(\sigma_p\) lie in an annulus of bounded width, and its intersection with a line through zero consists of two bounded segments. For \(\big||p|-R\big|=O(1)\) the translated one-site expansion is
+\[
+ F_D(p)=C(R,u)-|p-u|^2+T(\arg p)+O(1),                         \tag{1}
+\]
+uniformly, whether or not \(p\in D\). Here \(F_D(p)\) counts squares with the other three vertices in \(D\), and \(C(R,u)=(|D^0|-1)/2+|u|^2\). To obtain (1), expand the indicators of the three other vertices about \(D^0\). The centered degree equals \((|D^0|-1)/2-|p|^2+O(1)\). Each signed edit \(q\) adds its semicircle indicator, apart from \(O(1)\) exceptional sites near quarter-turns of \(p\). The terms involving two or more edits cost \(O(1)\), since a square with \(p\) and two additional annular vertices must use an exceptional site. These are equations (3) and (4) and their geometric estimates in the earlier preprint. Finally \(2R u\cdot e_{\arg p}=2u\cdot p+O(1)\). This also proves (1) for an omitted \(p\). Centered scores and codegrees~\cite{r6}
+
+Set \(f=\{R\}\), define \(P_{f,b}(y)=\lfloor f+b-y\rfloor-\lfloor f-b-y\rfloor-2b\), and let
+\[
+ I(f,b,t)=\int_0^t P_{f,b}(x^2/2)\,dx .
+\]
+The integrand belongs to \(\{-q,1-q\}\), where \(q=\{2b\}\), and is periodic of mean zero as a function of \(y=x^2/2\).
+
+\textbf{Tangent limit.} Uniformly in \(u\) and \(|t|\le T_0\) for any fixed \(T_0\),
+\[
+ \frac{T(t/\sqrt R)-T(0)}{\sqrt R}=I(\{R\},b,t)+o(1).           \tag{2}
+\]
+In fact the error tends to zero uniformly when \(T_0=o(R^{1/5})\). In particular, the local difference between angles \(\pm t/\sqrt R\) tends to the jump \(2G(\{R\},b)\) after normalization whenever \(t\to\infty,\ t=o(R^{1/5})\), where
+\[
+ G(f,b)=\int_0^\infty P_{f,b}(x^2/2)\,dx
+       =\frac1{\pi}\sum_{m\ge1}\frac{\sin(2\pi m b)\cos(2\pi m f-\pi/4)}{m^{3/2}}.     \tag{3}
+\]
+
+For \(t>0\), the difference of open semicircles adds an upper wedge at the point with vertical positive radius and subtracts its negative. Matching the sites of the two wedges by \(p\mapsto-p\) cancels \(D^0\). Endpoint conventions on the two boundary rays have \(O(1)\) effect on the signed annular sum. Write a site in the upper wedge as \((-X,Y)\), \(X,Y\) nonnegative integers, \(X\le Y\tan(t/\sqrt R)\). Only sites within bounded distance of radius \(R\) affect the signed count. They have \(Y=R+O((T_0+1)^2)\), and changing the wedge condition to \(0\le X\le t\sqrt R\) changes the count by \(O(1+(T_0+1)^3/\sqrt R)\). Indeed only this many endpoint columns can change; in each, the two translated disks differ by \(O(1)\) sites near the top boundary. Up to that error the signed count is
+\[
+ \sum_{0\le X\le t\sqrt R}\left[
+  \left\lfloor b+\sqrt{R^2-(X+a)^2}\right\rfloor
+  -\left\lfloor-b+\sqrt{R^2-(X-a)^2}\right\rfloor\right].
+\]
+The lower endpoints on \(Y\ge0\) coincide here since all these \(X=o(R)\). The two square roots are \(R-X^2/(2R)+O(\eta)\) with \(\eta=C[(T_0+1)/\sqrt R+(T_0+1)^4/R]\), uniformly. With \(x=X/\sqrt R\), either floor can change only when \(x^2/2\) is within \(\eta\) of a fixed residue class modulo one. For \(0\le x\le T_0\) this is a union of \(O((1+T_0)^2)\) intervals of total length \(O(\sqrt\eta+(1+T_0)\eta)\). The first two intervals cost \(O(\sqrt\eta)\); use the inverse derivative \(O(k^{-1/2})\) on successive unit intervals at \(x^2/2\asymp k\). Thus the number of bad grid abscissas divided by \(\sqrt R\) costs this measure plus \(O((1+T_0)^2/\sqrt R)\). The same last term bounds the Riemann-sum error for the step function in (2). Finally
+\[
+2R\big[u\cdot e_{t/\sqrt R}-u\cdot e_0\big]/\sqrt R
+   =2bt+O((1+T_0)^2/\sqrt R+(1+T_0)^3/R).
+\]
+All listed errors are \(o(1)\) if \(T_0=o(R^{1/5})\). Negative \(t\) follows by the reflected upper wedge, or by reflecting in the horizontal axis, which sends \(b\) to \(-b\) and \(I\) to \(-I\). This proves (2) uniformly, including cap-tangency ties.
+
+For (3), substituting \(y=x^2/2\) gives weight \(y^{-1/2}/\sqrt2\). A bounded primitive of \(P_{f,b}\), resulting from its boundedness and zero period mean, yields a tail \(O(1/t)\) uniform in \(f,b\) for \(t\ge1\). Its Fourier coefficients before the substitution \(f-y\) are \(\sin(2\pi m b)/(\pi m)\) for \(m\ne0\). Apply Fejér truncation to the periodic step function. These approximants remain uniformly bounded with uniformly bounded periodic primitives, so the tails of all their weighted integrals have the same \(O(1/t)\) estimate. On bounded intervals dominated convergence applies away from the discrete discontinuities. Integration of \(e^{-\pi i m x^2}\) on the positive half-line gives \(e^{-\pi i/4}/(2\sqrt m)\) for \(m>0\). Absolute convergence of the resulting series gives the assertion and continuity of \(G\).
+
+For each fixed \(f\), \(G(f,\cdot)\) has only a small sublevel set, uniformly in \(f\):
+\[
+ \big|\{b\in[-1/2,1/2]:|G(f,b)|\le h\}\big|\ll h^{1/3}.        \tag{4}
+\]
+For a direct proof truncate the \(y\)-integral at an integer \(M\). Off the at most two knots \(f\pm b\in\mathbb Z\) modulo one, differentiation with respect to \(b\) gives
+\[
+ G'_M(f,b)=\frac1{\sqrt2}\sum_{\pm}\left[
+   \sum_{k=0}^{M-1}(k+\{f\pm b\})^{-1/2}-2\sqrt M\right].
+\]
+This follows by differentiating the moving endpoints of the constant floor terms; the constant term \(-2b\) accounts for the two subtractions. The expression and its first two derivatives converge uniformly on each compact subinterval avoiding the knots (subtract the integral term when taking the first limit). Hence on those intervals
+\[
+ \partial_b^3G(f,b)=\frac3{4\sqrt2}\sum_{k\ge0}\left[
+ (k+\{f+b\})^{-5/2}+(k+\{f-b\})^{-5/2}\right]\ge\frac{3}{2\sqrt2}.
+\]
+If a subset of length \(m>0\) in one such interval has \(|G|\le h\), choose four of its points with successive gaps \(\ge m/8\), e.g. using its measure quantiles. The third divided difference has absolute value \(O(h/m^3)\), and equals \(G'''(\xi)/3!\) at an intermediate point. Summing over the at most three subintervals proves (4).
+
+\subsection*{Tangent columns and a common threshold}
+
+Use \(x=\lfloor R+a\rfloor-j\) with integer \(j\ge1\). Write \(\alpha=\{R+a\}\), \(d=j+\alpha\), \(\tau=\sqrt{2Rd-d^2}\), \(t=\sqrt{2d}\). The endpoints in that column have real ordinates \(b\pm\tau\). In each fixed finite collection of these columns, the nearest inner and outer integer sites at the upper and lower endpoints have angular discrepancies, after subtracting \(T(0)\) and dividing by \(\sqrt R\), of \(+I(f,b,t)+o(1)\) above and \(-I(f,b,t)+o(1)\) below. Their angles differ from \(\pm t/\sqrt R\) by \(O_j(1/R)\), which changes the normalized discrepancy by \(o(1)\) by (2), since \(I\) is uniformly Lipschitz in \(t\). Squared-radius differences from \(R^2\), normalized by \(\sqrt R\), are \(2t\) times the signed vertical rounding errors, up to \(o(1)\). Write \(z_+=\{b+\tau\}\), \(z_-=\{b-\tau\}\). Away from endpoints that are integers, the four normalized scores, relative to the common baseline \(C(R,u)-R^2+T(0)\) in (1), are therefore
+\[
+\begin{array}{c|cc}
+ &\text{occupied}&\text{omitted}\\\hline
+\text{upper}&I+2tz_+&I-2t(1-z_+)\\
+\text{lower}&-I+2t(1-z_-)&-I-2tz_- .
+\end{array}                                                     \tag{5}
+\]
+At a tied endpoint the site exactly on the circle is occupied and the next strictly exterior site is at vertical distance one; the corresponding limiting formulas should use that convention. Such endpoints are null events in the center-area application.
+
+The column phases alone cannot force an improvement for every possible set of rounding phases across finitely many columns. Indeed \(-qt\le I\le(1-q)t\). At \(\tau\bmod1\in\{0,1/2\}\) both endpoint fractions are equal and their two possible common values are \(q/2\) and \((1+q)/2\). If \(I>0\) choose the former. The upper omitted and lower occupied scores then lie on the correct sides of zero with margins at least \(t\), since \(2t(1-q/2)-I\ge t\); the other two already have the required signs. If \(I<0\) choose the latter; the two adverse margins are at least \(2t(1+q)/2+I\ge t\). For \(I=0\), any nontied phases work. For \(q=0\) all \(I\) vanish. These choices therefore make every occupied score at least the shared baseline, and every omitted score at most it, across any finite list of columns at this tangent. This is a statement about the limiting model when phases may be assigned freely.
+
+\subsection*{Typical centers}
+
+The converse effect in area requires no independence hypothesis on optimizing centers. Fix a cardinality \(n\), write \(r=\sqrt{n/\pi}\), and for each center \(u\) let \(R_n(u)\) be the \(n\)-th nearest distance. Almost every center has no boundary tie, and then defines a unique \(n\)-site disk. Let \(M_n(u)\) be the greatest gain achievable by a single one-for-one exchange with another lattice site, allowing gain zero. For every \(\delta>0\),
+\[
+ \big|\{u\in[-1/2,1/2]^2:
+     M_n(u)/\sqrt r < 2\max(|G(\{r\},u_x)|,|G(\{r\},u_y)|)-\delta\}\big|
+         \longrightarrow0 .                                    \tag{6}
+\]
+Here and below measure is planar Lebesgue measure. By (4),
+\[
+ \limsup_{n\to\infty}\big|\{u:M_n(u)\le h\sqrt r\}\big|\ll h^{2/3},\qquad 0<h\le1. \tag{7}
+\]
+In particular for every sequence \(h_n\to0\) the exceptional area at \(h_n\sqrt r\) tends to zero. Since \(r=\sqrt{n/\pi}\), the gain scale is \(n^{1/4}\). The surviving family of centers may still contain a global optimum at each cardinality.
+
+Pass to any subsequence with \(\{r\}\to f\) on the torus. Uniform disk discrepancy gives \(R_n(u)=r+O(r^{-1/3})\) in all centers by evaluating the count just below and at its \(n\)-th threshold. The count estimate is uniform for translated disks. Uniform lattice estimate~\cite{r7}
+
+In particular all tangent limits in fixed columns use phase \(f\), up to \(o(1)\); continuity in \((f,b)\) for finite \(I\) follows either from dominated convergence or the explicit exceptional-interval bounds above. Fix a tangential center coordinate \(b\). If \(G(f,b)\ne0\), choose \(J\) large enough that all \(t=\sqrt{2(j+\alpha)}\), \(j\ge J,\ 0\le\alpha\le1\), give \(|I-G(f,b)|<\delta/16\). For \(G(f,b)>0\), seek a nearly exterior upper endpoint in an even column and a nearly interior lower endpoint in an odd column. Specifically, ensure \(1-z_+<c\delta/\sqrt{j+1}\) in one and \(1-z_-<c\delta/\sqrt{j+1}\) in the other. If \(G(f,b)<0\), choose a lower exterior site with \(z_-<c\delta/\sqrt{j+1}\) and an upper occupied site with \(z_+<c\delta/\sqrt{j+1}\). A sufficiently small absolute \(c>0\) works, using shorter interior subintervals to keep strict separation from ties and a fixed positive margin for rounding errors. By (1) and (5), such an exchange gains at least \((2|G(f,b)|-\delta/2)\sqrt r\) for large \(n\) with any fixed upper column cutoff \(K\). The codegree subtraction in an actual swap is at most three squares and is absorbed. When \(2|G(f,b)|<\delta\) the asserted one-axis lower bound already holds.
+
+Write \(R=R_n(a,b)\). The function \(g(a)=R+a\) is monotone and Lipschitz because the \(n\)-th distance is 1-Lipschitz (translate every site distance bound before taking its order statistic). Also \(g(1/2)-g(-1/2)=1\) by integer periodicity. At fixed \(J\le j\le K\) the phase \(\tau\) differs uniformly from \(\sqrt{2r}\sqrt{j+\alpha}\) by \(o(1)\), for \(\alpha=\{g(a)\}\): the discarded \(-(j+\alpha)^2\) term costs \(O_K(r^{-1/2})\), and replacing \(R\) by \(r\) costs still less. With \(\alpha\) Lebesgue distributed on \([0,1]\), all finitely many phases \(\sqrt{2r}\sqrt{j+\alpha}\bmod1\), \(J\le j\le K\), converge jointly to independent uniform circle variables. For any nonzero integer vector their linear combination is a nonconstant analytic function of \(\alpha\) multiplied by \(\sqrt{2r}\). Nonconstancy follows by taking successive derivatives at any interior point: after a diagonal factor the system is a Vandermonde matrix in the distinct numbers \((j+\alpha)^{-1}\). Its oscillatory integral tends to zero by deleting small neighborhoods of the finitely many stationary points and integrating by parts on the rest. This proves the assertion by Weyl's criterion.
+
+Thus under uniform \(\alpha\), the limiting probability that the required even column is absent is at most \(\prod_{J\le j\le K,\ j\ {\rm even}}(1-c'\delta/\sqrt{j+1})\), with the analogous odd bound. Both tend to zero as \(K\to\infty\), after \(n\to\infty\). Changes of variables for the monotone Lipschitz \(g\) send \(g'(a)\,da\) to Lebesgue measure on a length-one interval, so these bounds apply to \(\int_{\rm bad}g'(a)\,da\). Here the bad set is the set failing the one-axis lower bound for the \textbf{full} best gain \(M_n\). It is invariant under \(a\mapsto-a\) because the lattice and square gains are reflection invariant. \(R_n(a,b)\) is even in \(a\), hence \(R'_n(a,b)\) is odd almost everywhere and \(\int_{\rm bad}g'(a)\,da\) equals its plain Lebesgue length. This proves the one-axis estimate for almost every \(b\); exceptional horizontal ties, if any, can be discarded by Fubini. Dominated convergence removes the conditioning in \(b\). Exchanging axes and taking a union bound give (6) on every subsequence, hence along the full sequence. For (7), use (6) with \(\delta=h\) and apply (4) independently to the two coordinates of a uniformly distributed center.
+
+\clearpage\section{One-point exchanges at a prescribed center on short runs of cardinalities}\label{sec:radial-sampling}
+
+For a center $u$ in the unit square torus, an $n$-site circular selection takes the $n$ nearest lattice sites to $u$, resolving any last-shell tie arbitrarily. For such a selection let its best gain be the largest increase in the number of squares obtained by replacing one site by another lattice site, with zero permitted. Write $M_n(u)$ for the \textbf{minimum} of this best gain over all tied selections. Set $r_n=\sqrt{n/\pi}$, $\mathcal H=(\tfrac12\mathbb Z^2)/\mathbb Z^2$, and let $G(f,t)$ be the periodic tangent profile in the \hyperref[sec:translated-disk-swap-gains]{tangent calculation},
+
+\[
+G(f,t)=\int_0^\infty \big[\lfloor f+t-x^2/2\rfloor-\lfloor f-t-x^2/2\rfloor-2t\big]\,dx.
+\]
+
+For every fixed $\delta>0$ and every sequence of integer windows $I=(N,N+H]$ with $N\to\infty$ and $H/\sqrt N\to\infty$,
+
+\[
+\sup_u \frac1H\#\left\{n\in I:\frac{M_n(u)}{\sqrt{r_n}}
+<2\max_{j=1,2}|G(\{r_n\},u_j)|-\delta\right\}\longrightarrow 0. \tag{1}
+\]
+
+The supremum permits choosing a different center for each entire window. The center in a single count over $n$ is fixed. In particular, for $0<h\le1$ and $\kappa>0$,
+
+\[
+\limsup\ \sup_{\operatorname{dist}(u,\mathcal H)\ge\kappa}
+\frac1H\#\{n\in I:M_n(u)\le h\sqrt{r_n}\}\ll h/\kappa .                 \tag{2}
+\]
+
+Consequently every fixed center outside $\mathcal H$ admits an improving exchange of size exceeding $\eta_n n^{1/4}$ for a density-one set of cardinalities whenever $\eta_n\to0$. The same conclusions hold on the indicated moving windows. The four half-periods are excluded from (2) because both components of their profile vanish identically.
+
+\subsection*{Sampling the radii at lattice sites}
+
+Put $R_n(u)$ equal to the distance of the $n$-th nearest site, keeping multiplicities. Fix distinct positive integers $j_1,\ldots,j_k$, write $u=(s,t)$ modulo the lattice, write $e(z)=\exp(2\pi i z)$, and put $a=\{R\}$. Consider the vector
+
+\[
+\left(a,\ \left\{\sqrt{2R}\sqrt{j_1+\{a+s\}}\right\},\ldots,
+\left\{\sqrt{2R}\sqrt{j_k+\{a+s\}}\right\}\right).                   \tag{3}
+\]
+
+As $R$ runs over the distances $|p-u|$ in an interval of radii contained in $[T,2T]$ of length $L\to\infty$, with one sample per lattice site $p$, these vectors converge in distribution to Lebesgue probability on the product of $k+1$ circles. This holds along every such sequence, even when $u$ depends on the interval.
+
+First, any fixed subinterval of fractional radii of length $b$ contains $2\pi m b+O(T^{2/3}+1)$ sites in the unit shell $m\le R<m+1$, uniformly in $u$ and $m\asymp T$. This follows by subtracting the uniform circle estimates at its endpoints; an open circle is handled by a limit of closed circles. In particular $a$ alone converges to uniform measure, uniformly over centers. We can discard the partial unit shells at the two ends at cost $O(T)=o(TL)$. Uniform circle-discrepancy estimate and its smoothing proof~\cite{r8}
+
+For a nonzero integer frequency vector $(b_j)$ in the last $k$ coordinates, put $g(z)=\sum_j b_j\sqrt{j+z}$ for $0\le z\le1$. This analytic function is not affine. Indeed an affine identity on an interval extends to positive real $z$, and the expansion at infinity first forces the affine polynomial to vanish and then gives $\sum_j b_j j^i=0$ for all $i\ge0$. The square-root binomial coefficients are nonzero at each order. The Vandermonde determinant gives the contradiction. In particular the zeros of $g''$ on $[0,1]$ are finite.
+
+Pass to a subsequence with $s\to s_*$ modulo one. Restrict $a$ to the support of a smooth cutoff $w$ compactly inside one interval avoiding $a=0,1$, the wrap $a+s_*\in\mathbb Z$, and the zeros of $g''(\{a+s_*\})$. Write $g_s(a)=g(\{a+s\})$ on this support. Then $|g_s''|$ is bounded below and all needed derivatives are bounded uniformly for large indices. The omitted neighborhoods can have arbitrarily small total length, which bounds their sample probability by the zero-harmonic estimate. A finite smooth partition and uniform approximation of test functions of $a$ now reduce the product-law assertion to proving that each such $w$ times the given character has average tending to zero. This argument never replaces $s$ by $s_*$ in an oscillating phase.
+
+Subdivide the consecutive integer shells into blocks of $h$ shells where $h\to\infty$, $h=o(\sqrt T)$ and $h=o(L)$, for instance $h=\lfloor\min(\sqrt L,T^{1/4})\rfloor$. An incomplete block contributes $O(hT)=o(LT)$. Write $m_0$ for the first integer in a complete block. Freeze $\sqrt{2R}$ at $\lambda=\sqrt{2m_0}$; the resulting error per site is $O((h+1)/\sqrt T)=o(1)$ for the fixed frequency vector. On the block the remaining radial weight in each shell is $f(a)=w(a)e(\lambda g_s(a))$.
+
+For $m_0\le m<m_0+h$ apply Poisson summation to the smooth planar radial function $x\mapsto f(|x|-m)$, extended by zero outside the unit shell, on the translated lattice $\mathbb Z^2-u$. Translation contributes only a unit phase depending on the dual vector, constant throughout the block. Its zero Fourier coefficient is $2\pi\int_0^1(m+a)f(a)\,da=o(T)$ uniformly. In fact the second-derivative oscillatory integral estimate gives $O(T^{3/4})$. At a nonzero dual length $\rho=|v|$ the transform is
+
+\[
+2\pi\int_0^1 f(a)(m+a) J_0(2\pi\rho(m+a))\,da .                       \tag{4}
+\]
+
+The first two terms of the real large-argument expansion for $J_0$ give phases $e(\pm\rho(m+a))$ with amplitudes constant multiples of $\rho^{-1/2}(m+a)^{1/2}$ and $\rho^{-3/2}(m+a)^{-1/2}$, respectively. The remaining error in (4) is $O(T^{-3/2}\rho^{-5/2})$, summable over all nonzero dual vectors. NIST DLMF, equation 10.17.3 and real-argument error bounds in \S{}10.17(iii)~\cite{r9}
+
+Fix $K=C\sqrt T$ for a sufficiently large constant depending on $g$ only. For $\rho>K$ the differentiated phase $\lambda g_s'(a)\pm\rho$ has absolute value at least $\rho/2$. All higher derivatives are $O(\rho)$. Repeated integrations by parts in $a$ bound the first oscillatory term in (4) by $O_A(T^{1/2}\rho^{-1/2-A})$ and the second by $O_A(T^{-1/2}\rho^{-3/2-A})$. The total high-frequency contribution is $o(T)$ per shell, for example with $A=4$.
+
+For $1\le\rho\le K$, the total per-shell error from replacing $(m+a)^{1/2}$ by $m^{1/2}$ in the leading amplitude is $O(T^{-1/2}K^{3/2})$, and the absolute sum of the second amplitudes is $O(T^{-1/2}K^{1/2})$. The remaining leading terms have a factor independent of $m$,
+
+\[
+\left|\int_0^1 w(a)e(\lambda g_s(a)\pm\rho a)\,da\right|\ll T^{-1/4}.
+\]
+
+Indeed the second phase derivative has magnitude $\gg\sqrt T$. One can split off the interval where the first derivative has magnitude $\le T^{1/4}$; this interval has length $O(T^{-1/4})$. On its two sides the first derivative is monotone and has magnitude at least $T^{1/4}$, giving the same bound by integration by parts. The estimate holds uniformly for either sign and all $\rho$.
+
+By geometric summation and summation by parts, the absolute block average of $\sqrt m\, e(\pm m\rho)$ is $O(\sqrt T\min(1,(h\|\rho\|)^{-1}))$, with the minimum interpreted as one at an integer. For $k'\ge1$ integer and $0<d\le1/2$, the number of $v$ with $|\,|v|-k'|\le d$ is $O(k'd+(k')^{2/3})$ by the ordinary circle estimate. Summing at the distances $1/h,2/h,4/h,\ldots$ from the nearest integer, with weights $1,1/2,1/4,\ldots$, gives
+
+\[
+\sum_{0<|v|\le K}|v|^{-1/2}\min\big(1,(h\||v|\|)^{-1}\big)
+\ll K^{3/2}\frac{\log(2h)}h+K^{7/6}.
+\]
+
+This includes the exactly integral lengths. Multiplying by the leading factor $O(T^{1/4})$ bounds the nonzero-mode block average by $O(T\log(2h)/h+T^{5/6})=o(T)$. Since each full shell has $2\pi m+O(T^{2/3})$ sites, summing the block estimates proves the product law in (3).
+
+\subsection*{Passing to sizes and actual exchanges}
+
+The ordered list of all distances, including repetitions, gives exactly one term per cardinality $n$. Discrepancy on both sides of the $n$-th radius gives $R_n(u)=r_n+O(r_n^{-1/3})$ uniformly. For $H\le N$ the radius interval $[r_N,r_{N+H}]$ lies in a dyadic range and has length
+
+\[
+r_{N+H}-r_N=\frac{H}{\pi(r_N+r_{N+H})}\asymp H/\sqrt N\longrightarrow\infty .
+\]
+
+Changing from its site samples to the ranks $N<n\le N+H$ affects only $O(\sqrt N)$ sites in bounded-width endpoint shells, including partially counted tied shells. This is $o(H)$. For arbitrary $H>N$, discard radii below $\varepsilon r_{N+H}$, costing $O(\varepsilon^2 H)+o(H)$ ranks. Cover the rest between the two endpoints by a bounded number, depending on $\varepsilon$, of disjoint dyadic radial intervals. Subintervals of bounded length contribute $O_\varepsilon(\sqrt{N+H})=o(H)$ sites; on any remaining subsequence their lengths can be taken to tend to infinity. Apply the same radial result and then let $\varepsilon\downarrow0$. Thus (3) holds for $R=R_n(u)$ throughout each of the asserted cardinality-window limits.
+
+A uniform tie estimate is helpful because the center may be chosen anew in each window. A circle of radius $R\ge1$ has at most two lattice sites unless some three sites determine its center. In the latter case subtracting their squared-distance equations and using Cramer's rule gives $u=v/q$ with $v\in\mathbb Z^2$ and an integer $1\le q\ll R^2$. Each tied site $p$ then gives $|qp-v|^2=(qR)^2$, a positive integer $O(R^6)$. The number of integer representations is at most four times its divisor count, and the divisor estimate gives $O_\epsilon(R^\epsilon)$ tied sites for every $\epsilon>0$, uniformly over the center. The first bound follows by distributing conjugate factors in $\mathbb Z[i]$. For the second, at any prescribed exponent $\alpha>0$, for large primes $p$ every exponent $e$ satisfies $e+1\le 2^e\le p^{\alpha e}$, and the finitely many remaining primes each require only a fixed multiplicative constant. Use $\alpha=\epsilon/6$. Changing the membership of tied sites therefore alters the virtual score at any specified site by $o(\sqrt R)$, since each pair of distinct sites belongs to at most three squares.
+
+We spell out the use of (3). After passing to a subsequence of centers let $u=(s,t)\to(s_*,t_*)$ in bounded lattice representatives. At the east tangent put $\alpha=\{a+s\}$ and fix any finite set of columns $x=\lfloor R+s\rfloor-j$, $j\ge1$. With $d=j+\alpha$, the height of the two endpoints relative to the vertical center coordinate is $\tau_j=\sqrt{2Rd-d^2}$. For fixed $j$ it differs from $\sqrt{2R}\sqrt{j+\alpha}$ by $O_j(R^{-1/2})$, uniformly. Write $l_j=\sqrt{2d}$ and $z_\pm=\{t\pm\tau_j\}$. In the tangent calculation the normalized angular score at these endpoints is $\pm I(a,t,l_j)$ above the same baseline, where $I$ is the integral defining $G$ truncated at $l_j$ and the scale is $\sqrt R$. The difference $|I-G|\ll1/l_j$ is uniform, by integration by parts with the bounded primitive of the periodic zero-mean step integrand after setting $y=x^2/2$.
+
+Given a positive gain tolerance $\delta$, start at a fixed $J$ large enough to put this truncation error below $\delta/20$. If $G(a,t)>0$, seek an upper exterior site and a lower interior site, in two different columns. The rounding penalties in their score difference are $2l_j(1-z_+)$ and $2l_j(1-z_-)$, respectively. If $G(a,t)<0$, seek a lower exterior and an upper interior site with penalties $2l_j z_-$ and $2l_j z_+$, respectively. Take the exterior column from the even indices and the interior column from the odd ones. It suffices to require the indicated rounding distances to belong to $(c\delta/(2\sqrt{j+1}),c\delta/\sqrt{j+1})$ for a small absolute $c$ and $0<\delta\le1$. This gives a positive distance from every tie at the selected endpoints for any fixed finite upper column cutoff $K'$. Hence polar-angle and radial approximations, variation in $t$ as it converges to $t_*$, the uniform tie-deletion error, and the single-swap codegree subtraction of at most three all preserve the lower gain $(2|G(a,t)|-\delta)\sqrt R$ when $R$ is large. Narrowing the test intervals by a fixed proportion absorbs every rounding approximation. Where this target is nonpositive, gain zero suffices.
+
+In the limiting law (3), conditional on $a$, the phases for the different $j$ are independent uniform variables. For either sign choice and either required parity, the limiting probability that every suitable column fails is at most
+
+\[
+\prod_{J\le j\le K',\ j\ {\rm of\ the\ required\ parity}}
+\left(1-c'\delta/\sqrt{j+1}\right).
+\]
+
+The two signs and both parity families can all be required to succeed by a union bound. Testing those four fixed collections of arcs, with the limiting center coordinate $t_*$, uses only events with boundary of zero product measure. This also avoids any sublevel boundary condition for $G$. Send $K'$ to infinity \textbf{after} the window limit. Each product tends to zero, so the east tangent gives the one-axis threshold in (1). Interchanging the axes and taking a union bound gives both at once, without assuming independence of the axes. Uniform continuity of $G$ and $R_n-r_n=o(1)$ give (1) as written. The subsequence argument proves uniformity because it works for any sequence of centers.
+
+Finally write $G(f,t)=F(\{f+t\})-F(\{f-t\})$, with periodic continuous $F(s)=2^{-1/2}\int_0^\infty y^{-1/2}(\lfloor s-y\rfloor-(s-y)+1/2)\,dy$. Uniform convergence follows from the bounded periodic primitive at infinity. With the integral truncated at an integer $M$ its first derivative for $0<s<1$ is $2^{-1/2}(\sum_{k=0}^{M-1}(s+k)^{-1/2}-2\sqrt M)$. This converges uniformly on compact subintervals of $(0,1)$ by integral comparison, and so do the differentiated sums. Thus
+
+\[
+F''(s)=-\frac1{2\sqrt2}\sum_{k\ge0}(s+k)^{-3/2}\le-\frac1{2\sqrt2}.
+\]
+
+On each interval avoiding the at most two knots $f\pm t\in\mathbb Z$, one has $|\partial_f G(f,t)|\ge \|2t\|/(2\sqrt2)$, with $\|\cdot\|$ distance to the nearest integer. This follows by integrating $F''$ between the two fractional parts, which differ by at least $\|2t\|$. Continuity of the derivative on each piece fixes its sign if $\|2t\|>0$. The length of the set with $|G(f,t)|\le h$ is consequently $O(h/\|2t\|)$. For centers at distance at least $\kappa$ from $\mathcal H$, at least one coordinate satisfies $\|2u_j\|\gg\kappa$. The zero-harmonic sampling estimate above, or compactness and uniform continuity along any convergent center subsequence, bounds the frequency of the corresponding sublevel set of $\{r_n\}$. Applying (1) with $\delta=h$ gives (2).
+
+\clearpage\section{Tangent profiles at the centers of the best disks}\label{sec:optimal-centers-and-exchanges}
+
+Write \(D(n)\) for the greatest square count among all full lattice disks of size \(n\). For a center \(u\), write \(J(f,u)=\max_{i=1,2}|G(f,u_i)|\), where \(G\) is the \hyperref[sec:translated-disk-swap-gains]{tangent profile}. For any sequences of nonnegative numbers \(\epsilon_n,\delta_n\to0\), the following sizes have natural density zero. There is a center \(u\) with \(J(\{\sqrt{n/\pi}\},u)\le\delta_n\) whose \(n\) nearest sites, with any permitted last-shell selection, attain at least \(D(n)-\epsilon_n n^{3/4}\) squares. In particular this controls centers selected to maximize the square count separately for each size.
+
+\subsection*{A spatial derivative with a continuous probability law}
+
+We use the phase field of the uniform third term~\cite{r5}. In its spatial Fourier series, replace the radial phase \(m\sqrt d\,r\) by \(m\theta_d\) for \(|v|=m\sqrt d\), \(d\) squarefree. The \(\theta_d\) are independent and uniform on the circle. Denote the resulting continuous field by \(P(\theta,u)\), and set \(f=\theta_1\).
+
+Let \(\gamma(f)\) be any nonconstant real-analytic curve on an interval of phases, with coordinates lifted locally to the plane. For almost every \(f\) on the interval, conditional on this value of \(\theta_1\), the probability that \(\gamma(f)\) maximizes the field is zero. We prove this claim below. The analogous unconditional assertion for a prescribed constant center is a result of the earlier fixed-center proof~\cite{r10}.
+
+At each fixed \(u\) and each unit direction \(e\), the spatial difference quotient converges in mean square over the phases to the series obtained by differentiating in direction \(e\). Indeed the differentiated variance is bounded by a constant times \(\sum_{k\ge1} r_2(k)^2 k^{-3/2}<\infty\), using orthogonality of harmonics within each independent phase and the divisor bound. The same bound dominates difference quotients. The \(d=1\) derivative is absolutely convergent since \(\sum_m r_2(m^2)m^{-3/2}<\infty\). Thus mean-square convergence still holds after fixing \(f\), at the resulting specified point \(u=\gamma(f)\). Along one deterministic subsequence, both positive and negative difference quotients converge almost surely to this derivative. A maximum at this point requires that the derivative vanish.
+
+Here is a frequency estimate on the curve. For \(p\equiv1\bmod4\) prime let
+\[
+ A_k(u)=\sum_{|v|^2=k}\exp(2\pi i\,v\cdot u).
+\]
+For some direction \(e\) and constant \(b>0\), for almost every \(f\) there are infinitely many distinct \(p\) for which \(|\partial_e A_{m^2p}(\gamma(f))|\ge b\sqrt p\) for \(m=1\) or \(2\). Work on compact subintervals in a local lift. Take split primes represented by \(v_p\) with \(v_p/\sqrt p\to v_0\), for a direction \(v_0\) chosen outside a finite set of exceptional directions below. This is possible by Hecke's angular equidistribution theorem for Gaussian primes. The eight representations of \(p\) form the orbit under the square symmetry group \(\mathcal D\). For \(m=2\) the same vectors multiplied by two give all representations of \(4p\), by reduction modulo four. Gaussian prime angles, Rudnick and Waxman~\cite{r11}
+
+If the curve is contained in no line, take \(e=(1,0)\) and require the eight directions \(Uv_0\), \(U\in\mathcal D\), to be distinct. For \(U\ne V\), the real analytic function \((U-V)v_0\cdot\gamma(f)\) is nonconstant. The corresponding oscillatory terms with \(v_p\) in place of \(v_0\) integrate to zero in the limit against any fixed integrable weight. For a smooth weight, discard short intervals about the finitely many zeros of the limiting phase derivative on its compact support. Elsewhere the normalized derivatives converge in \(C^1\) and integration by parts gives the conclusion. Approximation gives the assertion for integrable weights. Consequently \(|\partial_e A_p(\gamma(f))|^2/p\) converges weakly against such weights to the positive constant \((2\pi)^2\sum_U(e\cdot Uv_0)^2\).
+
+If \(\gamma(f)=a+w\,s(f)\) lies on a line, take \(e=w\) with \(w\) unit and \(s\) nonconstant analytic. Group the eight symmetries by the vector \(U^Tw\). Each group has at most two members, since the stabilizer of any directed unit vector in \(\mathcal D\) has order at most two. Choose \(v_0\) so that all distinct group projections \(w\cdot Uv_0\) are distinct and at least one is nonzero. For each group \(B\) the common longitudinal phase factors out, leaving
+\[
+ c_{B,p,m}=\sum_{U\in B}\exp(2\pi i m\,Uv_p\cdot a).
+\]
+In a group with nonzero limiting projection one can select \(m\in\{1,2\}\) with \(|c_{B,p,m}|\ge 1\). For two unit numbers at angle difference \(\theta\), the magnitudes are \(2|\cos(\theta/2)|\) and \(2|\cos\theta|\), at least one of which is at least one. Pass to an infinite subsequence with fixed \(m\) and converging coefficients for every group. Terms from different groups oscillate against each other with nonzero limiting projection difference times \(s(f)\), so disappear weakly as above. The remaining diagonal sum shows that \(|\partial_w A_{m^2p}(\gamma(f))|^2/p\) converges weakly against integrable weights to a strictly positive constant.
+
+In either case the functions just squared are uniformly bounded after normalization by \(\sqrt p\). If their normalized squares eventually stayed below half the limiting constant on a set of positive measure (with the starting index allowed to depend on \(f\)), integration against the indicator of that set and the reverse Fatou inequality would contradict the weak limit. This proves the frequency estimate.
+
+For every successful \(p\), the random contribution of class \(d=p\) to the derivative has standard deviation at least \(c p^{-3/4}\) by orthogonality and the successful harmonic, and absolute value at most \(C p^{-3/4}\). For the latter use \(r_2(pm^2)\le 8\tau(m^2)\), where \(\tau\) counts divisors, and sum over \(m\). These variables are independent. Each has largest atom of mass at most \(1-c'\), with \(c'>0\) uniform over the successful primes, by the two moment bounds. Their sum, even after adding all other independent classes and the fixed class, has no atoms. To see this, take independent pairs of copies at each of the first \(k\) successful primes. In each pair randomly choose either entry with equal probability, giving the original law. The number \(B\) of unequal pairs tends to infinity in probability since their independent mismatch probabilities are at least \(c'\). Conditional on the unordered pairs and the other classes, the subsets of the \(B\) larger entries yielding a prescribed sum form an antichain. By counting permutations extending each subset as an initial segment, its relative size is at most \(2^{-B}\binom{B}{\lfloor B/2\rfloor}\). This tends to zero. It follows that the directional derivative has probability zero of vanishing, proving the curve assertion.
+
+\subsection*{From phase curves to maximizing disks}
+
+By \hyperref[sec:radial-sampling]{the profile calculation}, \(G(f,t)=F(\{f+t\})-F(\{f-t\})\), where \(F\) is periodic and continuous, strictly concave and real analytic on \((0,1)\). Analyticity follows also by expanding the convergent series for \(F''\) on any smaller complex disk about an interior point. Since \(F(0)=F(1)\), a zero with an argument at a knot forces both arguments to lie at knots, hence \(2t\) integral. Away from those two constant branches, \(\partial_f G\ne0\), by strict decrease of \(F'\). The implicit function theorem gives local analytic graphs \(f=f(t)\). None is constant because, at fixed \(f\), \(G\) has a strictly positive third derivative in \(t\) between knots. By a countable atlas, dropping the countably many critical values of these graphs gives countably many local analytic inverse graphs \(t=t(f)\). Both coordinates of a profile-zero center lie on these or on the constant branches. For almost every \(f\) its possible centers are therefore covered by countably many analytic curves evaluated at that phase. Nonconstant curves satisfy the preceding conditional theorem. Constant pairs consist of half-periods and are excluded almost surely by the unconditional fixed-center result, hence also for almost every \(f\) by Fubini.
+
+Thus with probability one no maximizer of \(P\) has \(J(f,u)=0\). On the compact phase torus let \(K_a\) consist of phase vectors for which some \(u\) satisfies both \(J(\theta_1,u)\le a\) and \(\max_zP(\theta,z)-P(\theta,u)\le a\). Projection from the compact product with the spatial torus makes each \(K_a\) closed. The decreasing intersection is \(K_0\), of measure zero. For each fixed \(a>0\), equidistribution of the cardinality phases bounds the upper density in \(K_a\) by its measure. By the uniform third-term formula, including its tie estimate, the sizes in the statement eventually have phase in \(K_a\). Letting \(a\) decrease to zero proves the result. The outstanding question is whether favorable integer roundings occur at a center selected after seeing the size. A nonzero tangent profile gives the continuous score difference before rounding the candidate sites.
+
+\clearpage\section{A uniform modular parabola covering condition sufficient for actual Munn exceptions}\label{sec:modular-parabola-cover}
+
+We show that a uniform covering estimate for shifted squares modulo an integer would give exceptions at a positive upper density of cardinalities, with all disk centers allowed.
+
+Fix any \(0<\theta<1/8\). For positive integers \(q\) and real \(b\in[-1/2,1/2]\) form the finite subset of the circle
+\[
+ E_q(b)=\left\{\frac{(m-b)^2}{q}\bmod1:
+       \sqrt{q}\log(2q)\le m\le q^{5/8-\theta},\quad m\in\mathbb Z\right\}.
+\]
+Let \(g(q)=\sup_{|b|\le1/2}\operatorname{maxgap}(E_q(b))\), with circular wrap included.
+
+\textbf{Sufficient condition.} If an integer set \(\mathcal Q\) of positive upper natural density satisfies \(\sqrt q\,g(q)\to0\) along \(\mathcal Q\), the cardinalities \(n\) with \(S(n)>D(n)\) have positive upper natural density. This conclusion would disprove Conjecture 5.2. The covering hypothesis remains open here.
+
+In detail set \(r=\sqrt{n/\pi}\), \(q=\lfloor 2r+1/2\rfloor\), and pass to \(q\in\mathcal Q\). At every center \(u=(a,b)\) let \(R\) denote its \(n\)-th lattice radius, so \(|R-r|=O(r^{-1/3})\) uniformly. Hence \(|2R-q|=O(1)\). Take the east tangent and fix a positive ordinate \(m\) in the displayed range. Its real boundary abscissa is
+\[
+ x_m=a+\sqrt{R^2-(m-b)^2}
+     =a+R-\frac{(m-b)^2}{q}
+       +O(q^{-1/2-4\theta}+q^{-3/4-2\theta}).
+\]
+The first error is the quartic Taylor term and the second is the denominator change. The same formula at ordinate \(-m\) uses \(+b\) instead of \(-b\) in the numerator. Choose
+\[
+ e_q=\sqrt q\,g(q)+q^{-\theta}=o(1)
+\]
+along the given set. Every prescribed arc of length \(2e_q/\sqrt q\) meets \(E_q(b)\), for each \(b\). Using arcs on both sides of the target fractional part \(\{a+R\}\), at distance between \(2e_q/\sqrt q\) and \(4e_q/\sqrt q\), gives a strictly interior lattice point and a strictly exterior one at the upper east tangent, each within \(O(e_q/\sqrt q)\) of its own row's real boundary abscissa. Applying the same covering to \(-b\) does so also at the lower east tangent. Thus no arbitrary boundary ties are used for these four probes. Each difference of squared radial distance from \(R^2\) is \(O(e_q\sqrt q)=o(\sqrt R)\) uniformly.
+
+For all four probes, \(\sqrt R|\arg p|\to\infty\) and \(\sqrt R|\arg p|=O(q^{1/8-\theta})=o(R^{1/5})\), uniformly. The \hyperref[sec:translated-disk-swap-gains]{mesoscopic tangent profile} hence puts their normalized angular scores at \(+G(\{r\},b)+o(1)\) above the common baseline at the upper tangent, and at \(-G(\{r\},b)+o(1)\) at the lower tangent. Uniform continuity of \(G\) permits \(R\mapsto r\). Swap an interior site on the low side for an outside one on the high side. The common baseline cancels, the radial costs are \(o(\sqrt R)\), and the overlap codegree is at most three. Interchanging coordinates supplies the other tangent normal. For strict \(n\)-site disks take a center with distinct distances, as one can always do by a small perturbation within its strict order cell. This gives, for every relevant full disk,
+\[
+ \frac{\text{best one-site gain}}{\sqrt r}
+   \ \ge\ 2\max_{j=1,2}|G(\{r\},u_j)|-o(1)
+\]
+uniformly on these cardinalities. With the separate \(O_\epsilon(R^\epsilon)\) bound on a tied shell, the same argument tolerates any last-shell selection.
+
+The \hyperref[sec:optimal-centers-and-exchanges]{best-center theorem} ensures that for every \(\eta_n\to0\), the sizes where even one center of a best circular arrangement has \(\max_j|G(\{r\},u_j)|\le\eta_n\) have density zero. Take \(\eta_n\) larger than the uniform vanishing errors along \(q\in\mathcal Q\) and extend arbitrarily with limit zero elsewhere. With only a density-zero set of exceptions, the selected cardinalities therefore have a profitable swap at a center attaining \(D(n)\). Each such \(n\) is a genuine counterexample with \(S(n)>D(n)\).
+
+Finally the interval of \(n\) for which \(\lfloor2\sqrt{n/\pi}+1/2\rfloor=q\) has \((\pi/2)q+O(1)\) integers. If \(\mathcal Q\) has at least \(\delta X\) members through arbitrarily large \(X\), their sum is \(\gg\delta^2X^2\). The corresponding selected sizes consequently have positive upper density. This proves the conditional implication.
+
+\clearpage\section{Five cardinalities at which a single exchange beats every full lattice disk}\label{sec:more-full-disk-exceptions}
+
+Let $D(n)$ be the largest square count achieved by all square-lattice sites inside a disk containing precisely $n$ sites. For each cardinality below a single lattice-point exchange in a circular arrangement gives a point set with strictly more squares than $D(n)$. Two consecutive sizes, 2,144 and 2,145, admit improving exchanges at the same parent center. At 3,218 sites the certified gap is at least two squares. The unrestricted optimum $S(n)$ could be larger than the displayed witness.
+
+\begin{center}\small\resizebox{\minof{\linewidth}{\width}}{!}{\begin{tabular}{ccccccc}\toprule $n$ & Center used for the parent & Removed site & Added site & Parent count & $D(n)$ & Witness count\\\midrule
+1,221 & $(5/24,1/24)$ & $(13,15)$ & $(-5,-19)$ & 135,149 & 135,150 & 135,151\\
+2,144 & $(11/24,8/24)$ & $(-9,-24)$ & $(26,6)$ & 417,088 & 417,088 & 417,089\\
+2,145 & $(11/24,8/24)$ & $(-22,-13)$ & $(26,6)$ & 417,476 & 417,476 & 417,477\\
+3,218 & $(9/24,8/24)$ & $(-6,-31)$ & $(5,32)$ & 939,976 & 939,976 & 939,978\\
+3,342 & $(6/24,0)$ & $(13,30)$ & $(-6,-32)$ & 1,013,850 & 1,013,852 & 1,013,853\\\bottomrule\end{tabular}}\end{center}
+
+The parent consists of the $n$ nearest lattice sites to the indicated center. Break equal-distance ties by preferring larger first coordinate and then larger second coordinate. These preferences are realized by shifting the center by $(e,e^2)$ for sufficiently small positive $e$. Every row is an exceptional cardinality in Peter Munn's Conjecture 5.2, which permits a density-zero exceptional set. The frequency of such exceptions remains open. Kurz, Munn and van der Sanden, Conjectures 5.1–5.2~\cite{r1}
+
+\subsection*{Exhaustion of the full-disk choices}
+
+A nonempty full disk has a positive gap between the farthest included distance and the nearest excluded distance. This holds for a closed disk including its full boundary and for an open disk excluding its full boundary. Its center may be perturbed to a generic center preserving the set. Conversely, every set of $n$ sites having this strict gap is a full disk. Lattice symmetries reduce the center $u$ to the triangle $0\le u_2\le u_1\le 1/2$. For the $n$th distance $r_u$, counting all sites with multiplicity, $|r_u-r_0|\le|u|$. All sites of origin distance strictly below $r_0-\sqrt2$ therefore belong and all sites strictly above $r_0+\sqrt2$ are absent. The program computes $t=r_0^2$ from a finite box whose boundary is beyond $r_0+\sqrt2$, and compares squared radii to $(\sqrt t\pm\sqrt2)^2$ exactly by squaring. Denote the common sites by $C$ and the remaining annular sites by $A$. We must enumerate $k=n-|C|$ selected sites from $A$.
+
+The line where a pair $p,q\in A$ has equal distances meets the triangle in a segment, a point, or the empty set. Along every positive-length segment, compare the squared distance of every other site in $A$ with the common squared distance of $p,q$. Each difference is affine on the segment, and none vanishes identically, since reflection in this bisector sends $p$ to the unique point $q$. The open subintervals between zeros therefore have fixed sets of closer sites. The sweep groups simultaneous zero crossings by their exact rational parameter. Whenever exactly $k-1$ annular sites are closer, selecting those and one of $p,q$ records both strict configurations on the two sides. If the segment lies on the triangle boundary the outside choice is still an actual full disk, obtainable by an arbitrarily small perturbation in the plane. These extra orientations do not affect the maximum.
+
+For completeness, the centers realizing each strict ordering across the selection threshold lie in an open convex order cell, since every included-to-excluded comparison is a strict linear inequality. Every full-disk selection has a representative in the interior of the triangle by its strict gap and lattice symmetries. If the entire triangle has one selection, the generic seed $(1/d,1/d^2)$ detects it. Otherwise every order cell intersecting the open triangle has an interior edge on a pair bisector: a generic path to an interior point of a different cell crosses a single cell edge transversely away from its vertices. Its selection is one of the two just enumerated. The bound $d=4\max_{p\in A}\|p\|_\infty+4$ gives distinct seed distances, as the equality $d^2(|p|^2-|q|^2)=2d(p_1-q_1)+2(p_2-q_2)$ first forces equal squared norms and then equal coordinates. This covers every admissible full disk.
+
+\begin{center}\small\resizebox{\minof{\linewidth}{\width}}{!}{\begin{tabular}{cccc}\toprule $n$ & $|C|$ & $|A|$ & Distinct selections scored\\\midrule
+1,221 & 1,049 & 356 & 354\\
+2,144 & 1,901 & 476 & 564\\
+2,145 & 1,901 & 476 & 561\\
+3,218 & 2,949 & 572 & 814\\
+3,342 & 3,061 & 596 & 837\\\bottomrule\end{tabular}}\end{center}
+
+The implementation counts every swept selection independently by intersections of four shifted lattice bitboards. Every nondegenerate square has exactly one counterclockwise side direction $(d_x,d_y)$ with $d_x>0,d_y\ge0$, and exactly one starting vertex for this side orientation. Intersect copies shifted by $0$, $d$, the quarter turn $Jd$, and $d+Jd$. A stride larger than four times the coordinate bound prevents row wrap. The parent and exchanged counts are checked separately by completing unordered diagonals, counting each square twice. All predicates, scores and membership tests use integer or rational arithmetic. The standalone checker takes the desired cardinalities as optional command-line arguments. Reproduce the five finite exceptions~\cite{r12}
+
+\subsection*{Arbitrary boundary selections give the same five maxima}
+
+Conjecture 5.1 allows every subset of the sites tied on the outer circle. At each of these five cardinalities the maximum in that larger class also equals $D(n)$. A consecutive cyclic block of tied sites can be selected by a small displacement of center and radius, since a chord strictly separates it from its complement. Empty and full blocks require only a radial change. Thus the extra class only needs attention when at least two sites are retained and at least two are omitted from a tie of at least four sites.
+
+Every such circle is encountered at an intersection of two or more different pair bisectors. During the same sweep, the checker collects all sites equal in distance at the two segment endpoints and at every interior crossing. At a crossing, the sites flipping signs are exactly the additional tied sites. Subtract them from the pre-crossing interior mask. Check all three triangle corners directly to cover vertices where a bisector touches the triangle at a single point. A point on an open triangle edge belongs to a positive-length bisector segment for some tied pair, since each line through such a point either follows the edge or enters the triangle. This accounts for all eligible circles.
+
+For each eligible circle, enumerate every square supported on the common interior and the tied sites, grouping its required boundary vertices into one subset. Interior-only squares are counted by shifted bitboards. A square meeting the boundary is counted once by starting at its least indexed tied site and taking the unique counterclockwise side from that vertex. The optimizer groups the tied sites by their polar angle modulo $\pi/2$. A group contains at most one site in each quadrant. Order the groups by increasing reduced angle. The program checks directly that every square with at least three boundary sites has all of them in a single group. It also checks that each cross-group pair has multiplicity one if its two radial vectors have positive inner product and zero otherwise, with all its remaining sites interior. Every possible pair is tested, including absent pairs.
+
+Within each group all subsets are examined. For a new vertex in quadrant $a$, earlier vertices forming an acute angle lie precisely in quadrants $a$ and $a+1$ modulo four. Thus the four quadrant counts are sufficient to score every cross-group interaction. For each vector of counts retain the greatest accumulated score, adding the exact within-group subset weights and the previously checked cross-group pair weights. Keep exactly $n$ sites. This optimizes over every boundary subset, including very large tie families.
+
+\begin{center}\small\resizebox{\minof{\linewidth}{\width}}{!}{\begin{tabular}{ccccc}\toprule $n$ & Eligible tied circles & Boundary choices represented & Largest number of tied sites & Maximum with arbitrary ties\\\midrule
+1,221 & 12 & 204 & 8 & 135,150\\
+2,144 & 28 & 1,369 & 12 & 417,088\\
+2,145 & 32 & 1,113 & 12 & 417,476\\
+3,218 & 46 & 1,315,866 & 24 & 939,976\\
+3,342 & 46 & 471,435,905 & 32 & 1,013,852\\\bottomrule\end{tabular}}\end{center}
+
+The number of boundary choices sums the binomial counts over the eligible tied circles, including their consecutive choices. The full-disk and boundary-selection computations took 67 and 51 seconds respectively in the verification run. Both use the Python standard library. A separate triple-circumcenter verifier additionally checked 2,177 arbitrary tied choices over the 806 relevant circles at 1,221 points, giving the same 135,150 maximum. Arbitrary-boundary checker~\cite{r13} \enspace Earlier triple-circumcenter verifier~\cite{r14}
+
+\footnotesize\begin{thebibliography}{99}
+
+\bibitem{r1}\href{https://oeis.org/A051602/a051602_2.pdf}{Original problem, Conjecture 5.2 of Kurz, Munn and van der Sanden}.
+
+\bibitem{r2}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.14/geometry/circumcenter-certificate.md}{Circumcenter certificate}.
+
+\bibitem{r3}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.14/geometry/disk-circumcenter-results.json}{Complete data and witnesses}.
+
+\bibitem{r4}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.14/geometry/circle-counterexample-452.md}{The earlier 452-point certificate}.
+
+\bibitem{r5}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.14/geometry/uniform-third-term.md}{The uniform third term}.
+
+\bibitem{r6}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/a1ab481d22ab0b317694abe4f66b39420304986b/geometry/uniform-third-term.md#a-point-score-on-a-centered-disk}{Centered scores and codegrees}.
+
+\bibitem{r7}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/9246abdb08e3640af3a178fa290202fa76f8030b/geometry/swap-stability-near-disks.md#lattice-estimates-used-in-the-proof}{Uniform lattice estimate}.
+
+\bibitem{r8}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/9246abdb08e3640af3a178fa290202fa76f8030b/geometry/swap-stability-near-disks.md}{Uniform circle-discrepancy estimate and its smoothing proof}.
+
+\bibitem{r9}\href{https://dlmf.nist.gov/10.17}{NIST DLMF, equation 10.17.3 and real-argument error bounds in \S{}10.17(iii)}.
+
+\bibitem{r10}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.14/geometry/density-zero-for-fixed-centers.md}{earlier fixed-center proof}.
+
+\bibitem{r11}\href{https://arxiv.org/abs/1705.07498}{Gaussian prime angles, Rudnick and Waxman}.
+
+\bibitem{r12}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.14/geometry/certify_more_disk_exceptions.py}{Reproduce the five finite exceptions}.
+
+\bibitem{r13}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.14/geometry/certify_boundary_ties.py}{Arbitrary-boundary checker}.
+
+\bibitem{r14}\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/9246abdb08e3640af3a178fa290202fa76f8030b/geometry/certify_452.py}{Earlier triple-circumcenter verifier}.
+
+\end{thebibliography}
+
+\end{document}

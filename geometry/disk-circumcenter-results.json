@@ -1,0 +1,347 @@
+{
+  "452": {
+    "n": 452,
+    "strict": 18453,
+    "weak": 18453,
+    "circles": 192,
+    "max_shell": 16,
+    "enumerated_choices": 5495,
+    "center": [
+      7,
+      7,
+      24
+    ],
+    "add": [
+      3,
+      12
+    ],
+    "remove": [
+      11,
+      -5
+    ],
+    "parent": 18453,
+    "witness": 18454
+  },
+  "1221": {
+    "n": 1221,
+    "strict": 135150,
+    "weak": 135150,
+    "circles": 564,
+    "max_shell": 8,
+    "enumerated_choices": 1935,
+    "center": [
+      5,
+      1,
+      24
+    ],
+    "add": [
+      -5,
+      -19
+    ],
+    "remove": [
+      13,
+      15
+    ],
+    "parent": 135149,
+    "witness": 135151
+  },
+  "2004": {
+    "n": 2004,
+    "strict": 364372,
+    "weak": 364372,
+    "circles": 928,
+    "max_shell": 16,
+    "enumerated_choices": 4836,
+    "center": [
+      11,
+      9,
+      24
+    ],
+    "add": [
+      -22,
+      12
+    ],
+    "remove": [
+      -24,
+      -6
+    ],
+    "parent": 364372,
+    "witness": 364373
+  },
+  "2037": {
+    "n": 2037,
+    "strict": 376455,
+    "weak": 376455,
+    "circles": 924,
+    "max_shell": 24,
+    "enumerated_choices": 738526,
+    "center": [
+      7,
+      1,
+      24
+    ],
+    "add": [
+      25,
+      -6
+    ],
+    "remove": [
+      11,
+      -23
+    ],
+    "parent": 376455,
+    "witness": 376456
+  },
+  "2144": {
+    "n": 2144,
+    "strict": 417088,
+    "weak": 417088,
+    "circles": 987,
+    "max_shell": 16,
+    "enumerated_choices": 4314,
+    "center": [
+      11,
+      8,
+      24
+    ],
+    "add": [
+      26,
+      6
+    ],
+    "remove": [
+      -9,
+      -24
+    ],
+    "parent": 417088,
+    "witness": 417089
+  },
+  "2145": {
+    "n": 2145,
+    "strict": 417476,
+    "weak": 417476,
+    "circles": 984,
+    "max_shell": 12,
+    "enumerated_choices": 4024,
+    "center": [
+      11,
+      8,
+      24
+    ],
+    "add": [
+      26,
+      6
+    ],
+    "remove": [
+      -22,
+      -13
+    ],
+    "parent": 417476,
+    "witness": 417477
+  },
+  "2153": {
+    "n": 2153,
+    "strict": 420602,
+    "weak": 420602,
+    "circles": 1003,
+    "max_shell": 16,
+    "enumerated_choices": 16089,
+    "center": [
+      11,
+      8,
+      24
+    ],
+    "add": [
+      17,
+      -20
+    ],
+    "remove": [
+      -20,
+      -16
+    ],
+    "parent": 420601,
+    "witness": 420603
+  },
+  "2161": {
+    "n": 2161,
+    "strict": 423726,
+    "weak": 423726,
+    "circles": 991,
+    "max_shell": 8,
+    "enumerated_choices": 3287,
+    "center": [
+      11,
+      5,
+      24
+    ],
+    "add": [
+      -23,
+      12
+    ],
+    "remove": [
+      -25,
+      -6
+    ],
+    "parent": 423726,
+    "witness": 423727
+  },
+  "2407": {
+    "n": 2407,
+    "strict": 525753,
+    "weak": 525754,
+    "circles": 1095,
+    "max_shell": 24,
+    "enumerated_choices": 1311168,
+    "center": [
+      3,
+      2,
+      24
+    ],
+    "add": [
+      -12,
+      25
+    ],
+    "remove": [
+      18,
+      -21
+    ],
+    "parent": 525753,
+    "witness": 525754
+  },
+  "2626": {
+    "n": 2626,
+    "strict": 625814,
+    "weak": 625814,
+    "circles": 1219,
+    "max_shell": 12,
+    "enumerated_choices": 4199,
+    "center": [
+      7,
+      6,
+      24
+    ],
+    "add": [
+      29,
+      4
+    ],
+    "remove": [
+      -28,
+      6
+    ],
+    "parent": 625814,
+    "witness": 625815
+  },
+  "2774": {
+    "n": 2774,
+    "strict": 698404,
+    "weak": 698404,
+    "circles": 1270,
+    "max_shell": 16,
+    "enumerated_choices": 8601,
+    "center": [
+      3,
+      0,
+      24
+    ],
+    "add": [
+      -16,
+      25
+    ],
+    "remove": [
+      -29,
+      6
+    ],
+    "parent": 698403,
+    "witness": 698405
+  },
+  "2932": {
+    "n": 2932,
+    "strict": 780261,
+    "weak": 780261,
+    "circles": 1382,
+    "max_shell": 16,
+    "enumerated_choices": 6245,
+    "center": [
+      6,
+      0,
+      24
+    ],
+    "add": [
+      25,
+      18
+    ],
+    "remove": [
+      6,
+      -30
+    ],
+    "parent": 780260,
+    "witness": 780262
+  },
+  "3048": {
+    "n": 3048,
+    "strict": 843262,
+    "weak": 843262,
+    "circles": 1418,
+    "max_shell": 16,
+    "enumerated_choices": 5048,
+    "center": [
+      11,
+      6,
+      24
+    ],
+    "add": [
+      18,
+      26
+    ],
+    "remove": [
+      -24,
+      -19
+    ],
+    "parent": 843261,
+    "witness": 843263
+  },
+  "3218": {
+    "n": 3218,
+    "strict": 939976,
+    "weak": 939976,
+    "circles": 1488,
+    "max_shell": 24,
+    "enumerated_choices": 1320243,
+    "center": [
+      9,
+      8,
+      24
+    ],
+    "add": [
+      5,
+      32
+    ],
+    "remove": [
+      -6,
+      -31
+    ],
+    "parent": 939976,
+    "witness": 939978
+  },
+  "3342": {
+    "n": 3342,
+    "strict": 1013852,
+    "weak": 1013852,
+    "circles": 1528,
+    "max_shell": 32,
+    "enumerated_choices": 471440418,
+    "center": [
+      6,
+      0,
+      24
+    ],
+    "add": [
+      -6,
+      -32
+    ],
+    "remove": [
+      13,
+      30
+    ],
+    "parent": 1013850,
+    "witness": 1013853
+  }
+}

@@ -1,5 +1,24 @@
 # Reproducing the checks
 
+## When moving one lattice point improves a square count
+
+Run these commands from the repository root with Python 3.10 or later. All four use the standard library. The finite disk certificates use exact integer and rational arithmetic. They certify the disk maxima and count the witness sets by completing diagonals. The two tangent programs use exact lattice geometry and floating-point evaluation of the comparison profiles.
+
+```sh
+python -B geometry/certify_more_disk_exceptions.py
+python -B geometry/certify_boundary_ties.py
+python -B geometry/check_exchange_profile.py
+python -B geometry/check_tangent_wedges.py
+```
+
+All five witnesses beat every disk even when one may choose any subset of tied boundary points. At 3,342 points the boundary optimizer accounts for more than 471 million choices through exact dynamic programming. The tangent checks compare 192 wedges across four scales, 3,312 rounding choices and four numerical evaluations of the Fourier formula. A separate implementation compares another 16 signed angular increments. The center-area, fixed-center and optimizing-center theorems are analytic arguments. [Preprint](geometry/single-exchanges-in-lattice-disks.pdf) · [LaTeX source](geometry/single-exchanges-in-lattice-disks.tex) · [Optional figure program using NumPy and matplotlib](geometry/plot_disk_exchange.py)
+
+A second enumeration constructs candidate circles from triples of sites and recounts the witnesses. With NumPy and Numba installed, run the following command. Its 15 selected sizes all have a witness beating every full disk. At 14 sizes the witness beats every partial boundary selection as well. The 2,407-point case distinguishes the two models. [Method and coverage proof](geometry/circumcenter-certificate.md) · [Exact input and expected counts](geometry/disk-circumcenter-results.json)
+
+```sh
+python -B geometry/certify_disk_circumcenters.py
+```
+
 ## Computing the exact square maximum for large sizes
 
 The paper gives a deterministic algorithm using the earlier thin-boundary stability proof. Its guarantee of global optimality holds for all sufficiently large sizes. No numerical cutoff is available. The standard-library Python reference uses exact integers and rationals. Its hash tables and interpreter multiplication can have different performance from the deterministic implementation analyzed in the paper.

@@ -2,6 +2,10 @@
 
 Mathematical proofs, counterexamples and reproducible checks released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The derivations, code and internal proof checks were AI-assisted. Each result identifies its source, verification method and known earlier work.
 
+## When moving one lattice point improves a square count
+
+For every large size, the proportion of disk centers where a single exchange increases the number of squares tends to one as the size grows. We also prove a density-one result for each prescribed center away from the four half-period centers, and a necessary boundary-score property for the best center even when it changes with every size. The rounding estimate needed to defeat the best disk remains open. A uniform covering estimate for shifted squares modulo an integer would suffice to disprove Munn’s density conjecture. Exact computations give exceptions at consecutive sizes 2,144 and 2,145. At 3,218 points one exchange gives 939,978 squares against the circular maximum of 939,976, even with arbitrary boundary selections. [Preprint (PDF)](geometry/single-exchanges-in-lattice-disks.pdf) · [Proofs and sources](geometry/single-exchanges-in-lattice-disks.md) · [Reproduce the certificates](REPRODUCE.md#when-moving-one-lattice-point-improves-a-square-count)
+
 ## Computing the exact square maximum for large sizes
 
 An explicit algorithm constructs an arrangement of n points and counts its squares. The arrangement is globally optimal for every sufficiently large n. The proof gives a running time of O(n^(5/3) polylog n) and leaves the threshold for guaranteed optimality unspecified. The algorithm can compare its count with the exact maximum for full disks. A strict advantage certifies an exception at any size, and the comparison detects every sufficiently large exception. Their frequency remains open. The guarantee uses the preceding AI-assisted stability preprint. [Paper (PDF)](geometry/polynomial-planar-square-maximum.pdf) · [Proof and example](geometry/polynomial-planar-square-maximum.md) · [Programs and checks](REPRODUCE.md#computing-the-exact-square-maximum-for-large-sizes)
