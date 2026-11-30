@@ -2,6 +2,10 @@
 
 Mathematical proofs, counterexamples and reproducible checks released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The derivations, code and internal proof checks were AI-assisted. Each result identifies its source, verification method and known earlier work.
 
+## Bounds on the Gömböcedron
+
+Every homogeneous convex three-polytope in the nondegenerate class with one unstable equilibrium has at least nine vertices. A new 4,474-face solid, reduced from Schettini Gherardini’s construction, has exactly one stable equilibrium, one unstable equilibrium, and 13,416 edges. The prize minimum lies between 14 and 13,416 edges. Both bounds have separately implemented exact checkers. [Preprint](geometry/gomboc/bounds.pdf) · [Data, certificates, and reproduction](geometry/gomboc/README.md)
+
 ## When moving one lattice point improves a square count
 
 For every large size, the proportion of disk centers where a single exchange increases the number of squares tends to one as the size grows. We also prove a density-one result for each prescribed center away from the four half-period centers, and a necessary boundary-score property for the best center even when it changes with every size. The rounding estimate needed to defeat the best disk remains open. A uniform covering estimate for shifted squares modulo an integer would suffice to disprove Munn’s density conjecture. Exact computations give exceptions at consecutive sizes 2,144 and 2,145. At 3,218 points one exchange gives 939,978 squares against the circular maximum of 939,976, even with arbitrary boundary selections. [Preprint (PDF)](geometry/single-exchanges-in-lattice-disks.pdf) · [Proofs and sources](geometry/single-exchanges-in-lattice-disks.md) · [Reproduce the certificates](REPRODUCE.md#when-moving-one-lattice-point-improves-a-square-count)

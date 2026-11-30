@@ -1,5 +1,9 @@
 # Reproducing the checks
 
+## Homogeneous polyhedron edge bounds
+
+The [Gömböcedron reproduction guide](geometry/gomboc/README.md) includes two standard-library checks of the lower bounds, the frozen 4,474-face witness, and two geometric certification routes.
+
 ## When moving one lattice point improves a square count
 
 Run these commands from the repository root with Python 3.10 or later. All four use the standard library. The finite disk certificates use exact integer and rational arithmetic. They certify the disk maxima and count the witness sets by completing diagonals. The two tangent programs use exact lattice geometry and floating-point evaluation of the comparison profiles.

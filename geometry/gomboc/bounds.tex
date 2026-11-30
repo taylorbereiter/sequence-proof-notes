@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[colorlinks,urlcolor=teal!55!black,linkcolor=teal!55!black]{hyperref}
+\usepackage{xcolor}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\input{instance}
+\title{Bounds on the edge count of a homogeneous\\mono-monostatic polyhedron}
+\author{Research directed by \texttt{@taylorbereiter}\\
+\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We exclude homogeneous convex three-dimensional polyhedra with seven or
+eight vertices and a unique unstable equilibrium in the nondegenerate class.
+The argument uses the complete
+vector centroid relation for a tetrahedral partition and a finite certificate
+of positive definiteness. Combined with earlier work, it proves that every
+such solid has at least nine vertices. In the
+smaller class with one stable and one unstable equilibrium we supply an
+explicit rational solid with \Facets\ faces and \Edges\ edges, obtained by
+reducing the 56,946-face example of Schettini Gherardini. Thus the least
+edge count in the latter class lies between 14 and \Edges, inclusive.
+\end{abstract}
+
+\section{The minimum and two bounds}
+Throughout, mass density is uniform and positive. Equilibria are measured
+at the volume centroid, and the prize class requires nondegenerate
+equilibria. Let $e_*$ be the least number of edges in the class with one
+stable and one unstable equilibrium. Euler's formula gives $F+V=E+2$.
+The equilibrium index formula then gives zero saddles, so the mechanical
+complexity of such a solid is $F+E+V-2=2E$. Domokos et al.\ offer a prize
+for determining the minimum complexity [1, \S4.4].
+
+\paragraph{Theorem 1.} Every homogeneous convex three-polytope with a
+unique unstable equilibrium in the nondegenerate class has at least nine
+vertices. In particular, $e_*\geq14$.
+
+\paragraph{Theorem 2.} The exact dyadic half-spaces supplied with this
+paper define a convex three-polytope with $(F,E,V)=(\Facets,\Edges,\Vertices)$
+and equilibrium counts $(S,H,U)=(1,0,1)$ at its own volume centroid.
+
+Boz\'oki, Domokos, Papp and Reg\H{o}s excluded up to six vertices [2].
+The present exclusion uses their vertex-shadow approach and an affine
+family of quadratic forms. Schettini Gherardini's explicit smaller example
+has 170,832 edges [3]. Our example uses that author's half-spaces as its
+starting point. Both results here are computational proofs with public
+checkers. This preprint has undergone internal AI-assisted checking.
+External mathematical review is pending.
+
+\newpage
+\section{Rooted trees and the centroid identity}
+Translate the centroid to zero and write $r_i$ for the vertex vectors.
+A vertex $i$ is unstable precisely when $r_i\cdot(r_j-r_i)<0$ for every
+edge neighbor $j$ in the nondegenerate class. This follows by taking the
+derivative of squared distance along the extreme rays of the vertex tangent
+cone. If $i$ is not unstable, choose a neighbor $p(i)$ with
+$r_i\cdot(r_{p(i)}-r_i)\geq0$. Then
+\[
+ \|r_{p(i)}\|^2-\|r_i\|^2
+ =2r_i\cdot(r_{p(i)}-r_i)+\|r_{p(i)}-r_i\|^2>0 .
+\]
+Following parents strictly increases radius until reaching the unique
+unstable vertex. Thus the selected edges form a rooted tree. Label its root
+$0$ and order the others so that $p(i)<i$.
+
+Triangulate every facet avoiding $0$ using its existing vertices, and
+cone these triangles to $r_0$. The resulting tetrahedra have disjoint
+interiors and cover the polytope. For almost every ray from $r_0$ into
+the solid, the ray exits through exactly one of these triangles. Write
+$m=V-1$ for the number of nonroot vertices.
+With tetrahedra weighted by their volume fractions, define $w_i$ to be
+the total weight of tetrahedra using vertex $i$ for $i>0$. Averaging their
+centroids gives
+\[
+ r_0=-\sum_{i=1}^{m}w_i r_i,\qquad 0\le w_i\le1,\qquad
+ \sum_{i=1}^{m}w_i=3 .
+\]
+The substitution uses all three components of the centroid relation.
+
+For one coordinate write $x_i=(r_i)_k$ and set
+$x_0=-\sum_{i=1}^{m}w_i x_i$. Given nonnegative multipliers $a_i$, put
+\[
+ Q_w(x)=\sum_{i=1}^{m}a_i x_i(x_i-x_{p(i)}).
+\]
+If this form is positive definite, its sum over the three coordinate
+vectors is strictly positive because the polytope is full dimensional.
+The shadow inequalities give
+$\sum_i a_i r_i\cdot(r_i-r_{p(i)})\leq0$, a contradiction.
+
+It remains to exhibit multipliers for every rooted tree and weight vector.
+The certificate partitions the weight polytope by coordinate cuts.
+Each leaf is a box intersected with $\sum_iw_i=3$. Every vertex of this
+intersection fixes all but at most one coordinate at box endpoints,
+since two free coordinates would admit opposite compensating variations.
+For fixed multipliers, $Q_w$ is affine in $w$. Positive definiteness
+at the vertices therefore suffices on the whole cell. Different leaves
+may use different multipliers.
+
+For $V=7$ this test suffices. Some of the eight-vertex cells require
+a second tetrahedral partition.
+
+\newpage
+\section{A second apex and exhaustion of the cases}
+Choose another vertex $h$ as apex. The centroid is a convex combination
+of the centroids of tetrahedra containing $r_h$. For any fixed vector
+$d$, at least one of their four-vertex sets $T$ therefore satisfies
+\[
+ d\cdot\sum_{i\in T}r_i\leq0 .
+\]
+In the certificate $d=\sum_{i=1}^m\gamma_i r_i$ with integer $\gamma_i$
+fixed throughout the cell. This direction may depend on the realization
+through the $r_i$. It is the same direction for all $T$ at that realization.
+It suffices to enumerate every four-vertex set containing $h$, a superset
+of the tetrahedra actually used.
+
+For each such $T$ the certificate supplies nonnegative multipliers
+$a_1,\ldots,a_m,\nu$ for the form
+\[
+ Q_{w,T}(x)=\sum_{i=1}^m a_i x_i(x_i-x_{p(i)})
+   +\nu\left(\sum_{i=1}^m\gamma_i x_i\right)\left(\sum_{i\in T}x_i\right).
+\]
+Substitute the same expression for $x_0$ in both terms whenever it
+occurs. The resulting coefficients remain affine in $w$ because the
+direction uses only nonroot vertices. If $Q_{w,T}$ is positive definite,
+the sum over Cartesian coordinates rules out a realization satisfying
+all the shadows and the displayed inequality for $T$. Certifying all
+the sets $T$ therefore gives a contradiction. Multipliers may vary with
+$T$ while the chosen direction stays fixed.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Vertices & Rooted tree shapes & Certified cells & Matrix tests\\
+\midrule
+7 & 48 & 68 & 1,944\\
+8 & 115 & 715 & 74,496\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts include repeated tests across leaves. One checker generates all
+parent lists and uses fraction-free elimination with positive leading
+minors. A second enumerates labeled trees by Pr\"ufer codes rooted at zero,
+reconstructs forms by polarization, and takes exact Schur complements in
+reverse order. The seven- and eight-vertex exclusions, together with [2],
+give $V\geq9$. Finally each vertex has degree at least three, so
+$2E\geq3V\geq27$, giving $E\geq14$.
+
+\newpage
+\section{The upper-bound witness}
+The witness consists of the binary64 arrays \texttt{normals} and
+\texttt{offs}. Interpret each entry as its exact dyadic rational value.
+They define $P=\{x:n_i\cdot x\leq h_i\}$ with all $h_i>0$.
+The SHA-256 of the concatenated little-endian, row-major arrays appears
+in both certificates. The data alone specify the solid.
+
+The numerical search removes supporting planes in batches and repairs
+neighborhoods where an additional stable face or unstable vertex appears.
+Adjustments to offsets in other parts of the surface compensate for movement
+of the centroid. Numerical decisions guide construction. The certificates
+start again with the two defining arrays.
+
+\paragraph{Boundary certificate.}
+An untrusted convex-hull routine proposes triangles on the polar points
+$b_i=n_i/h_i$. The integer checker intersects each corresponding triple
+of primal planes by Cramer's rule and orients each polar triangle so that
+its determinant is positive. It checks opposite orientations on each shared
+edge, one cyclic link at every vertex, Euler characteristic two, strict
+inward slack of each opposite neighboring vertex at the shared supporting
+plane, and radial degree one. Here is the global justification for these
+local tests.
+
+Radially project the oriented triangles to the unit sphere. Positive
+determinants make their interiors orientation-preserving spherical
+triangles. The number of interiors covering a regular direction is
+constant: along a generic path across projected edges, gains and losses
+cancel in pairs, since the two incident triangles induce opposite edge
+orientations. Choose a direction $(1,k,k^2)$ off every edge plane and
+count its preimages by exact determinants. The count is one. The closed
+triangles thus cover the sphere with disjoint interiors. Around each
+edge they cover a neighborhood; around each vertex the cyclic link
+projects with positive winding (each successive triangle angle is in
+$(0,\pi)$). Degree one precludes overlapping sheets there as well.
+Their cones consequently form a complete fan.
+
+On each cone let $g(x)=v\cdot x$, where $v$ is the primal triple
+intersection, so $g(b_i)=1$ at each of its three generators. Across
+a common wall the two pieces agree. The exact opposite-vertex slack
+makes their bend strictly convex. On a generic line, these bends
+give nondecreasing slopes, and continuity extends convexity to every line.
+Hence the linear piece on each full-dimensional cone supports $g$ globally.
+Strict bends make the corresponding triangles precisely the facets of
+the polar hull. Polarity yields the complete vertex, edge and face lists
+of $P$.
+
+\paragraph{Centroid and equilibrium certificate.}
+Triangulate each primal facet in its certified cyclic order, then join
+the triangles to the interior origin. Each tetrahedron with other
+vertices $a,b,c$ has six-volume $|\det(a,b,c)|$ and centroid $(a+b+c)/4$.
+Outward integer rounding throughout the volume and first-moment sums
+encloses the exact centroid $z$. Every subsequent comparison is strict
+for the entire enclosure.
+
+\newpage
+For adjacent faces $i,j$ write $h_i'=h_i-n_i\cdot z$. The foot from $z$
+to the plane $i$ lies strictly inside the half-space $j$ precisely when
+\[
+ L_{ij}=\|n_i\|^2 h'_j-(n_i\cdot n_j)h'_i>0 .
+\]
+The foot is interior to the facet precisely when this holds for all
+neighbors. For an edge joining vertices $v,w$ put
+$D_{vw}=-(v-z)\cdot(w-v)$. A vertex is unstable precisely when these
+quantities are positive for all its edge neighbors. For an edge common
+to planes $i,j$, an equilibrium occurs in its relative interior exactly
+when $D_{vw},D_{wv},L_{ij},L_{ji}$ are all positive. The first two signs
+place the perpendicular foot inside the segment. The last two give
+positive coefficients of its outward normal in the cone of the two
+face normals, by the $2$-by-$2$ Gram system. Nonzero signs certify
+nondegeneracy. We count saddles directly and check $S-H+U=2$.
+
+The separate published verifier of [3] checks the same witness against
+its own chain of boundary, centroid and equilibrium tests. The fixed
+input digest binds both calculations. The supplement provides exact
+data, the two lower-bound checkers, the integer geometric checker, a
+reference to the pinned upstream verifier, and replay instructions.
+The large interval between the bounds leaves the prize minimum open.
+
+\section*{References}
+\begin{enumerate}
+\item G.~Domokos, F.~Kov\'acs, Zs.~L\'angi, K.~Reg\H{o}s, and P.~T. Varga,
+\emph{Balancing polyhedra}, especially \S4.4.
+\href{https://arxiv.org/abs/1810.05382}{arXiv:1810.05382}.
+\item S.~Boz\'oki, G.~Domokos, D.~Papp, and K.~Reg\H{o}s,
+\emph{The smallest mono-unstable, homogeneous convex polyhedron has
+at least 7 vertices}. \href{https://arxiv.org/abs/2401.17906}{arXiv:2401.17906}.
+\item T.~Schettini Gherardini, \emph{An explicit mono-monostatic
+polyhedron}. \href{https://arxiv.org/abs/2609.07827}{arXiv:2609.07827}.
+\href{https://github.com/Tancredi-Schettini-Gherardini/certified_gomboc/tree/72aabdb1dc4ab5a42c0cb9b51189778e0b82dfce}{Data and reference verifier}.
+\end{enumerate}
+\end{document}
