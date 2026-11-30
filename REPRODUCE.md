@@ -1,5 +1,19 @@
 # Reproducing the checks
 
+## The asymptotic square maximum and the 452-point exception
+
+Run these standard-library programs from the repository root.
+
+```sh
+python -B geometry/check_square_smoothing.py
+python -B geometry/check_disk_constant.py
+python -B geometry/certify_452.py
+python -B geometry/edge_audit_452.py
+python -B geometry/independent_452.py
+```
+
+The first two check finite identities from the proof and independently enclose the disk integral. The last three independently certify the bound for every circular selection of 452 points. The full asymptotic conclusion uses the analytic and combinatorial arguments in the paper. To typeset it, run Tectonic on [the LaTeX source](geometry/maximum-square-asymptotic.tex).
+
 ## Discrete square bounds
 
 Run the two standard-library checks from the repository root.

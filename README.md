@@ -2,6 +2,10 @@
 
 Mathematical proofs, counterexamples and reproducible checks released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The derivations, code and internal proof checks were AI-assisted. Each result identifies its source, verification method and known earlier work.
 
+## The asymptotic maximum number of squares
+
+An AI-assisted preprint gives the asymptotic maximum number of squares spanned by n arbitrary planar points. Its leading coefficient is (π−2)/(4π), matching Peter Munn's lattice disk construction. At 452 points a one-point swap spans 18,454 squares while every circular lattice selection, including arbitrary choices on its boundary, spans at most 18,453. This disproves Conjecture 5.1 of Kurz, Munn and van der Sanden. The almost-every-size assertion, Conjecture 5.2, remains open. The proofs have been checked internally. External specialist review and worldwide priority are unverified. [Paper (PDF)](geometry/maximum-square-asymptotic.pdf) · [Full text](geometry/maximum-square-asymptotic.md) · [452-point certificate and diagram](geometry/circle-counterexample-452.md)
+
 ## A counterexample for the Duchon numbers
 
 Peter Bala's October 24, 2024 conjecture on the OEIS record A060941 asserts a divisibility law for recursively transformed sequences of lattice-path counts. At the first recursive step, the conjecture predicts agreement between indices 1 and 7 modulo 343. Their values already differ modulo 7. An October 2026 paper identified this recursive case as open. [Original conjecture](https://oeis.org/A060941) · [Earlier paper](https://doi.org/10.5281/zenodo.23433600)
