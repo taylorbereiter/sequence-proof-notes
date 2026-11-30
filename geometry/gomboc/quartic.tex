@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A quartic polynomial defining a homogeneous G\"omb\"oc}
+\author{Research directed by \texttt{@taylorbereiter}\\[2pt]
+  \small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sublevel set of an explicit quartic polynomial with integer coefficients
+between $-77$ and $7$ is a smooth strictly convex solid with exactly one
+stable and one unstable equilibrium about its volume centroid. Four is
+the least possible degree for one polynomial inequality defining such
+a body in $\mathbb R^3$.
+\end{abstract}
+
+In 2011 Roland Bacher asked for a polynomial of small degree and small
+coefficients for which $P(x,y,z)\le0$ defines a homogeneous
+G\"omb\"oc \cite{Bacher}. Daniel Litt discussed semialgebraic examples in
+his answer to that question. Earlier smooth constructions include those
+of V\'arkonyi and Domokos \cite{VD} and Sloan \cite{Sloan}.
+Sloan described horizontally displaced spherical disks as a first-order
+interpretation of his radial construction \cite[footnote 2]{Sloan}.
+We prescribe the displaced disks as exact sections with a rational
+formula for their centers. One polynomial then describes the entire
+solid, and its degree is sharp.
+
+\begin{theorem}
+Let $r^2=x^2+y^2+z^2$ and set
+\[
+  \boxed{\quad P(x,y,z)=7(r^2-11)(1+z^2)-x(z^2-1)-2yz.\quad}
+\]
+The body $K=\{P\le0\}$ has positive volume and positive principal
+curvatures. Its homogeneous centroid determines exactly two equilibria,
+a nondegenerate minimum and a nondegenerate maximum of the distance on
+the boundary. No polynomial of degree less than four defines a
+G\"omb\"oc as its entire nonpositive sublevel set.
+\end{theorem}
+
+\section*{The slices and their centroid}
+Identify the horizontal plane with $\mathbb C$. Put
+\[
+ \eta=1/14,\qquad R=\sqrt{11+\eta^2},\qquad
+ e(z)=\frac{z+i}{z-i}=\frac{z^2-1+2iz}{1+z^2},\qquad
+ \rho(z)=\sqrt{R^2-z^2}.
+\]
+Since $|e(z)|=1$ for every real $z$, completing squares gives
+\[
+ \frac{P}{7(1+z^2)}
+   =|x+iy-\eta e(z)|^2+z^2-R^2 .
+\]
+The horizontal section at $|z|\le R$ is the closed disk of radius $\rho(z)$
+and center $\eta e(z)$. The other sections are empty. In particular
+the boundary is the analytic image of a sphere under the global
+diffeomorphism $(w,z)\mapsto(w+\eta e(z),z)$.
+
+The real part $A(z)=(z^2-1)/(1+z^2)$ is even and the imaginary part of
+$e(z)$ is odd. The area of a slice is $\pi(R^2-z^2)$, so the volume
+centroid of $K$ is $C=(\eta\delta,0,0)$, where
+\begin{align*}
+ \delta&=\frac34\int_{-1}^1(1-t^2)A(Rt)\,dt\\
+       &=1-3\left[\left(1+R^{-2}\right)\frac{\arctan R}{R}-R^{-2}\right].
+\end{align*}
+We will use $0<\delta<1$. The upper bound follows from $A(z)<1$.
+The integral is strictly increasing in $R$ because $A$ strictly increases
+with $|z|$. At $R=\sqrt{11}$ its positivity is equivalent to
+$\sqrt{11}\arctan\sqrt{11}<77/18$. The inequalities
+$\pi<22/7$, $\sqrt{11}<10/3$ and $\arctan t>t-t^3/3$ for $t>0$ give
+\[
+ \sqrt{11}\arctan\sqrt{11}
+ <\frac{11\sqrt{11}}7-1+\frac1{33}
+ <\frac{110}{21}-\frac{32}{33}
+ =\frac{986}{231}<\frac{77}{18}.
+\]
+
+\section*{Convexity and curvature}
+For each horizontal unit vector $u$ the sectional support is
+$g_u(z)=\rho(z)+\eta\,u\cdot e(z)$, viewing $e$ as a horizontal vector.
+On $(-R,R)$,
+\[
+ \rho''(z)=-R^2/\rho(z)^3\le-1/R,\qquad
+ |e''(z)|=4/|z-i|^3\le4 .
+\]
+Since $4\eta=2/7<1/R$, all $g_u$ are strictly concave, with continuous
+extensions to the endpoints. The conditions $|z|\le R$ and
+$u\cdot(x,y)\le g_u(z)$ for all unit $u$ therefore define a convex body.
+To check its curvature everywhere, use the defining function
+$F(w,z)=|w-\eta e(z)|^2+z^2-R^2$. For any horizontal vector $a$ and
+real $s$, on the boundary one has
+\[
+ \tfrac12 D^2F[(a,s),(a,s)]=|a-\eta e'(z)s|^2+
+       \{1-\eta(w-\eta e(z))\cdot e''(z)\}s^2 .
+\]
+The braced coefficient is at least $1-4\eta R>0$. The gradient never
+vanishes on the boundary, by the sphere diffeomorphism above. Thus the
+second fundamental form is positive definite, including at the poles.
+
+\section*{Exactly two equilibria}
+On a smooth strictly convex boundary an equilibrium relative to $C$ is
+precisely a critical point of squared distance to $C$. Indeed, its
+tangent plane must be perpendicular to the line joining $C$ to the
+point, and that plane supports $K$. A strict local minimum is stable and
+a strict local maximum unstable \cite{VD}.
+
+Set $m(z)=\eta(e(z)-\delta)$ and $M(z)=|m(z)|$.
+Then $0<M(z)<2\eta=1/7$ and
+\[
+  M(z)^2=\eta^2(1+\delta^2-2\delta A(z)).
+\]
+Thus $M$ is even and $M'(z)<0$ on $(0,R)$.
+At a given nonpolar latitude the squared distance from $C$ to the
+point with horizontal unit direction $u$ from the disk center is
+\[
+ R^2+M^2+2\rho\,u\cdot m .
+\]
+Its derivative along that circle vanishes only at $u=\pm m/M$.
+Along these two smooth curves the squared distances are
+$D_\pm(z)=R^2+M^2\pm2\rho M$. Thus a nonpolar point is critical
+precisely when the appropriate $D_\pm$ is stationary.
+
+On $(0,R)$, $D_+$ strictly decreases with strictly negative derivative.
+For the other branch,
+\[
+ D_-'(z)/2=M'(M-\rho)-\rho'M .
+\]
+This is positive when $M\le\rho$. When $M>\rho$, we have $\rho<1/7$,
+$z=\sqrt{R^2-\rho^2}>3$ and
+$|M'|\le\eta|e'|\le2\eta=1/7$. Hence
+$D_-'/2\ge M(z/\rho-|M'|)>0$ in this case as well.
+Both branches are even, so their only stationary latitude is zero.
+In the coordinate $w=z^2$, both $M$ and $\rho$ have strictly negative
+first derivatives at $w=0$, and $\rho(0)>M(0)$. The same derivative
+formulas give $dD_+/dw<0<dD_-/dw$ there. Writing the angular coordinate
+relative to $m/|m|$ eliminates the mixed second derivative at the two
+points. Their angular second derivatives are $\mp2\rho M$,
+so both critical points are nondegenerate. In coordinates they are
+$( -\eta-R,0,0)$ (unstable) and $(-\eta+R,0,0)$ (stable).
+At $z=\pm R$ the tangent plane is horizontal, and the horizontal
+differential of squared distance is the nonzero covector $2m(\pm R)$.
+This exhausts the boundary.
+
+\section*{Optimal degree}
+A polynomial of positive odd degree takes arbitrarily negative values
+on a ray: its leading homogeneous part is strictly negative in some
+direction. A constant polynomial cannot define a compact body with
+interior. For a quadratic sublevel with these properties the quadratic
+part is positive definite. A negative quadratic direction would make
+the sublevel unbounded, and a null direction of a positive semidefinite
+quadratic part would give either a whole line or an unbounded half-line
+through an interior point. Completing squares therefore yields an
+ellipsoid. Central inversion about its volume centroid pairs all stable
+equilibria, and likewise all unstable ones. This proves the degree bound
+for the single global inequality in Bacher's question. Selecting one
+component of a larger real algebraic set is a different definition.
+
+\section*{Higher dimensions}
+The same least degree holds in every fixed dimension $d\ge3$. In
+$\mathbb R^{d-1}\times\mathbb R$ write $w=(x_1,\dots,x_{d-1})$ and
+regard $e(z)$ as a unit vector in its first two coordinates.
+The body with sections $|w-\eta e(z)|\le\sqrt{R^2-z^2}$ is the
+global sublevel of
+\[
+ (|w|^2+z^2-R^2+\eta^2)(1+z^2)
+   -2\eta\{x_1(z^2-1)+2x_2z\}.
+\]
+Now $\delta$ is the weighted mean of $A(Rt)$ on $[-1,1]$ for weight
+$(1-t^2)^{(d-1)/2}$. By dominated convergence this mean tends to $1$
+as $R\to\infty$, since $A(Rt)\to1$ for $t\ne0$. Choose an integer
+$R>3$ with $\delta>0$ and a positive rational
+$\eta<\min\{1/(4R),1/14\}$. The same curvature estimate applies.
+On each nonpolar sectional sphere the only critical directions of the
+distance are again $\pm m/M$. The preceding derivative tests apply
+unchanged, with $z>2$ whenever $\rho<M$. The poles and lower degrees
+are excluded as above. This supplies a quartic global inequality in
+every such dimension, extending the explicit three-dimensional case.
+
+\paragraph{Research note.} This AI-assisted manuscript awaits external
+mathematical review. The coefficient bound describes the displayed
+polynomial. The exact optimal coefficient size depends on normalization
+and is not addressed here.
+\begin{thebibliography}{9}
+\bibitem{Bacher} R.~Bacher, Equations for an algebraic g\"omb\"oc,
+\emph{MathOverflow}, question 60842 (2011), with answer by D.~Litt.
+\href{https://mathoverflow.net/q/60842}{mathoverflow.net/q/60842}.
+\bibitem{VD} P.~L.~V\'arkonyi and G.~Domokos, Static equilibria of
+rigid bodies: Dice, pebbles, and the Poincar\'e--Hopf theorem,
+\emph{J. Nonlinear Sci.} \textbf{16} (2006), 255--281.
+\href{https://doi.org/10.1007/s00332-005-0691-8}{doi:10.1007/s00332-005-0691-8}.
+\bibitem{Sloan} M.~L.~Sloan, Analytical Gomboc (2023),
+\href{https://arxiv.org/abs/2306.14914}{arXiv:2306.14914}.
+\end{thebibliography}
+\end{document}

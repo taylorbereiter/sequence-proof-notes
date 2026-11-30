@@ -1,14 +1,24 @@
 # Bounds on mono-monostatic polyhedra
 
-The least edge count in the uniform-density prize class satisfies **16 ≤ e ≤ 404**. The lower bound follows from nine required faces, nine required vertices and Euler's formula. The 404-edge solid has 138 faces and 268 corners. Two exact arithmetic programs locate the only stable face and the only unstable corner and exclude every saddle edge. [Exact solid](E404.json) · [All-pairs check](E404-all-pairs.json) · [Second check](E404-general.json) · [Lower-bound paper](face-nine.pdf).
+The least edge count in the uniform-density prize class satisfies **16 ≤ e ≤ 364**. The lower bound follows from nine required faces, nine required vertices and Euler's formula. The 364-edge solid has 138 faces and 228 corners. Two exact arithmetic programs locate the stable face and unstable corner and exclude all saddle edges at the uniform-density centroid. [Two views](E364.png) · [Exact solid](E364.json) · [All-pairs check](E364-all-pairs.json) · [Second check](E364-general.json) · [Lower-bound paper](face-nine.pdf).
+
+## A quartic for a self-righting solid
+
+Take the points where 7(x²+y²+z²−11)(1+z²)−x(z²−1)−2yz is at most zero. The resulting uniform-density solid has exactly one stable resting point and one unstable balance point. Four is the least possible degree when one polynomial inequality defines the whole solid. This answers the degree part of a question Roland Bacher asked in 2011. The optimal coefficient size remains open. [Preprint](quartic.pdf) · [Source](quartic.tex) · [Original question](https://mathoverflow.net/q/60842).
+
+## How much volume a tetrahedron can occupy
+
+When the polyhedron has just one unstable corner, each tetrahedron in a triangulation coned from that corner occupies less than 15/16 of the total volume. For the prize class the outer radius is at most 27 times the inner radius when both are measured from the volume centroid. The tetrahedral proof uses 32 rational matrices. An additional 536 matrices bound how much volume can meet a prescribed pair of vertices in the same triangulation. Run `python replay_fan_pair.py` to check this second bound. Run `python replay_shifted_barrier.py` in this directory to check all their principal minors with Python’s standard library. [Preprint](fan-volume.pdf) · [Exact certificate](shifted-1-16.json).
 
 ## A weighting for every combinatorial type except the tetrahedron
 
 Almádi, Dawson, Domokos and Regős conjectured that for every such pattern of faces, edges and vertices one can choose a geometry and an interior mass center with exactly one stable and one unstable equilibrium. The preprint proves this by constructing the patterns from pyramids and showing that each of two elementary changes preserves the balance counts. Run `python verify_wheel.py` for the exact starting example from the original paper. [Preprint](all-types.pdf) · [LaTeX](all-types.tex) · [Original conjecture](https://doi.org/10.1007/s00283-023-10294-2).
 
+The extended paper applies the graph splitter theorem to the homogeneous problem. For each achievable pair of stable and unstable counts, finitely many minimal graph minors characterize which polyhedral graphs admit a realizing uniform-density solid. [Extended paper](all-types-minors.pdf).
+
 ## Additional geometry
 
-We give smooth and polyhedral uniform-density examples that coincide with the negative of their polar about their own centroid. Another paper proves that every geometric prism of uniform density has at least two stable faces and two unstable vertices. A third relates the vertex and face balance tests through two complementary spanning trees. A separate 14-vertex solid has two stable faces and one unstable vertex. [Self-polar bodies](selfpolar.pdf) · [Prisms](prisms.pdf) · [Complementary trees](shadow-pair.pdf) · [14-vertex data](lattice-lift14.json) · [Exact check](lattice-lift14-all-pairs.json).
+We give smooth and polyhedral uniform-density examples that coincide with the negative of their polar about their own centroid. Another paper proves that every geometric prism of uniform density has at least two stable faces and two unstable vertices. A third relates the vertex and face balance tests through two complementary spanning trees. A separate 14-vertex example with 27 edges has two stable faces and one unstable vertex. [Self-polar bodies](selfpolar.pdf) · [Prisms](prisms.pdf) · [Complementary trees](shadow-pair.pdf) · [14-vertex data](binary14.json) · [Exact check](binary14-allpairs.json).
 
 Research directed and released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The arguments, programs, and internal checks were AI-assisted. External mathematical review is pending. The exact prize minimum remains open. [Read the preprint](bounds.pdf).
 
@@ -23,9 +33,9 @@ Run these commands in this directory with assertions enabled. The two face-bound
 ~~~sh
 python replay_eight_faces.py
 python audit_polar_union.py
-python all_pairs_verify.py E404.json
-python general_verify.py E404.json
-python verify_shadow_pair.py E404.json
+python all_pairs_verify.py E364.json
+python general_verify.py E364.json
+python verify_shadow_pair.py E364.json
 ~~~
 
 The face certificate covers 115 rooted trees with two disjoint files. The input digest for the earlier 149-face construction is `3f167970e7b8ea0851dd0c3e61426f1ccb8c6fa85644650c0cfa0ffd7a96e019`, computed over normal and offset array bytes. The polyhedral example descends from Tancredi Schettini Gherardini's published, MIT-licensed construction. [All-pairs report](F149-all-pairs.json) · [Hull-based report](F149-general.json) · [Source license](LICENSE-source.txt).

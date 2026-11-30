@@ -2,6 +2,10 @@
 
 Mathematical proofs, counterexamples and reproducible checks released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The derivations, code and internal proof checks were AI-assisted. Each result identifies its source, verification method and known earlier work.
 
+## A minimum-degree formula for a self-righting solid
+
+A quartic polynomial with integer coefficients defines an entire uniform-density solid that rests stably at only one point. Four is the least degree possible for a single global polynomial inequality. This answers the degree part of Roland Bacher's 2011 question. External review is pending. [Preprint](geometry/gomboc/quartic.pdf) · [Original question](https://mathoverflow.net/q/60842)
+
 ## Which kinds of weighted solids can right themselves?
 
 For every combinatorial type of convex polyhedron except the tetrahedron, our preprint constructs a realization that can be weighted to have exactly one stable face and one unstable corner. The proof addresses the conjecture of Almádi, Dawson, Domokos and Regős. External mathematical review is pending. [Preprint](geometry/gomboc/all-types.pdf) · [Original conjecture](https://doi.org/10.1007/s00283-023-10294-2)
@@ -12,7 +16,7 @@ An explicit smooth solid of uniform density has the same width between parallel 
 
 ## Bounds on the Gömböcedron
 
-The least edge count lies between **16 and 404**. Every qualifying homogeneous polyhedron needs at least nine faces and nine vertices. Our 404-edge example reduces a construction of Tancredi Schettini Gherardini. The two papers and exact arithmetic checkers cover the lower and upper bounds. The exact minimum remains open. [Nine-face proof](geometry/gomboc/face-nine.pdf) · [Vertex bound](geometry/gomboc/bounds.pdf) · [Data and certificates](geometry/gomboc/README.md)
+The least edge count lies between **16 and 364**. Every qualifying homogeneous polyhedron needs at least nine faces and nine vertices. Our 364-edge example reduces a construction of Tancredi Schettini Gherardini. The two papers and exact arithmetic checkers cover the lower and upper bounds. The exact minimum remains open. [Nine-face proof](geometry/gomboc/face-nine.pdf) · [Vertex bound](geometry/gomboc/bounds.pdf) · [Data and certificates](geometry/gomboc/README.md)
 
 ## When moving one lattice point improves a square count
 

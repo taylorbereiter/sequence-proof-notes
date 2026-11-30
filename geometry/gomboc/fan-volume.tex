@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\vol}{\operatorname{vol}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A tetrahedral volume bound for a polyhedron with one unstable equilibrium}
+\author{Research directed by \texttt{@taylorbereiter}\\
+\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a convex homogeneous three-polyhedron with a single strictly unstable
+vertex, triangulate the facets away from that vertex and cone to it.
+Every resulting tetrahedron occupies less than $15/16$ of the total volume.
+The proof converts monotone paths in the polyhedron into inequalities on
+a spanning tree of four labels. A certificate for 32 small matrices
+is included. We also give a bound of 27 on the ratio of the outer and
+inner radii about the centroid when there is just one stable face as well.
+\end{abstract}
+
+Put the volume centroid of a full-dimensional convex polyhedron $P$ at the origin.
+A vertex $a$ is strictly unstable when $a\cdot(b-a)<0$ for every other vertex $b$.
+If $a$ is any other vertex, some $b$ satisfies $a\cdot(b-a)\ge0$, so the
+radius increases along the segment from $a$ to $b$. The increase is strict
+away from $a$ because the squared radius has positive second derivative.
+Following such steps gives a polygonal path to a strictly unstable vertex
+\cite{bozoki}. The same argument starts at any nonvertex $x\in P$:
+express $x$ as a convex combination of vertices and choose a distinct
+vertex with $x\cdot(b-x)\ge0$. When the unstable vertex is unique, denote
+it by $a_0$ and put $R=\norm{a_0}$. It maximizes the radius on $P$.
+
+\begin{theorem}\label{main}
+For every triangulation of $P$ obtained by coning boundary triangles to
+$a_0$, each tetrahedron $T$ has $\vol(T)/\vol(P)<15/16$.
+\end{theorem}
+
+\begin{lemma}\label{translate}
+If $T\subset P$ is a tetrahedron with volume at least $\ell\vol(P)$,
+$0<\ell<1$, there is a single $z\in T$ with $\ell P+(1-\ell)z\subset T$.
+\end{lemma}
+\begin{proof}
+Write $\lambda_i$ for the four barycentric coordinates of $T$ and put
+$m_i=\max_{x\in P}(-\lambda_i(x))\ge0$, attained at $y_i$.
+For $m_i>0$, the pyramid from $y_i$ over the opposite facet of $T$
+has volume $m_i\vol(T)$ and interior outside $T$. These pyramids have
+disjoint interiors. At an interior point $x=t y_i+(1-t)b$ with $b$
+in the relative interior of that facet, $-\lambda_i(x)/m_i=t$,
+whereas $-\lambda_j(x)/m_j<t$ for $j\ne i$ with $m_j>0$.
+All pyramids lie in $P$. Therefore $\sum m_i\le1/\ell-1$.
+Increase the $m_i$ to $m_i'$ summing to $1/\ell-1$ and give $z$ the
+barycentric coordinates $\ell m_i'/(1-\ell)$. For $x\in P$ all
+barycentric coordinates of $\ell x+(1-\ell)z$ are nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose a fan tetrahedron $T=\operatorname{conv}(a_0,a_1,a_2,a_3)$
+has at least the asserted fraction. Set $\ell=15/16$, $d=1-\ell$ and
+choose $z$ by Lemma~\ref{translate}. The outer simplex with vertices
+$b_i=(a_i-dz)/\ell$ contains $P$.
+Let $\Sigma=\sum_{i=0}^3a_i$ and $D=\ell\Sigma+d a_0$.
+In averaging over the fan, allocate exactly fraction $\ell$ to $T$.
+Any remaining share of $T$ is included with the residual fan of total
+fraction $d$. Every residual tetrahedron has centroid
+$(a_0+x_1+x_2+x_3)/4$ with $x_i\in P$. The centroid equation for the
+whole body gives $-D/(3d)\in P$ by convexity. The outer simplex inclusion
+also places $-\ell D/(3d)+dz$ in $T$. Hence
+\begin{equation}\label{cens}
+ \norm D^2\le 9d^2R^2,\qquad
+ \norm{\ell D-3d^2z}^2\le 9d^2R^2.
+\end{equation}
+All $a_i$ and $z$ have norm at most $R$.
+
+On the complete graph on these four labels, give $ij$ the larger of
+the minimum radii on the two closed segments $[a_i,a_j]$ and $[b_i,b_j]$.
+Each label $i$ can reach $0$ using edges of weight at least $\norm{a_i}$.
+To see this, first suppose $a_i\cdot z\le\norm{a_i}^2$ and $a_i\ne0$.
+Take a nondecreasing-radius path from $a_i$ to $a_0$ in $P$, and let
+$u$ be its continuous unit direction. At every point on the path, some
+$b_j$ satisfies $u\cdot b_j\ge\norm{a_i}$, since the outer simplex contains
+the path. At the start $b_i$ qualifies, and at the end $b_0$ qualifies
+since $a_0\cdot z\le R^2$. The closed sets of path parameters where each
+label qualifies form a finite cover of an interval. The intersection graph
+of its nonempty members is connected. Whenever two labels qualify together,
+their outer segment stays outside the open ball of radius $\norm{a_i}$.
+
+If $a_i\cdot z>\norm{a_i}^2$, some $a_j$ has $a_i\cdot a_j>\norm{a_i}^2$
+because $z\in T$. The inner segment then increases in radius and leads to a
+label of strictly greater norm. Repeat until the preceding case applies.
+For $a_i=0$ the graph assertion is immediate.
+
+Take a maximum-weight spanning tree and root it at $0$. The path between
+two labels in that tree maximizes the minimum edge weight: if a competing
+path avoided the lowest-weight edge at a strictly higher threshold, one
+could improve the tree by exchanging across its cut. Thus for every child
+$i$ with parent $j$ at least one of the following holds:
+\begin{align}
+ a_i\cdot(a_i-a_j)&\le0,\label{inner}\\
+ \ell^2\norm{a_i}^2-
+ \norm{(1-t)a_i+t a_j-dz}^2&\le0\quad(0\le t\le1).\label{outer}
+\end{align}
+In the inner case the derivative at the child is nonnegative.
+In the outer case this is the lower bound on the outer segment radius.
+
+There are four rooted tree types on four vertices and eight choices of
+inner or outer inequalities per tree. For each case the accompanying
+integer certificate gives a nonnegative linear combination of the
+left sides of \eqref{cens} after subtracting their right sides,
+the four norm bounds $\norm{x}^2-R^2\le0$ for $x=a_1,a_2,a_3,z$,
+and the edge inequalities. It uses twice the left side of \eqref{inner}
+and the thirteen points $t=k/12$ in \eqref{outer}. For each Cartesian
+coordinate the combined form in $(a_0,a_1,a_2,a_3,z)$ has a positive
+definite $5\times5$ rational matrix. Summing all three coordinates gives
+a strictly positive number since $R>0$, contradicting nonpositivity.
+
+\texttt{replay\_shifted\_barrier.py} constructs the scalar forms by
+evaluation on coordinate unit vectors and their sums. It checks the
+four rooted types by enumeration, all eight choices per type and all
+160 leading principal minors using exact rational determinants.
+The integer data are in \texttt{shifted-1-16.json}.
+\end{proof}
+
+For a fan vertex other than $a_0$ let $w_i$ be the total volume fraction
+of the tetrahedra containing it. Every tetrahedron except the one with a
+specified triple $B$ contains at most two members of $B$. Thus
+$\sum_{i\in B}w_i<2+15/16$ for every triple. This removes entire
+neighborhoods of the corner weights in vertex-count exclusion searches.
+
+\section*{A pair of vertices cannot occur in almost all the volume}
+\begin{theorem}\label{pair}
+For every pair $j,k$ of distinct nonroot vertices, their fan weights
+satisfy $w_j+w_k<2-1/2048$.
+\end{theorem}
+\begin{proof}
+Put $d=1/2048$ for this proof. If $w_j+w_k\ge2-d$, tetrahedra containing
+both vertices occupy at least $1-d$ of the volume by inclusion--exclusion.
+Their common triangle with $a_0$ is incident to at most two tetrahedra.
+One tetrahedron is impossible by Theorem~\ref{main}. Denote their shared
+face by $(a_0,b,c)$ and the two opposite vertices by $s,t$.
+From their actual volume fractions reserve amounts $a,b'$ summing to
+$1-d$, relabeling so $a\le b'$. We may for instance scale both shares
+by the same factor. Write $\alpha=a/(1-d)$. Theorem~\ref{main} gives
+\[
+ 1-\frac{15/16}{1-d}\le\alpha\le\frac12.
+\]
+The residual fan still has total mass $d$, each constituent tetrahedron
+having $a_0$ as a vertex. Its other three vertices lie in the ball of
+radius $R$. Averaging the centroids gives
+\[
+ \big\|a_0+(1-d)(b+c+\alpha s+(1-\alpha)t)\big\|\le3dR .
+\]
+
+Let $[\alpha_-,\alpha_+]$ be one of the eight intervals obtained by
+splitting the displayed range for $\alpha$ at the intervening multiples
+of $1/16$. Write $\alpha_m$ for its midpoint,
+$L=a_0+b+c+\alpha_m s+(1-\alpha_m)t$ and put
+$e=3d+(1-d)(\alpha_+-\alpha_-)$. Then
+$\|(1-d)L+da_0\|\le eR$, since $\|s-t\|\le2R$.
+
+The plane of the common triangle separates the two tetrahedra. On the
+$s$ side the portion of $P$ has total volume at most $1-b'=a+d$ in units
+of $\vol(P)$, while the tetrahedron there has volume at least $a$.
+The other half obeys the same estimate with $b'$ in place of $a$.
+Let $K=\operatorname{conv}(a_0,b,c,s,t)$ and
+$q=(1-d)\alpha_-/((1-d)\alpha_-+d)$. By Lemma~\ref{translate}
+on each half, every $x\in P$ satisfies $qx+(1-q)z_x\in K$ for some
+$z_x\in K$. Both $z_x$ and $x$ have norms at most $R$.
+Thus for $u=x/\|x\|$ some vertex of $K$ satisfies
+$u\cdot v\ge q\|x\|-(1-q)R$. Along the path from any of the five
+labels $v_i$ to $a_0$, the active labels with
+$u\cdot v\ge q\|v_i\|-(1-q)R$ give a finite closed cover, exactly
+as in the four-label argument. The starting and ending labels qualify.
+If $v_i=0$, the resulting lower bound is automatic.
+On a maximum spanning tree of the five labels weighted by segment
+minimum radius, each child $i$ and parent $j$ therefore satisfy
+\[
+ q\|v_i\|\le\|(1-u)v_i+u v_j\|+(1-q)R\qquad(0\le u\le1).
+\]
+For every $\tau>0$ this yields the quadratic inequality
+\[
+ q^2\|v_i\|^2\le(1+\tau)\|(1-u)v_i+u v_j\|^2+
+                   (1+1/\tau)(1-q)^2R^2 .
+\]
+Use $u\in\{1,2,3,4,6,8\}/8$ and
+$\tau\in\{1/40,1/12,1/4,3/4\}$. As for the preceding theorem,
+combine these inequalities, the four nonroot norm bounds, and the
+squared bound on $(1-d)L+da_0$. The data in
+\texttt{fanpair-2048-8.json} give a positive definite combination
+for every tree, distinguishing $s$ and $t$. The 67 rooted colored
+types times eight intervals give 536 matrices.
+\texttt{replay\_fan\_pair.py} checks coverage and their 2680 positive
+leading principal minors in standard-library rational arithmetic.
+\end{proof}
+
+\section*{A bound on the radii for the homogeneous prize class}
+Let $r$ be the radius of the largest origin-centered ball in $P$ and
+$R$ the radius of the smallest origin-centered ball containing it.
+The qualitative flatness and thinness conditions of Várkonyi and Domokos
+motivate considering connected paths in radial level sets \cite{vd}.
+
+\begin{theorem}
+If $P$ has one strictly unstable vertex and one strictly stable facet,
+then $R/r\le27$.
+\end{theorem}
+\begin{proof}
+The centroid property gives $-P/3\subset P$: coning the boundary
+to any vertex $v$ and averaging the tetrahedron centroids gives
+$-v/3\in P$. Convexity extends this to every $v\in P$.
+Polarity gives $-Q/3\subset Q$ for $Q=P^\circ$.
+The normalized facet normals of $P$ are the vertices of $Q$. A normal
+$y$ is strictly unstable exactly when the perpendicular foot
+$y/\norm y^2$ lies in its primal facet's relative interior. Hence
+$Q$ also has a unique strictly unstable vertex, of radius $1/r$.
+
+In $P$ take a nondecreasing-radius path from $-a_0/3$ to $a_0$.
+In $Q$ do the same with its own farthest vertex. Neither path meets
+the origin. Their unit directions on the sphere each connect antipodes.
+Their projections in the real projective plane are therefore loops in
+its nonzero mod-two homology class. Two such loops intersect: the
+mod-two intersection number of the class with itself equals one,
+as seen using two projective lines. Thus there are points $x$ on the
+first path and $y$ on the second with parallel or antiparallel directions.
+They satisfy $\norm x\ge R/3$ and $\norm y\ge1/(3r)$.
+Polarity gives $x\cdot y\le1$, and $-x/3\in P$ also gives
+$x\cdot y\ge-3$. Consequently $R/(9r)\le\norm x\norm y\le3$.
+\end{proof}
+Both statements are necessary conditions. The least edge count in the
+prize class is still open. The proofs and certificates were checked
+internally and await external review.
+
+\begin{thebibliography}{9}
+\bibitem{bozoki} S. Bozóki, G. Domokos, D. Papp and K. Regős,
+The smallest mono-unstable, homogeneous convex polyhedron has at least
+7 vertices, \href{https://arxiv.org/abs/2401.17906}{arXiv:2401.17906}.
+\bibitem{vd} P. L. Várkonyi and G. Domokos, Mono-monostatic bodies:
+the answer to Arnold's question, \emph{Math. Intelligencer} 28 (2006),
+34--38, \href{https://gomboc.eu/docs/100.pdf}{authors' copy}.
+\end{thebibliography}
+\end{document}
