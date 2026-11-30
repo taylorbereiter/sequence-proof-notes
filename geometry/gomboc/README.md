@@ -6,11 +6,15 @@ The **291-edge solid** has 130 faces and 163 vertices. Two corners of the earlie
 
 ## Which seventeen-edge shapes remain possible?
 
-A seventeen-edge candidate must have either nine vertices and ten faces or ten vertices and nine faces. On the nine-vertex side a frozen exact computation excludes **347 of 633** patterns. Four triangulated surfaces account for 327 distinct patterns. Seven hundred certificates settle 3,743 assignments on another twenty patterns. The other 286 nine-vertex patterns and the separate ten-vertex branch remain outside this result. [Proof and standalone checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-17-edge-nine-vertex-347.zip).
+A seventeen-edge candidate must have either nine vertices and ten faces or ten vertices and nine faces. On the nine-vertex side a frozen exact computation excludes **372 of 633** patterns. Four triangulated surfaces account for 327 distinct patterns. The base archive also settles twenty patterns by individual assignments. A supplement settles twenty-five more by checking 5,320 assignments with 1,024 certificates. The frozen proof leaves 261 patterns on this branch. [Base proof for 347 types](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-17-edge-nine-vertex-347.zip) · [Supplement taking the total to 372](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-17-edge-nine-vertex-372-supplement.zip).
+
+On the ten-vertex side, every one of the 633 types can be divided into triangles to match one of **two** fixed templates. Two specific types have incompatible triangulations, so two templates are necessary. This settles the combinatorial reduction. The equilibrium question for this branch remains open. [Illustrated proof](ten-vertex-templates.md) · [Templates, atlas, all 633 matches and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-ten-vertex-two-templates.zip).
 
 ## A sharp limit on one method of balancing faces
 
 Normalize each outward face normal so its supporting plane has equation `r · x = 1`, with the volume centroid at the origin. For any chosen normal, its negative can be represented by nonnegative weights on the other normals summing to three. The least universal cap on each weight is approximately **1.1097905767**. A truncated tetrahedron forces this value even when all the weights can be chosen freely. Further improvements for the prize class would have to use some additional property of those solids. [Proof](sharp-polar-coefficients.pdf) · [Exact algebra checks](sharp_polar_coefficients.py) · [Proof package](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-sharp-polar-coefficients.zip).
+
+A pyramid over a trapezoid gives a separate restriction on the sum of two weights. The base weight is exactly one when the chosen face is a side. The sharp planar coefficient bounds the remaining side weights and gives a forced pair sum of approximately 2.07179677 in one explicit pyramid. [Pyramid and planar proof](pyramid-pair-weights.md).
 
 ## The sixteen-edge proof
 
