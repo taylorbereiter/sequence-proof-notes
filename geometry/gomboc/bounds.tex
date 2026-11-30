@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=.87in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage{amsmath,amssymb,booktabs,microtype,graphicx}
 \usepackage[colorlinks,urlcolor=teal!55!black,linkcolor=teal!55!black]{hyperref}
 \usepackage{xcolor}
 \setlength{\emergencystretch}{2em}
@@ -22,6 +22,8 @@ smaller class with one stable and one unstable equilibrium we supply an
 explicit rational solid with \Facets\ faces and \Edges\ edges, obtained by
 reducing the 56,946-face example of Schettini Gherardini. Thus the least
 edge count in the latter class lies between 14 and \Edges, inclusive.
+Every member has at least seven faces. If it has 14 edges, there are
+only eight possible combinatorial types.
 \end{abstract}
 
 \section{The minimum and two bounds}
@@ -41,7 +43,8 @@ vertices. In particular, $e_*\geq14$.
 paper define a convex three-polytope with $(F,E,V)=(\Facets,\Edges,\Vertices)$
 and equilibrium counts $(S,H,U)=(1,0,1)$ at its own volume centroid.
 
-Boz\'oki, Domokos, Papp and Reg\H{o}s excluded up to six vertices [2].
+Boz\'oki, Domokos, Papp and Reg\H{o}s excluded up to six vertices and
+explicitly discussed the unresolved seven-vertex case [2, \S6].
 The present exclusion uses their vertex-shadow approach and an affine
 family of quadratic forms. Schettini Gherardini's explicit smaller example
 has 170,832 edges [3]. Our example uses that author's half-spaces as its
@@ -158,7 +161,9 @@ in both certificates. The data alone specify the solid.
 The numerical search removes supporting planes in batches and repairs
 neighborhoods where an additional stable face or unstable vertex appears.
 Adjustments to offsets in other parts of the surface compensate for movement
-of the centroid. Numerical decisions guide construction. The certificates
+of the centroid. Later stages adjust support offsets by linear optimization
+and contract pairs of nearby planes. In the final stages, both plane
+directions and offsets can move. Numerical decisions guide construction. The certificates
 start again with the two defining arrays.
 
 \paragraph{Boundary certificate.}
@@ -226,6 +231,56 @@ data, the two lower-bound checkers, the integer geometric checker, a
 reference to the pinned upstream verifier, and replay instructions.
 The large interval between the bounds leaves the prize minimum open.
 
+\begin{center}
+\includegraphics[width=.83\linewidth]{witness.png}
+\end{center}
+
+\newpage
+\section{Seven facets and the possible fourteen-edge graphs}
+For a homogeneous convex three-polytope $P$ whose centroid is the
+origin, $-P\subseteq3P$. To see this, choose a vertex with maximum
+projection $M$ in a given direction and let $m$ be the minimum.
+Cone the opposite boundary triangles to this vertex. Each resulting
+tetrahedron has centroid projection at least $(M+3m)/4$. Their
+volume-weighted average is zero, hence $M\le -3m$. Taking all
+directions gives the assertion. Polarity yields the same inclusion
+$-Q\subseteq3Q$ for $Q=P^\circ$.
+
+A face $r\cdot x=1$ of $P$ is strictly stable precisely when
+$s\cdot r<\|r\|^2$ for every other vertex $s$ of $Q$, by the foot
+formula. Thus one stable face gives one strictly unstable vertex of
+$Q$ relative to the origin. The shadow-tree argument applies about
+this point. Moreover $-r_h/3\in Q$ for each vertex $r_h$. Some
+vertex $r_i$ must therefore satisfy
+\[
+ r_h\cdot (r_h+3r_i)\leq0 .
+\]
+With six vectors, branch on all six choices of $i$ when using this
+inequality. Each leaf in the supplied certificate gives nonnegative
+integer multipliers of the accumulated inequalities whose sum is a
+positive definite coordinate form. The integer verifier checks all
+20 rooted tree shapes and 195 positive definite matrices. Fewer than
+six vectors would extend to six by adjoining copies of the root as
+children of the root: the extra shadow inequalities are zero, and
+each root copy can use the original root's opposition witness.
+This excludes up to six vertices for the relaxed polar system.
+Every homogeneous mono-stable three-polytope in the class has
+at least seven facets.
+
+When $E=14$, $F+V=16$, so $F\geq7$ and $V\geq9$ imply $(F,V)=(7,9)$.
+We independently enumerated the $\binom{21}{7}=116{,}280$ labeled
+simple graphs having seven vertices and fourteen edges. Of these,
+50,190 have degree less than three at a vertex. Another 43,410 have
+a separating pair or a $K_5$ or $K_{3,3}$ minor. The remaining 22,680
+are relabelings of eight different sphere embeddings, whose face lists
+are supplied. The integer-only verifier exhaustively checks these
+counts, the minor or separation obstructions, and the embeddings.
+The graph of a three-polytope is planar and three-connected, with a
+unique sphere embedding up to reflection by Whitney's theorem [4].
+Dualizing the eight maps
+therefore exhausts the possible combinatorial types at fourteen edges.
+Geometric exclusion at this count remains open.
+
 \section*{References}
 \begin{enumerate}
 \item G.~Domokos, F.~Kov\'acs, Zs.~L\'angi, K.~Reg\H{o}s, and P.~T. Varga,
@@ -237,5 +292,7 @@ at least 7 vertices}. \href{https://arxiv.org/abs/2401.17906}{arXiv:2401.17906}.
 \item T.~Schettini Gherardini, \emph{An explicit mono-monostatic
 polyhedron}. \href{https://arxiv.org/abs/2609.07827}{arXiv:2609.07827}.
 \href{https://github.com/Tancredi-Schettini-Gherardini/certified_gomboc/tree/72aabdb1dc4ab5a42c0cb9b51189778e0b82dfce}{Data and reference verifier}.
+\item H.~Whitney, \emph{Congruent graphs and the connectivity of graphs},
+American Journal of Mathematics 54 (1932), 150--168.
 \end{enumerate}
 \end{document}

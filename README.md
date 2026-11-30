@@ -4,7 +4,7 @@ Mathematical proofs, counterexamples and reproducible checks released by [@taylo
 
 ## Bounds on the Gömböcedron
 
-Every homogeneous convex three-polytope in the nondegenerate class with one unstable equilibrium has at least nine vertices. A new 4,474-face solid, reduced from Schettini Gherardini’s construction, has exactly one stable equilibrium, one unstable equilibrium, and 13,416 edges. The prize minimum lies between 14 and 13,416 edges. Both bounds have separately implemented exact checkers. [Preprint](geometry/gomboc/bounds.pdf) · [Data, certificates, and reproduction](geometry/gomboc/README.md)
+Every homogeneous convex three-polytope in the nondegenerate class with one unstable equilibrium has at least nine vertices. A 318-face solid, reduced from Schettini Gherardini’s construction, has exactly one stable equilibrium, one unstable equilibrium, and 948 edges. The prize minimum lies between 14 and 948 edges. A separate elementary proof excludes all homogeneous convex pyramids. [Edge bounds](geometry/gomboc/bounds.pdf) · [Pyramid theorem](geometry/gomboc/pyramids.pdf) · [Data and certificates](geometry/gomboc/README.md)
 
 ## When moving one lattice point improves a square count
 

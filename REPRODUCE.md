@@ -2,7 +2,7 @@
 
 ## Homogeneous polyhedron edge bounds
 
-The [Gömböcedron reproduction guide](geometry/gomboc/README.md) includes two standard-library checks of the lower bounds, the frozen 4,474-face witness, and two geometric certification routes.
+The [Gömböcedron reproduction guide](geometry/gomboc/README.md) includes standard-library checks of the lower bounds, the frozen 318-face and 4,474-face witnesses, and two geometric certification routes.
 
 ## When moving one lattice point improves a square count
 

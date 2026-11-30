@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\conv}{\operatorname{conv}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Static equilibria of homogeneous convex pyramids}
+\author{Research directed by \texttt{@taylorbereiter}\\[2pt]
+  \small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every three-dimensional convex pyramid of uniform density has at least
+two strictly stable faces or at least two strictly unstable vertices.
+The base can be any convex polygon and the apex can project outside it.
+The proof distinguishes the two cases by the location of the centroid
+projection in the base plane. It also covers pyramids with degenerate
+equilibria elsewhere on their boundaries.
+\end{abstract}
+
+\section{The equilibrium dichotomy}
+
+Reg\H{o}s gave integer coordinates for three homogeneous pyramids on
+17-sided bases with equilibrium counts $(S,U)=(2,1),(3,1)$ and $(1,3)$,
+where $S$ counts stable faces and $U$ counts unstable vertices
+\cite{regos}. We prove that $(1,1)$ is excluded for pyramids on bases with
+any number of sides. This removes one combinatorial family from the
+minimum-complexity problem of Domokos et al.\ \cite{balancing}.
+
+Let $C$ denote the volume centroid. A face is \emph{strictly stable}
+if the orthogonal projection of $C$ onto its supporting plane lies in
+its relative interior. A vertex $v$ is \emph{strictly unstable} if
+$\ip{v-C}{v'-v}<0$ for every other vertex $v'$. Equivalently, the plane
+through $v$ perpendicular to $v-C$ supports the solid only at $v$.
+
+\begin{theorem}\label{thm:main}
+Let $P$ be the convex hull of a convex polygon of positive area and an
+apex outside its plane. Assume $P$ has uniform density.
+If the orthogonal projection of $C$ onto the base plane belongs to the
+interior of the base polygon, $P$ has at least two strictly stable faces.
+In every other case $P$ has at least two strictly unstable vertices.
+\end{theorem}
+
+Choose coordinates so that the base polygon $B$ lies at height zero,
+its area centroid is the horizontal origin, and the apex is $A=(t,H)$
+with $H>0$. At height $sH$, $0\leq s\leq1$, the horizontal
+cross-section is $(1-s)B+st$. Its area is $(1-s)^2$ times the base
+area and its area centroid projects to $st$. Since
+$\int_0^1 s(1-s)^2\,ds\,/\,\int_0^1(1-s)^2\,ds=1/4$, the solid
+centroid is
+\[
+ C=(t/4,H/4).
+\]
+
+\begin{lemma}\label{lem:sym}
+The centered base satisfies $-B/2\subset B$. Its polar
+$B^\circ=\{w:\ip{w}{x}\leq1\ \forall x\in B\}$ satisfies
+$-B^\circ/2\subset B^\circ$.
+\end{lemma}
+\begin{proof}
+Triangulate $B$ as a fan from any chosen vertex $b$. The triangle with
+other vertices $p,q$ has centroid $(b+p+q)/3$. Since the area-weighted
+average of these centroids is zero, the corresponding weighted average
+of the midpoints $(p+q)/2$ is $-b/2$, a point of $B$. Taking convex
+hulls proves the first inclusion. For $w\in B^\circ$ and $x\in B$,
+$\ip{-w/2}{x}=\ip{w}{-x/2}\leq1$, proving the second.
+\end{proof}
+
+\section{Two stable faces}
+
+Suppose $t/4\in\operatorname{int}B$, so the base is strictly stable.
+Take the vertices $w_i$ of $B^\circ$, one per base edge, and put
+$p_i=\ip{w_i}{t}$. The supporting plane of side facet $i$ is
+\[
+ \ip{w_i}{x}+(1-p_i)z/H=1.
+\]
+Its distance from $C$ is $3H/(4\sqrt{D_i})$, where
+$D_i=H^2\norm{w_i}^2+(1-p_i)^2$. Choose a nearest side plane, so
+$D_i$ is maximal, and write $w=w_i$, $p=p_i$, $D=D_i$.
+The convex function $w'\mapsto H^2\norm{w'}^2+(1-\ip{w'}{t})^2$
+attains its maximum on $B^\circ$ at the chosen $w$. Comparing with
+$-w/2\in B^\circ$ by Lemma~\ref{lem:sym} yields
+\begin{equation}\label{eq:polar}
+ H^2\norm{w}^2+p^2-4p\geq0.
+\end{equation}
+Let $Q$ be the perpendicular foot from $C$ onto the side plane.
+By the projection formula,
+\[
+ \frac{Q_z}{H}
+ =\frac{D+3(1-p)}{4D}
+ =\frac{H^2\norm{w}^2+p^2-4p+(4-p)}{4D}.
+\]
+Since $t/4$ is interior to $B$, $p<4$. Equation~\eqref{eq:polar}
+therefore gives $Q_z>0$. The ball about $C$ of radius $\norm{Q-C}$
+lies in every side halfspace. If $Q$ lay on another side plane, the
+two planes would support the same ball at the same point and coincide.
+Consequently $Q$ lies in the relative interior of the chosen side facet.
+This gives the second strictly stable face.
+
+\section{Two unstable vertices}
+
+\begin{lemma}\label{lem:base}
+Every homogeneous convex pyramid has a strictly unstable base vertex.
+\end{lemma}
+\begin{proof}
+Choose a vertex $b$ maximizing $\norm{b-t/4}$ on $B$. Comparison
+with $-b/2\in B$ gives $\ip{b}{t}\leq\norm{b}^2$.
+For any other base vertex $d$, maximality gives
+$\ip{b-t/4}{d-b}\leq-\norm{d-b}^2/2<0$. For the apex we have
+\[
+ \ip{(b,0)-C}{A-(b,0)}
+ =\tfrac34\ip{b}{t-b}-\tfrac14\norm{b-t}^2-\tfrac14 H^2<0.
+\]
+All required comparisons are strict.
+\end{proof}
+
+Assume now that $t/4\notin\operatorname{int}B$. If the apex is
+strictly unstable, Lemma~\ref{lem:base} supplies a second such vertex.
+Otherwise there is a base vertex $d$ for which
+$\ip{A-C}{(d,0)-A}\geq0$, or equivalently
+\begin{equation}\label{eq:apex}
+ \ip{t}{d-t}\geq H^2.
+\end{equation}
+Choose the positive horizontal $y$ direction to be the outer unit
+normal of a base edge for which $Y/4\geq a$, where
+$Y=t_y$ and $a=\max_{b\in B}b_y>0$. Such an edge exists also when
+$t/4$ is on the boundary. From Lemma~\ref{lem:sym},
+$-2a\leq b_y\leq a$ throughout $B$.
+Orient the perpendicular horizontal $x$ axis so that $T=t_x\geq0$.
+Putting $K=\sqrt{Y^2+H^2}$ and using $d_y\leq Y/4$ in
+\eqref{eq:apex}, we obtain
+\[
+ T(d_x-T)\geq H^2+Y(Y-d_y)\geq H^2+\tfrac34Y^2
+ >\tfrac34 K^2.
+\]
+In particular $T>0$. Writing $L=\max_{b\in B} b_x$ gives
+$L>T+3K^2/(4T)$ and $\min_{b\in B} b_x\leq-L/2$.
+
+All points of $P$ satisfy $|y-C_y|\leq3Y/4$ and
+$|z-C_z|\leq3H/4$. These bounds hold on the base since $Y\geq4a$,
+hold at the apex, and extend to the convex hull. Hence the section
+$x=C_x$ lies within distance $3K/4$ of $C$. On the two sides of
+this section there are base vertices whose distances from $C$ are
+bounded below by their respective horizontal displacements:
+\begin{align*}
+ L-T/4 &>3T/4+3K^2/(4T)\ \geq\ 3K/2,\\
+ L/2+T/4 &>3T/4+3K^2/(8T)\ \geq\ 3K/\sqrt{8}.
+\end{align*}
+Both lower bounds exceed $3K/4$.
+
+Maximize squared distance from $C$ separately on the two closed solid
+halves determined by $x=C_x$. Each maximizer $m$ lies strictly off
+the section. It is a vertex of $P$, since strict convexity of squared
+distance precludes a local maximum in the relative interior of a
+nontrivial segment. For every other vertex $v$, a short initial segment
+from $m$ toward $v$ belongs to the same half. Maximality and the
+expansion
+\[
+ \norm{m+s(v-m)-C}^2
+ =\norm{m-C}^2+2s\ip{m-C}{v-m}+s^2\norm{v-m}^2
+\]
+force $\ip{m-C}{v-m}<0$. The two halves thus provide two distinct
+strictly unstable vertices, completing the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Research note.} This AI-assisted manuscript awaits external
+mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{balancing}
+G.~Domokos, F.~Kov\'acs, Z.~L\'angi, K.~Reg\H{o}s, and P.~T.~Varga,
+Balancing polyhedra,
+\emph{Ars Mathematica Contemporanea} \textbf{19} (2020), 95--124.
+\href{https://doi.org/10.26493/1855-3974.2120.085}{doi:10.26493/1855-3974.2120.085}.
+\bibitem{regos}
+K.~Reg\H{o}s, Homogeneous, monostatic lattice polyhedra, or the magic
+pyramid with 17 sides, \emph{\'Ep\'it\'es--\'Ep\'it\'eszettudom\'any}
+\textbf{53} (2025), 203--217.
+\href{https://doi.org/10.1556/096.2025.00142}{doi:10.1556/096.2025.00142}.
+\end{thebibliography}
+\end{document}
