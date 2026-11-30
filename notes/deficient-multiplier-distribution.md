@@ -41,9 +41,11 @@ $$
 
 Every deficient $j\le K$ has $h(j)\le2-1/j\le h(K)$, so the strict inequality on the right excludes every such multiplier by submultiplicativity. In the other direction, even $n$ have $a(n)\le3$. For odd $n$ the power $K$ is coprime to $n$ and succeeds whenever $h(n)\ge2/h(K)$. These facts also handle equality at the threshold.
 
+Lean 4.33.1 checked this exact dyadic equivalence against the original formal-conjectures definition of $a$. The proof imports helper results from Hao Li. Its axiom report contains the three standard Lean axioms. The density and asymptotic results are proved in prose. [Lean theorem](../lean/DyadicThreshold.lean) · [Verification and prior source](../lean/dyadic-verification.md)
+
 ## Asymptotic tail
 
-Erdős had already proved the following small-abundancy asymptotic for $\sigma(n)/n$. We give the short argument to show how it applies to the multiplier threshold. [Erdős, equation (3) and the reference to his 1946 theorem](https://www.renyi.hu/~p_erdos/1974-19.pdf#page=2)
+Erdős had already proved the following small-abundancy asymptotic for $\sigma(n)/n$. We give the short argument to show how it applies to the multiplier threshold. [Erdős’s 1946 Theorem 3](https://users.renyi.hu/~p_erdos/1946-11.pdf#page=3) · [Later account, equation (3)](https://www.renyi.hu/~p_erdos/1974-19.pdf#page=2)
 
 For $T\to\infty$ let $F(T)=d\{n:h(n)<1+1/T\}$. An integer in this set has no prime factor at most $T$. The natural density of integers with no prime factor at most $z$ is $M(z)=\prod_{p\le z}(1-1/p)$, so $F(T)\le M(T)$.
 
