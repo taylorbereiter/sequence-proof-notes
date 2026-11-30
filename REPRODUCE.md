@@ -1,5 +1,19 @@
 # Reproducing the checks
 
+## Simultaneous prime values, modal transitions and lattice walks
+
+These Python 3 checks use the standard library. They verify the finite examples, modular factors, interval certificates and enumerations. The manuscripts prove the asymptotic statements using the cited analytic theorems.
+
+```sh
+python -B primes/check_prime_power_chain.py
+python -B primes/check_simultaneous_digit_primes.py
+python -B primes/check_ten_digit_minimum.py
+python -B primes/check_ten_power_constant.py
+python -B primes/check_balazard_transition_constants.py
+python -B primes/check_balazard_transition_intervals.py
+python -B notes/check_lattice_walk_diagonal.py
+```
+
 ## Digital prime conditions, factor counts and circular seatings
 
 Run from the repository root with Python 3. The scripts use the standard library. The manuscripts supply the infinite arguments and cite the analytic inputs.
