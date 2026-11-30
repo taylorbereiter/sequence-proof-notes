@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sphere}{\mathbb S^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dip}{\mathcal D}
+\newcommand{\grad}{\nabla_{\!S}}
+\newcommand{\hess}{\nabla_{\!S}^2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Homogeneous bodies of constant width with two equilibria}
+\author{Research directed by \texttt{@taylorbereiter}\\
+  \small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a real-analytic, strictly convex body of constant width in
+three dimensions whose uniform-density centroid admits exactly one stable
+and one unstable equilibrium. The examples converge smoothly to the unit
+ball. More generally, each triple of nondegenerate equilibrium counts
+$(S,H,U)=(m,2m-2,m)$, $m\ge1$, occurs for a real-analytic body of
+constant width. Antipodal pairing and the Euler characteristic force
+this list in the positive-curvature Morse class.
+\end{abstract}
+
+V\'arkonyi and Domokos proved that a homogeneous three-dimensional convex
+body can have just one stable and one unstable equilibrium \cite{VD}.
+Heinig subsequently asked if this is possible when every pair of parallel
+supporting planes is the same distance apart \cite{MO}. We answer that
+question by constructing the support function directly.
+
+\begin{theorem}\label{th:two}
+There are real-analytic convex bodies of constant width $2$ in $\R^3$,
+with everywhere positive Gaussian curvature, whose only equilibria
+at their uniform-density centroid are a nondegenerate minimum and a
+nondegenerate maximum. Such bodies can be chosen arbitrarily close to
+the unit ball in the $C^\infty$ topology on support functions.
+\end{theorem}
+
+\section{A height function with vanishing first moment}
+Write $u=(x,y,z)\in\Sphere$, and let $d\sigma$ denote surface area on
+the unit sphere. For $f:\Sphere\to\R$, put
+$\dip(f)=\int_{\Sphere} u f(u)\,d\sigma(u)$. We need an odd Morse
+function with $\dip(f)=0$ and exactly two critical points. Define
+\[
+ q(z)=\frac{3z-z^3}{2},\qquad t(z)=\cos(\pi q(z)),\qquad
+ a(z)+i b(z)=\frac{\sqrt3\,t(z)+i}{\sqrt3\,t(z)-i},
+ \qquad f(u)=x a(z)+y b(z).
+\]
+The functions $a,b$ are even and real analytic, and $a^2+b^2=1$.
+The map
+\[
+ (x,y,z)\longmapsto (a(z)x+b(z)y,-b(z)x+a(z)y,z)
+\]
+is a real-analytic diffeomorphism of $\Sphere$. Its inverse applies the
+opposite rotation at the same height $z$. Thus $f$ is an ordinary
+coordinate height composed with a diffeomorphism. It has exactly two
+critical points, both nondegenerate. Evenness of $a,b$ makes $f$ odd.
+
+Using longitude $\theta$ and height $z$ gives $d\sigma=d\theta\,dz$.
+Integration in longitude yields
+\[
+ \dip(f)_x+i\dip(f)_y
+ =\pi\int_{-1}^1(1-z^2)(a(z)+i b(z))\,dz,\qquad \dip(f)_z=0.
+\]
+Since $dq=\tfrac32(1-z^2)\,dz$, the complex integral is proportional
+to the average over a full period of
+\[
+ 1-\frac{2}{1+3\cos^2 s}
+   +i\,\frac{2\sqrt3\cos s}{1+3\cos^2 s}.
+\]
+The imaginary part changes sign under $s\mapsto s+\pi$. The mean of
+$(1+3\cos^2 s)^{-1}$ is $1/2$, since the substitution $v=\tan s$ on a
+quarter period gives $\int_0^\infty (4+v^2)^{-1}\,dv=\pi/4$.
+Consequently $\dip(f)=0$.
+
+\section{Support functions and the solid centroid}
+\begin{lemma}\label{lem:transfer}
+Suppose $f$ is a smooth odd Morse function on $\Sphere$ with
+$\dip(f)=0$. For every sufficiently small $\epsilon>0$, the function
+$h_\epsilon=1+\epsilon f$ is the support function of a smooth convex
+body $K_\epsilon$ of width $2$ and positive Gaussian curvature.
+At its uniform-density centroid this body has the same number of
+equilibria of each index as $f$ has critical points of that index.
+If $f$ is real analytic, so is the boundary.
+\end{lemma}
+\begin{proof}
+For small $\epsilon$ the symmetric operator
+$B_\epsilon=\hess h_\epsilon+h_\epsilon I$ on each tangent plane is
+positive definite, since it converges uniformly to $I$. The usual
+support parametrization $X_\epsilon(u)=h_\epsilon(u)u+\grad
+h_\epsilon(u)$ then gives a strictly convex surface with outward
+unit normal $u$ and differential $dX_\epsilon=B_\epsilon$
+\cite{Schneider}. The width in direction $u$ is
+$h_\epsilon(u)+h_\epsilon(-u)=2$. The parametrization has the
+regularity of the given analytic data when $f$ is analytic.
+
+Let $c_\epsilon$ be the centroid of the solid $K_\epsilon$. Its first
+moment vanishes to first order in $\epsilon$. Indeed
+$X_\epsilon(u)=u+\epsilon(f(u)u+\grad f(u))$, so the boundary
+velocity at the unit sphere has normal component $f(u)$. Equivalently,
+the direction of $X_\epsilon(u)$ is $u+O(\epsilon)$ and its length is
+$1+\epsilon f(u)+O(\epsilon^2)$, uniformly. Inverting the radial
+direction map, the radial function at a direction $w$ is therefore
+$\rho_\epsilon(w)=1+\epsilon f(w)+O(\epsilon^2)$. Polar coordinates
+give
+\[
+ \int_{K_\epsilon}x\,dx
+   =\frac14\int_\Sphere w\,\rho_\epsilon(w)^4\,d\sigma(w)
+   =\epsilon\dip(f)+O(\epsilon^2).
+\]
+The volume tends to $4\pi/3$, so $c_\epsilon=O(\epsilon^2)$.
+
+The support function relative to the centroid is
+$h=h_\epsilon-c_\epsilon\cdot u$. The function $(h-1)/\epsilon$
+converges to $f$ in $C^2$. A Morse function on a compact manifold
+retains the number and indices of its critical points under a
+sufficiently small $C^2$ perturbation. Hence $h$ has exactly the
+critical counts of $f$.
+
+For completeness these are also the critical counts of the radial
+distance used to define mechanical equilibria. In coordinates relative
+to the centroid, $X=h u+\grad h$ and $dX=B=\hess h+hI>0$.
+For $L(u)=|X(u)|^2/2$ one obtains $\grad L=B\grad h$. Thus the
+critical directions coincide. There the Hessian of $L$ is
+$B\hess h$, which has the same inertia as $\hess h$, since its
+eigenvalues are $\lambda(h+\lambda)$ with $h+\lambda>0$.
+The map from outward normals to radial directions is a diffeomorphism
+because the boundary has positive curvature and the centroid lies in
+the interior. A local minimum is stable, a local maximum unstable,
+and an index-one critical point is a saddle.
+\end{proof}
+
+Applying Lemma~\ref{lem:transfer} to the analytic $f$ in Section~1
+proves Theorem~\ref{th:two}. Smooth convergence follows immediately
+from $h_\epsilon=1+\epsilon f$.
+
+\section{All nondegenerate equilibrium counts}
+For any centered support function of constant width $w$,
+$h(-u)=w-h(u)$, since translation preserves width. The antipodal map
+therefore interchanges minima and maxima. If these critical points and
+all saddles are nondegenerate, the Euler characteristic of $\Sphere$
+gives $S-H+U=2$. The following construction attains every permitted
+triple.
+
+\begin{corollary}
+For every integer $m\ge1$ there is a real-analytic convex body of
+constant width $2$ and positive Gaussian curvature with exactly
+$m$ stable, $m$ unstable, and $2m-2$ saddle equilibria at its
+uniform-density centroid.
+\end{corollary}
+\begin{proof}
+Starting with the odd function $f$ of Section~1, select $m-1$
+disjoint coordinate disks in its regular set, also disjoint from their
+antipodes. On each take coordinates $(s,t)$ such that $f=f(p)+s$.
+For small $\delta>0$, add to $f$ the following function in the disk
+and extend this change oddly in its antipodal disk:
+\[
+ \delta A\,\beta\!\left(\frac{s^2+t^2}{\delta^2}\right),\qquad
+ \beta(v)=
+ \begin{cases} \exp(-1/(1-v)),&v<1,\\0,&v\ge1.\end{cases}
+\]
+The unscaled model is $s+A\beta(s^2+t^2)$. Its only possible critical
+points have $t=0$ and $0<s<1$. They satisfy $A k(s)=1$, where
+\[
+ k(s)=2s\,\frac{\exp(-1/(1-s^2))}{(1-s^2)^2}.
+\]
+This function vanishes at both ends of $(0,1)$ and its logarithmic
+derivative has the sign of $1-3s^4$. For $A>1/\max k$ there are two
+simple roots. The second derivative in $t$ is negative at each, and
+the second derivative in $s$ has sign $-k'(s)$. The mixed derivative
+vanishes. Thus the disk gains one maximum and one saddle. Its antipode
+gains one minimum and one saddle.
+
+For fixed $m$ the net change in $\dip(f)$ is $O(\delta^3)$, since
+the changes have size $O(\delta)$ on sets of area $O(\delta^2)$.
+Choose three pairs of antipodal regular patches away from the modified
+disks and the original critical points. Their central directions can
+be chosen linearly independent. On each pair put an odd smooth bump
+positive on the first patch and negative on the opposite one. By
+taking the patches small, their moment vectors are linearly independent:
+after normalization they approach the three central directions.
+Subtract the linear combination of these three bumps that cancels
+the moment error. Its coefficients are $O(\delta^3)$, so the gradient
+on these fixed patches remains bounded away from zero for small
+$\delta$. This gives an odd smooth Morse function $g$ with zero moment
+and the required critical counts.
+
+Finally approximate $g$ in $C^2$ by a finite spherical-harmonic
+sum, retaining only odd degrees. The degree-one component already
+vanishes because $\dip(g)=0$. Smooth functions have spherical-harmonic
+expansions converging in $C^2$, so a sufficiently long truncation is
+an odd real-analytic function with the same critical counts and zero
+moment. Lemma~\ref{lem:transfer} now gives the asserted body.
+\end{proof}
+
+\section{A specified amplitude}
+The preceding proof gives an existence interval. For the explicit
+analytic function in Section~1 one may take $\epsilon=10^{-6}$.
+Here are bounds verifying this choice.
+
+Write $e(z)=(a(z),b(z))=(\cos\psi(z),\sin\psi(z))$ and
+$k(z)=\sqrt3\cos(\pi q(z))$. One may choose $\psi$ smoothly since
+$z$ ranges over an interval. Direct differentiation gives
+\[
+ \psi'=-\frac{2k'}{1+k^2},\qquad
+ \psi''=-\frac{2k''}{1+k^2}+\frac{4k(k')^2}{(1+k^2)^2}.
+\]
+On $[-1,1]$, $|k'|<9$ and $|k''|<56$, by $|q'|\le3/2$ and
+$|q''|\le3$. Thus $|\psi'|<18$ and $|\psi''|<700$. Evenness gives
+$\psi'(0)=0$, so $|e'(z)|\le700|z|$.
+
+Extend $f(x,y,z)=(x,y)\cdot e(z)$ to the unit cylinder. Put
+$Y=fu+\grad f$ and $A=\hess f+fI$. Then $|Y|<20$.
+The ambient Hessian of $f$ has a mixed column $e'(z)$ and a last
+diagonal entry $(x,y)\cdot e''(z)$, where
+$|e''(z)|\le|\psi''|+|\psi'|^2$. Its operator norm is at most
+$2\cdot18+700+18^2$. On the sphere $A$ is the tangential restriction
+of this ambient Hessian plus $(f-u\cdot\nabla f)I$, whose added
+scalar has absolute value at most $18$. Consequently
+$\|A\|<1100$ and $I+\epsilon A>0$.
+
+For $M_\epsilon=\int_{K_\epsilon}x\,dx$, the divergence theorem,
+applied to each vector field $x_j x$, gives
+\[
+ M_\epsilon=\tfrac14\int_\Sphere
+ (u+\epsilon Y)(1+\epsilon f)\det(I+\epsilon A)\,d\sigma.
+\]
+This polynomial has degree at most four. Because $f$ is odd,
+$K_{-\epsilon}=-K_\epsilon$, hence $M_\epsilon$ is odd. The linear
+term vanishes by the first-moment calculation in Lemma~\ref{lem:transfer}.
+The coefficient of $\epsilon^3$ has norm at most
+\[
+ \pi\bigl(21\cdot1100^2+20\cdot2200\bigr),
+\]
+using $(uf+Y)\det A+fY\operatorname{tr}A$ for the integrand
+coefficient. The ball of radius $1-\epsilon$ is contained in
+$K_\epsilon$, since $h_\epsilon\ge1-\epsilon$.
+At $\epsilon=10^{-6}$, division by its volume gives
+$|c_\epsilon|<3\cdot10^7\epsilon^3$.
+
+Reflection in $z=0$ fixes $K_\epsilon$, so the centroid is horizontal.
+Set $d=(c_{\epsilon,x},c_{\epsilon,y})/\epsilon$, so $|d|<3\cdot10^{-5}$.
+The centered normalized height at each latitude is a sinusoid in
+longitude of amplitude $R(z)=\sqrt{1-z^2}|e(z)-d|$. For $0<z<1$,
+\[
+ \tfrac12(R^2)'(z)
+ =-z|e(z)-d|^2-(1-z^2)e'(z)\cdot d
+ \le-z\bigl((1-|d|)^2-700|d|\bigr)<0.
+\]
+Thus the only critical latitude away from the poles is $z=0$.
+The same bound and evenness imply $(R^2)''(0)<0$. In the smooth
+coordinates given by height and longitude measured from the direction
+of $e(z)-d$, the centered normalized support is $R(z)\cos\theta$.
+Its two critical points at $z=0$ are nondegenerate. At the poles the
+horizontal derivative equals $e(\pm1)-d\ne0$. This verifies the
+asserted equilibrium counts for the specified value of $\epsilon$.
+
+\paragraph{Status.}
+This is an AI-assisted preprint awaiting external mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{MO} P. Heinig, \emph{Is there a convex three-dimensional body with
+constant width and only finitely-many equilibria? Or: do spheroform
+g\"omb\"oc\"ok exist?}, MathOverflow, March 3, 2018.
+\href{https://mathoverflow.net/q/294342}{mathoverflow.net/q/294342}.
+\bibitem{Schneider} R. Schneider, \emph{Convex Bodies: The
+Brunn--Minkowski Theory}, 2nd ed., Cambridge University Press, 2014.
+\href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+\bibitem{VD} P. L. V\'arkonyi and G. Domokos, Static equilibria of rigid
+bodies: dice, pebbles, and the Poincar\'e--Hopf theorem,
+\emph{Journal of Nonlinear Science} \textbf{16} (2006), 255--281.
+\href{https://doi.org/10.1007/s00332-005-0691-8}{doi:10.1007/s00332-005-0691-8}.
+\end{thebibliography}
+\end{document}

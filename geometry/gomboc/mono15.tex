@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A homogeneous mono-unstable pyramid on fifteen vertices}
+\author{Research directed by \texttt{@taylorbereiter}\\
+\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An integer-coordinate convex pyramid with 15 vertices and 15 faces has
+exactly one unstable vertex, two stable faces and one saddle edge at its
+uniform-density centroid. The unique unstable vertex follows from fifteen
+integer sign tests.
+\end{abstract}
+
+Domokos et al.\ constructed homogeneous mono-unstable pyramids
+\cite{balancing}, and Reg\H{o}s gave integer coordinates for 18-vertex
+examples \cite{regos}. Boz\'oki et al.\ cite this 18-vertex upper bound
+in their study of the smallest homogeneous mono-unstable polyhedron
+\cite{bozoki}. We use two planar spiral chains of different lengths, with four and
+nine angular increments, respectively. We optimize their angles to leave
+space for the apex to be shadowed by a base vertex and round the resulting
+vertices to integers.
+
+\paragraph{The coordinates.}
+The fourteen base vertices $v_0,\ldots,v_{13}$ have height zero. Their
+horizontal coordinates, in counterclockwise order, are
+\[
+\begin{array}{r|rr@{\hspace{2.2em}}r|rr}
+i&x_i&y_i&i&x_i&y_i\\\hline
+0&5430&-2291&7&-6974&2075\\
+1&6625&541&8&-6968&-20\\
+2&6382&3519&9&-6410&-1901\\
+3&4807&6376&10&-5385&-3485\\
+4&0&10000&11&-3974&-4682\\
+5&-4729&6624&12&-2274&-5398\\
+6&-6310&4307&13&-414&-5537
+\end{array}
+\]
+The apex is $v_{14}=(935,-5295,78)$. The given order defines a strictly
+convex base. For each oriented edge, all other base vertices lie
+strictly to its left. Applying the polygon centroid formula and the
+pyramid centroid formula gives the solid centroid
+\[
+ C=\frac{1}{1195368596}(63495982,-574036957,23309687622).
+\]
+
+\paragraph{The unique unstable vertex.}
+Let $D=1195368596$ and set $m_{ij}=(Dv_i-DC)\cdot(v_j-v_i)$.
+The vertex $v_i$ is strictly unstable precisely when all $m_{ij}$ for
+$j\ne i$ are negative. At $i=4$ direct multiplication gives
+\[
+ \max_{j\ne4}m_{4j} = m_{45}=-40357281477227954.
+\]
+For $i\ne4$, let $j(i)$ be the index in the following row:
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+i&0&1&2&3&5&6&7&8&9&10&11&12&13&14\\\hline
+j(i)&1&2&3&4&4&5&6&7&8&9&10&11&12&13 .
+\end{array}
+\]
+The smallest of these fourteen integer products is
+$m_{10,9}=239206234898>0$. This proves that $v_4$ is the unique
+unstable vertex.
+
+\paragraph{Faces and edges.}
+The base and the side triangle $(v_4,v_5,v_{14})$ are strictly stable.
+The segment $[v_0,v_{14}]$ carries the unique saddle equilibrium.
+Here is an exact way to reproduce the checks. Give each face its
+outward normal $n$ and orient its boundary so that $n$ is given by
+the right-hand rule. For each directed boundary edge $[v_i,v_j]$,
+evaluate $(n\times(v_j-v_i))\cdot(DC-Dv_i)$. The perpendicular
+foot from $C$ is interior precisely when all these quantities are
+positive. Each of the other faces has a strictly negative entry.
+
+For an edge let $e=v_j-v_i$, $q=e\cdot e$ and $b=(DC-Dv_i)\cdot e$.
+The perpendicular foot lies on the open edge precisely when $0<b<Dq$.
+For such edges let $R=q(Dv_i-DC)+be$. The plane through the foot
+normal to $R$ supports the solid strictly along this edge precisely
+when $R\cdot(v_k-v_i)<0$ for all $k\notin\{i,j\}$. The accompanying
+standard-library program \texttt{verify\_pyramid.py} checks these
+comparisons, strict convexity, the centroid and all vertex tests directly
+from \texttt{mono15.json}. It detects degeneracies at every candidate.
+Thus $(S,H,U)=(2,1,1)$ and $(F,E,V)=(15,28,15)$.
+
+\paragraph{Research note.} This AI-assisted manuscript awaits external
+mathematical review.
+\begin{thebibliography}{9}
+\bibitem{balancing} G.~Domokos, F.~Kov\'acs, Z.~L\'angi, K.~Reg\H{o}s,
+and P.~T.~Varga, Balancing polyhedra, \emph{Ars Math. Contemp.}
+\textbf{19} (2020), 95--124.
+\href{https://doi.org/10.26493/1855-3974.2120.085}{doi:10.26493/1855-3974.2120.085}.
+\bibitem{regos} K.~Reg\H{o}s, Homogeneous, monostatic lattice polyhedra,
+or the magic pyramid with 17 sides, \emph{\'Ep\'it\'es--\'Ep\'it\'eszettudom\'any}
+\textbf{53} (2025), 203--217.
+\href{https://doi.org/10.1556/096.2025.00142}{doi:10.1556/096.2025.00142}.
+\bibitem{bozoki} S.~Boz\'oki, G.~Domokos, D.~Papp, and K.~Reg\H{o}s,
+The smallest mono-unstable, homogeneous convex polyhedron has at least
+7 vertices (2024). \href{https://arxiv.org/abs/2401.17906}{arXiv:2401.17906}.
+\end{thebibliography}
+\end{document}

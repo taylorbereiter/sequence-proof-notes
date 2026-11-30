@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A homogeneous mono-stable convex polyhedron\\has at least nine faces}
+\author{Research directed by \texttt{@taylorbereiter}\\[2pt]
+  \small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude convex three-dimensional polyhedra of uniform density with
+at most eight faces and a unique strictly stable face. The principal
+geometric step bounds the coefficients expressing the antipode of each
+polar vertex in terms of the other vertices. A boundary-layer estimate
+and one-dimensional localization give the coefficient bound \(111/100\)
+when the coefficients sum to three. An integer certificate excludes all
+115 rooted tree shapes on eight vertices. In conjunction with a
+nine-vertex lower bound for mono-instability, the result gives sixteen edges as a lower bound
+for the homogeneous mono-monostatic problem.
+\end{abstract}
+
+\section{From a stable face to a rooted tree}
+A face of a convex polyhedron of constant positive volume density is
+\emph{strictly stable} if the perpendicular from the polyhedron's volume centroid to the
+face plane meets the relative interior of the face. Equilibria of a
+homogeneous convex polyhedron and those of a polyhedral frame with
+point masses use different centers of mass \cite{bozoki}. Our argument
+uses the volume centroid throughout.
+
+\begin{theorem}\label{theorem}
+If a full-dimensional homogeneous convex polyhedron has exactly one
+strictly stable face, it has at least nine faces.
+\end{theorem}
+
+Let \(P\) be the polyhedron, translated to put its centroid at the origin.
+Write its irredundant facet inequalities as
+\(\ip{r_i}{x}\leq1\). Its polar \(Q\) has vertices \(r_i\).
+The perpendicular foot on the plane of facet \(i\) is
+\(r_i/\norm{r_i}^{2}\). It belongs to the facet's relative interior
+exactly if \(\ip{r_j}{r_i}<\norm{r_i}^2\) for every \(j\ne i\).
+Thus \(Q\) has a unique vertex satisfying this strict condition,
+which we label \(0\).
+
+At any other vertex \(i\), choose an adjacent vertex \(p(i)\) with
+\begin{equation}\label{shadow}
+  \ip{r_i}{r_i-r_{p(i)}}\leq0 .
+\end{equation}
+Such a neighbor exists since the incident edge directions generate
+the tangent cone. Its squared norm exceeds \(\norm{r_i}^{2}\) by at
+least \(\norm{r_{p(i)}-r_i}^{2}>0\). The selected edges therefore
+form a tree rooted at \(0\). This is the vertex-shadow argument of
+Boz\'oki, Domokos, Papp and Reg\H{o}s \cite{bozoki}, applied to a
+polar polytope about the specified origin.
+
+\section{Coefficients at a polar vertex}
+For primal facet \(F_i\), write \(A_i\) for its area,
+\(H_i=1/\norm{r_i}\) for its distance from the origin, and \(c_i\)
+for its area centroid. Put \(V=\operatorname{vol}_3(P)\),
+\(b_i=A_iH_i/(3V)\) and \(f_i(x)=1-\ip{r_i}{x}\). Expectation
+\(\E\) denotes averaging over \(P\).
+
+\begin{lemma}\label{weights}
+For every \(h\) there exist nonnegative \(w_i^{(h)}\), \(i\ne h\), such that
+\[
+ r_h+\sum_{i\ne h}w_i^{(h)}r_i=0,\qquad
+ \sum_{i\ne h}w_i^{(h)}=3,\qquad w_i^{(h)}\leq111/100 .
+\]
+\end{lemma}
+
+\begin{proof}
+The pyramids from \(0\) to the facets have volume fractions \(b_i\)
+and centroids \(3c_i/4\). The divergence theorem, applied to constant
+vector fields and the coordinate functions, gives the other two
+identities in the display.
+\[
+ \sum_i b_i=1,\quad \sum_i b_i c_i=0,\quad
+ \sum_i b_i r_i=0,\quad \sum_i b_i r_i c_i^T=I/3 .
+\]
+Consequently \(W_{hi}=b_i f_h(c_i)\) are nonnegative, sum to one,
+vanish at \(i=h\), and satisfy \(\sum_i W_{hi}r_i=-r_h/3\).
+It remains to bound \(3W_{hi}\).
+
+Put \(C=111/100\). For nonnegative affine functions \(u,v\) on any
+three-dimensional convex body, uniform probability measure satisfies
+\begin{equation}\label{slab}
+ \E[v\,\mathbf 1_{\{u\leq\epsilon\}}]\,\E u
+       \leq C\epsilon\,\E v \qquad(\epsilon>0).
+\end{equation}
+The product-of-integrals form of the Kannan--Lov\'asz--Simonovits
+localization lemma \cite[Corollary~2.2 and its proof]{kls} reduces this
+to segments in the body with density \(\ell(t)^2\), for nonnegative
+affine \(\ell\). To pass from continuous functions to the indicator,
+use continuous cutoffs increasing to \(\mathbf1_{\{u<\epsilon\}}\)
+and bounded above by the displayed indicator on every segment. A
+nonconstant affine \(u\) has a level set of zero volume in the body.
+For constant \(u\), \eqref{slab} follows directly.
+
+Orient and parameterize a segment by \(0\leq t\leq1\) so that
+\(u=m+Lt\) with \(m,L\geq0\). When \(\epsilon<m\) the slab is empty,
+and when \(\epsilon\geq m+L\) the mean of \(u\) is at most
+\(\epsilon\). In the remaining case set \(r=(\epsilon-m)/L\).
+An endpoint-only slab is null, so take \(0<r<1\). Let \(I(s)\)
+and \(I_r(s)\) denote the integrals of \(s\ell^2\) on \([0,1]\)
+and \([0,r]\) respectively. Then
+\[
+  \frac{\E u}{\epsilon}\leq
+  \max\left\{1,\frac{I(t)}{rI(1)}\right\}.
+\]
+Among nonnegative affine \(v\) of positive mean, \(I_r(v)/I(v)\)
+is maximized by \(v=1-t\). Indeed every such \(v\) is a nonnegative
+combination of \(t,1-t\), and \(I_r(t)/I(t)\leq I_r(1-t)/I(1-t)\)
+because the conditional mean of \(t\) on \([0,r]\) is at most its
+overall mean. Thus \eqref{slab} will follow from
+\begin{equation}\label{pol}
+ 111 I(1)I(1-t)-100 I(t)\,I_r(1-t)/r\geq0 .
+\end{equation}
+Normalize \(\ell(t)=1-b+(2b-1)t\) with \(0\leq b\leq1\), by dividing
+by the sum of its endpoint values. Multiplying the left-hand side by
+144 gives a polynomial \(D(b,r)=\sum_{k=0}^4\sum_{j=0}^3 a_{kj}b^k r^j\).
+The rows of its coefficient array, in increasing powers, are
+\[
+(a_{kj})=
+\begin{pmatrix}
+132&1800&-1200&300\\
+-708&-4800&4000&-1200\\
+396&6600&-5600&1800\\
+2136&-9600&8000&-2400\\
+-1512&6000&-6400&2400
+\end{pmatrix}.
+\]
+The supplement checks this identity by evaluating both sides on a
+\(5\times4\) rational grid. It subdivides the unit square into ten
+rectangles and transforms the polynomial on each into the tensor
+Bernstein basis of bidegree \((4,3)\). Every resulting coefficient is
+at least \(609/16384\). The basis functions are nonnegative and sum to
+one. This proves \eqref{pol} on the square, including the continuous
+extension of \(I_r(1-t)/r\) at zero.
+
+Apply \eqref{slab} with \(u=f_i\), \(v=f_h\); both have mean one.
+The slab has inward normal thickness \(H_i\epsilon\) along \(F_i\).
+The integrals of the continuous affine function \(f_h\) on its parallel
+sections converge to \(A_i f_h(c_i)\) as their depth decreases to zero.
+Consequently
+\[
+ 3W_{hi}
+ =\frac{A_i H_i f_h(c_i)}{V}
+ =\lim_{\epsilon\downarrow0}
+       \frac{\E[f_h\,\mathbf1_{\{f_i\leq\epsilon\}}]}{\epsilon}
+ \leq C .
+\]
+Taking \(w_i^{(h)}=3W_{hi}\) proves the lemma.
+\end{proof}
+
+\section{The finite exclusion}
+Normalize \(\norm{r_0}=1\). A vertex at tree depth \(k\) satisfies
+\begin{equation}\label{depth}
+ \ip{r_0}{r_i}\geq-B_k,\qquad
+ B_k=\cos^{k+1}\bigl(\pi/(k+1)\bigr).
+\end{equation}
+For a negative projection let \(\theta\) be the angle from the root and
+let \(\phi_1,\ldots,\phi_k\) be the successive angles along its tree path.
+By \eqref{shadow}, \(\norm{r_i}\leq\prod_j\cos\phi_j\).
+The \(k+1\) angles \(\phi_1,\ldots,\phi_k,\pi-\theta\) lie in
+\([0,\pi/2)\) and sum to at least \(\pi\), by the spherical triangle
+inequality. Concavity of \(\log\cos\) gives \eqref{depth}. A negative
+projection is impossible at depth one. Nonnegative projections already
+satisfy the bound.
+
+Use the root weights \(w_i=w_i^{(0)}\) to eliminate \(r_0\).
+The first certificate part uses the weaker cap \(c=6/5\); the second
+uses \(c=111/100\). The search region satisfies
+\begin{equation}\label{region}
+ 0\leq w_i\leq c,\qquad \sum_iw_i=3,\qquad
+ \sum_i b_{k_i}'w_i\geq1.
+\end{equation}
+The last inequality follows from \eqref{depth}; the rational upper
+bounds \(b_k'\geq B_k\) for depths \(1,\ldots,7\) are respectively
+\(0,1/8,1/4,347/1000,27/64,482/1000,531/1000\).
+At depths four, six and seven the verifier uses \(\pi>333/106\) and
+\(\cos x\leq1-x^2/2+x^4/24\) at \(x=333/(106(k+1))\).
+
+For a Cartesian coordinate let \(x=(x_1,\ldots,x_7)^T\) list the
+nonroot values and set \(x_0=-w^Tx\). For nonnegative multipliers
+\(\mu_i\) form the symmetric matrix of
+\[
+ 2\sum_{i=1}^{7}\mu_i x_i(x_i-x_{p(i)}).
+\]
+Summing this quadratic form over the three coordinates gives a
+nonpositive number by \eqref{shadow}. Positive definiteness contradicts
+that fact since the vertex configuration is nonzero. The matrix is
+affine in \(w\).
+
+Some cells also use Lemma~\ref{weights} at a second
+apex \(h\). The extreme points of its coefficient polytope are the
+permutations of \((c,c,3-2c,0,0,0,0)\): at most one coordinate can lie
+strictly between its bounds. Choose the direction
+\(d=\sum_{k=1}^7\gamma_k r_k\) specified in the certificate. Linearity
+and the lemma give at least one extreme point for which
+\[
+ d\cdot\bigl(r_h+c r_i+c r_j+(3-2c)r_s\bigr)\leq0
+\]
+with \(i,j,s\) distinct and different from \(h\). For every possible
+choice, the certificate adds a nonnegative multiple of twice this
+quadratic expression to the shadow forms. The resulting coordinate
+matrices remain affine in \(w\). The multipliers may depend on the
+choice, while \(h,\gamma\) are held fixed across the alternatives.
+
+Partition \eqref{region} using the coordinate cuts recorded in the
+certificate. Within each cell, fixed multipliers certify positive
+definiteness at its corners and hence everywhere by convexity. After
+fixing endpoints of the remaining coordinates, a corner has either one
+coordinate determined by the sum equation, or two determined by the sum
+and the active depth inequality. If the two depth coefficients agree,
+these two equations cannot isolate two interior coordinates. Both
+implementations test symmetric matrices with exact integer arithmetic.
+
+Every rooted tree admits a labeling in parent-before-child order.
+The verifier enumerates all such parent arrays and recursively
+sorts the child subtrees to classify their shapes. The first certificate
+part covers 114 distinct shapes. The second covers the shape with parent
+list \((0,0,2,3,4,5,6)\), indexed by children \(1,\ldots,7\).
+The verifier tests disjointness and equality of their union with the
+complete set of 115 eight-vertex rooted shapes. If a configuration with fewer vertices
+satisfied the shadow and polar weight conditions, one could pad it
+to eight in this relaxation by adjoining copies of its root as leaves.
+Give these copies zero weight at all old apices and use the old root's
+nonroot weights at each new apex. Their new shadow inequalities are
+equalities. The eight-node exclusion thus proves Theorem~\ref{theorem}.
+
+\section{Replaying the certificate}
+From the supplement directory run both commands with Python
+3.9 or later and with assertions enabled. They use only the standard library.
+\begin{verbatim}
+python replay_eight_faces.py
+python audit_polar_union.py
+\end{verbatim}
+The first command uses \texttt{cap\_polynomial.py} for the polynomial check.
+It reads both JSON files with \texttt{verify\_cut.py},
+\texttt{verify.py} and \texttt{depthcut.py}. The second command checks
+the same two files independently using \texttt{audit\_dual.py} and
+\texttt{replay\_alternate.py}. Its separate tree enumeration and
+integer matrix tests reproduce both subtotals in the table. The two
+certificate parts can also be replayed separately.
+\begin{verbatim}
+python verify_cut.py santalo8_hybrid.json 8 40 dual
+python verify_cut.py s111_8_hybrid_2_3.json 8 100 cap111
+\end{verbatim}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Weight cap & Rooted shapes & Nonempty certified cells & Matrix checks\\
+\midrule
+\(6/5\)&114&138&524,628\\
+\(111/100\)&1&51&275,777\\
+\midrule
+Total&115&189&800,405\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts include repeated points shared by different cells or alternatives.
+
+The face count combines with a nine-vertex lower bound for
+mono-instability in the companion certificate. For a homogeneous
+polyhedron with both equilibrium properties, Euler's formula gives
+\(E=F+V-2\geq 9+9-2=16\). The exact minimum edge count remains open.
+
+\begin{thebibliography}{9}
+\bibitem{bozoki}
+S.~Boz\'oki, G.~Domokos, D.~Papp and K.~Reg\H{o}s,
+\emph{The smallest mono-unstable, homogeneous convex polyhedron has
+at least 7 vertices}, 2024. \url{https://arxiv.org/abs/2401.17906}.
+
+\bibitem{kls}
+R.~Kannan, L.~Lov\'asz and M.~Simonovits,
+\emph{Isoperimetric problems for convex bodies and a localization lemma},
+Discrete Comput. Geom. \textbf{13} (1995), 541--559.
+\url{https://www.renyi.hu/~miki/KannanLovSimIso.pdf}.
+\end{thebibliography}
+\end{document}

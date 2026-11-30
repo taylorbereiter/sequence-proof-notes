@@ -2,9 +2,13 @@
 
 Mathematical proofs, counterexamples and reproducible checks released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The derivations, code and internal proof checks were AI-assisted. Each result identifies its source, verification method and known earlier work.
 
+## A constant-width solid that rights itself
+
+An explicit smooth solid of uniform density has the same width between parallel plates in every direction, exactly one stable resting point, and exactly one unstable balance point. It answers the existence question Peter Heinig posed in 2018. The preprint gives an exact formula and proof, and describes the possible equilibrium counts for smooth positively curved bodies with nondegenerate equilibria. External review is pending. [Preprint](geometry/gomboc/constant-width.pdf) · [Original question](https://mathoverflow.net/q/294342)
+
 ## Bounds on the Gömböcedron
 
-Every homogeneous convex three-polytope in the nondegenerate class with one unstable equilibrium has at least nine vertices. A 318-face solid, reduced from Schettini Gherardini’s construction, has exactly one stable equilibrium, one unstable equilibrium, and 948 edges. The prize minimum lies between 14 and 948 edges. A separate elementary proof excludes all homogeneous convex pyramids. [Edge bounds](geometry/gomboc/bounds.pdf) · [Pyramid theorem](geometry/gomboc/pyramids.pdf) · [Data and certificates](geometry/gomboc/README.md)
+The least edge count lies between **16 and 420**. Every qualifying homogeneous polyhedron needs at least nine faces and nine vertices. Our 420-edge example reduces a construction of Tancredi Schettini Gherardini. The two papers and exact arithmetic checkers cover the lower and upper bounds. The exact minimum remains open. [Nine-face proof](geometry/gomboc/face-nine.pdf) · [Vertex bound](geometry/gomboc/bounds.pdf) · [Data and certificates](geometry/gomboc/README.md)
 
 ## When moving one lattice point improves a square count
 

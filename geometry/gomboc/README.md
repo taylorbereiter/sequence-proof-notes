@@ -1,10 +1,29 @@
 # Bounds on mono-monostatic polyhedra
 
-Every homogeneous convex three-dimensional polyhedron in the nondegenerate class with one unstable equilibrium has at least nine vertices. An explicit homogeneous polyhedron with 318 faces, 948 edges and 632 vertices has exactly one stable and one unstable equilibrium. The least edge count in the prize class consequently satisfies **14 ≤ e ≤ 948**. A separate elementary proof excludes every homogeneous pyramid, regardless of its number of faces. [Pyramid theorem](pyramids.pdf).
+The least edge count in the prize class satisfies **16 ≤ e ≤ 420**. The lower end follows from nine required faces, nine required vertices, and Euler's formula. The [supplementary solid](F142.npz) has 142 faces, 420 edges and 280 vertices. A separate all-pairs exact replay checked it against every input plane. [420-edge replay](F142-all-pairs.json) · [420-edge diagram](F142.png). We also give rational half-space data for a 149-face, 441-edge, 294-vertex example. Its single stable face, single unstable vertex and absence of saddle edges were verified at its homogeneous volume centroid. [Nine-face proof](face-nine.pdf) · [Vertex bound](bounds.pdf) · [441-edge solid](F149.npz) · [Two views](F149.png).
 
 Research directed and released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The arguments, programs, and internal checks were AI-assisted. External mathematical review is pending. The exact prize minimum remains open. [Read the preprint](bounds.pdf).
 
-## Lower bound
+## Constant width
+
+A related smooth body has width two in every direction and exactly one stable and one unstable equilibrium. Its analytic formula allows an explicit amplitude of one millionth. The paper proves the assertion about its own volume centroid and classifies all possible equilibrium counts in the positive-curvature Morse class. This answers the existence question Peter Heinig asked in 2018. [Preprint](constant-width.pdf) · [Source](constant-width.tex) · [Numerical evaluator](constant_width.py) · [Original question](https://mathoverflow.net/q/294342).
+
+## Reproduce the current edge bounds
+
+Run these commands in this directory with assertions enabled. The two face-bound programs use only the Python standard library. The all-pairs verifier uses NumPy for NPZ loading, clips every intersection line against every plane with integer arithmetic, and computes the volume centroid exactly. The other solid verifier uses NumPy and SciPy.
+
+~~~sh
+python replay_eight_faces.py
+python audit_polar_union.py
+python all_pairs_verify.py F149.npz
+python general_verify.py F149.npz
+~~~
+
+The face certificate covers 115 rooted trees with two disjoint files. The input digest for the construction is `3f167970e7b8ea0851dd0c3e61426f1ccb8c6fa85644650c0cfa0ffd7a96e019`, computed over normal and offset array bytes. The polyhedral example descends from Tancredi Schettini Gherardini's published, MIT-licensed construction. [All-pairs report](F149-all-pairs.json) · [Hull-based report](F149-general.json) · [Source license](LICENSE-source.txt).
+
+In a separate construction a homogeneous pyramid with 15 vertices has one unstable vertex, two stable faces and one saddle edge. Run `python verify_pyramid.py` to check its integer coordinates. [Pyramid example](mono15.pdf) · [Coordinates](mono15.json) · [General pyramid obstruction](pyramids.pdf).
+
+## Earlier bounds and their certificates
 
 The seven- and eight-vertex certificates contain integer multipliers and recursive covers of a weight polytope. Each can be verified with Python's standard library. Run these commands in this directory with Python 3.10 or later.
 
