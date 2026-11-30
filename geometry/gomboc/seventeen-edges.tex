@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.90in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A homogeneous polyhedral G\"omb\"oc\\has at least seventeen edges}
+\author{Research directed by Taylor Bereiter (\texttt{@taylorbereiter})\\
+\small Proof development, computation and preparation with OpenAI Codex}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every full-dimensional homogeneous convex three-polytope with nine vertices
+and nine facets has at least two strictly unstable vertices at its volume centroid.
+An exhaustive certificate covers all 296 face lattices. Together with the
+lower bounds of nine vertices and nine facets in the mono-monostatic class,
+this raises the lower bound on its edge count from sixteen to seventeen.
+An explicit 292-edge example gives an upper bound. The exact minimum is open.
+\end{abstract}
+
+\section*{Why sixteen edges is a finite question}
+In the nondegenerate prize class a solid of constant density has one stable
+face and one unstable vertex. The face and vertex counts each have lower
+bound nine [1,2]. Euler's relation $E=V+F-2$ implies $E\ge16$, with equality
+only for $(V,F)=(9,9)$. The earlier vertex bound uses the shadow argument of
+Boz\'oki, Domokos, Papp and Reg\H{o}s [3]. The present exclusion for $(9,9)$
+requires no restriction on the number of stable faces.
+
+Triangulate all faces with diagonals between their original vertices. This
+gives a simple nine-vertex triangulation of the sphere. The flip graph of
+such triangulations up to isomorphism is connected by Wagner's theorem [4].
+Starting at a stacked triangulation, the checker visits all 50 triangular
+types. Successive deletions of edges, retaining 3-connectivity, then give
+219, 558, 768, 633 and 296 types at 20 through 16 edges. This contains every
+target: its added diagonals can be removed in any order, and every intermediate
+graph contains the original 3-connected spanning graph. Conversely, the
+retained simple 3-connected plane graphs are polyhedral. The canonical code
+tries every directed starting edge and both orientations of the sphere,
+recording the full cyclic order at each encountered vertex.
+
+For a proposed unique unstable vertex, center the vertices $r_i$ at the
+volume centroid and normalize the farthest radius to one. Every other
+vertex has an edge neighbor $p(i)$ with $r_i\cdot(r_{p(i)}-r_i)\ge0$.
+The radius strictly increases along that edge. These choices form a tree
+directed toward the unique farthest vertex, labeled 0. The nine-vertex
+classification [2] leaves only three rooted trees. In each, $567$ is an
+actual triangular facet. A second facet avoiding vertex 2 must contain one
+of an explicit list of triangles in every triangulation. These requirements
+are certified within the accompanying archive.
+
+\newpage
+\section*{A contradiction for each admissible geometry}
+Write $G_{ij}=r_i\cdot r_j$. Let $d_T$ be the oriented tetrahedral
+volume on a four-set $T$, divided by the volume of the solid, with a
+consistent coordinate orientation. An oriented boundary triangle and any
+other vertex specify a weak sign for $d_T$. Flat adjacent triangles are
+allowed. For sign-known four-sets the matrices $|d_T|G$ are positive
+semidefinite. The tree inequalities remain valid when multiplied by
+$|d_T|$. Further valid inequalities follow from path-angle bounds and
+from reroutings whose tree or necessary facet conditions are impossible.
+The derivations and precise coefficients are in the enclosed family proofs.
+
+The signed determinants satisfy the affine cofactor identities on every
+five-set. Multiplying those identities by vertex inner products provides
+linear constraints on the matrices $d_TG$. The tetrahedra formed by
+coning a triangulated boundary from vertex 0 have volume fractions summing
+to one. Their volume-weighted centroids average to the origin. These give
+the mass and first-moment equations for uniform density. Express every
+$d_TG$ in terms of the matrices with $0\in T$, and collect their entries
+in a vector $X$. Every entry of $X$ lies in $[-1,1]$.
+
+For a particular tree assignment a certificate supplies integer multipliers
+and positive definite matrices. It represents $D L(X)$ as $C(X)+a^T X$,
+where $L(X)=1$ is the mass equation normalized by $G_{00}=1$ and $D>0$ is
+an integer. The verifier bounds $C(X)$ by an explicit allowance $A$ that
+includes possible violations of optional search constraints. It checks
+all positive pivots and verifies $A+\sum_j|a_j|<D$ using integers.
+This yields $D<D$. The specialized ring and octahedral certificates add
+signed-volume consequences justified in their respective papers.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Geometric certificate & Patterns matched & Distinct after union\\
+\midrule
+Heptagonal bipyramid triangulation & 47 & \\
+Two octahedra joined along a triangle & 103 & \\
+Triaugmented triangular prism & 151 & 224\\
+Direct certificates for patterns 163, 166, 295 & 3 & 227\\
+Remaining, using individual tree assignments & 69 & 296\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the last row, the checker regenerates the admissible tree placements
+on each original map. Cyclic face labels and the exchange of two identical
+leaves remove duplication. For each of the resulting 8,054 assignments it
+either checks a direct certificate or checks that the chosen labeled
+triangles tile each actual face by successively removing polygon ears.
+The original vertex positions and the specified tree are unchanged by
+adding those diagonals. A compulsory original triangular face survives,
+and every triangulation contains a permitted secondary triangle. The
+weak volume signs permit coplanarity, including in rerouting tests.
+In total 1,139 distinct certificates serve these 8,054 assignments.
+They contain 69,139 positive definite matrices. The union in the table
+exhausts the atlas. This proves both assertions in the abstract.
+
+\newpage
+\section*{Reproducing the result}
+Extract \texttt{gomboc-seventeen-edge-lower-bound.zip}. In its top-level
+directory run the following command with Python 3.10 or later.
+\begin{verbatim}
+python -B -S exhaust16_replay.py
+\end{verbatim}
+The standard library suffices. Run with assertions enabled. The program
+regenerates the atlas, checks the seven- and eight-vertex and eight-facet
+certificates, and replays the nine-vertex tree classification and the two
+mandatory facet results. For smaller numbers of vertices use the
+established bound in [3]. Alternatively the seven-vertex shadow relaxation
+admits padding by root copies with weight zero and weak shadow equality.
+For fewer than eight facets the corresponding padding is proved in [1].
+
+The checker opens each of the four family archives, replays every
+certificate used there, and recomputes geometric membership in the
+supplied atlas. For the remaining patterns it regenerates both the tree
+assignment and the tiling needed to use the corresponding certificate.
+One final union check binds these two parts to the same 296-type atlas.
+The file \texttt{full-replay.txt} records the reference run.
+The archive includes the labeled certificates, small-size data, and
+geometric proof texts. External mathematical review is pending.
+
+The upper bound uses a different argument. A particular polyhedron with
+130 facets and 164 vertices has 292 edges and exactly one stable face,
+one unstable vertex and no saddle edges about its uniform-density
+centroid. The exact input and two checking programs are available in the
+\href{https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.1/gomboc-292-edge-certificate.zip}{292-edge certificate}.
+The construction starts from the polyhedron of Schettini Gherardini [5].
+The corresponding prize asks for the minimum [6].
+
+\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=2pt]
+\item Taylor Bereiter with OpenAI Codex, \emph{A homogeneous mono-stable
+convex polyhedron has at least nine faces}. Enclosed as \texttt{small/face-nine.pdf}.
+\item Taylor Bereiter with OpenAI Codex, \emph{Bounds on the edge count of a
+homogeneous mono-monostatic polyhedron} and the two nine-vertex facet
+papers. Enclosed in \texttt{small/} and the octahedral family archive.
+\item S.~Boz\'oki, G.~Domokos, D.~Papp and K.~Reg\H{o}s,
+\emph{The smallest mono-unstable, homogeneous convex polyhedron has at
+least 7 vertices}. \url{https://arxiv.org/abs/2401.17906}.
+\item K.~Wagner, \emph{Bemerkungen zum Vierfarbenproblem},
+Jahresbericht der Deutschen Mathematiker-Vereinigung \textbf{46}
+(1936), 26--32.
+\item T.~Schettini Gherardini, \emph{An explicit mono-monostatic
+polyhedron}. \url{https://arxiv.org/abs/2609.07827}.
+\item G.~Domokos, F.~Kov\'acs, Zs.~L\'angi, K.~Reg\H{o}s and P.~T.~Varga,
+\emph{Balancing polyhedra}. \url{https://real.mtak.hu/114066/}.
+\end{enumerate}
+\end{document}
