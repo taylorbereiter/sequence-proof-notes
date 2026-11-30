@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength\emergencystretch{2em}
+\raggedbottom
+\title{An exclusion for nine-vertex mono-unstable polyhedra\\ with a heptagonal bipyramid boundary triangulation}
+\author{Research directed by Taylor Bereiter (\texttt{@taylorbereiter})\\
+\small Proof development and computation with OpenAI Codex}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A homogeneous convex solid with nine vertices and a unique strictly unstable
+vertex cannot have a boundary triangulation combinatorially isomorphic to a
+heptagonal bipyramid. Adjacent triangles may belong to the same planar facet.
+The proof combines signed tetrahedral moments with nonnegative projected
+areas in a seven-vertex polygon. A complete family of 84 integer certificates
+also excludes the 47 nine-vertex, sixteen-edge maps in the supplied atlas
+that admit this refinement.
+\end{abstract}
+
+\section{The exclusion}
+Take a full-dimensional convex polyhedron of constant positive volume density.
+Place its volume centroid at the origin and denote its vertex positions by
+$r_i$. A vertex $i$ is strictly unstable when
+$\ip{r_i}{r_j-r_i}<0$ for every other vertex $j$. For every vertex failing
+this condition there is an adjacent vertex $p(i)$ with
+$\ip{r_i}{r_{p(i)}-r_i}\ge0$, because edge rays generate its tangent cone.
+The squared radius increases by at least $\lVert r_i-r_{p(i)}\rVert^2$ along
+this arrow. With one strictly unstable vertex the arrows form a rooted tree.
+
+\begin{theorem}
+If the boundary has a triangulation using the nine existing vertices and
+isomorphic to the suspension of a seven-cycle, the polyhedron has at least
+two strictly unstable vertices.
+\end{theorem}
+
+There is always at least one strictly unstable vertex, since each vertex
+of maximum radius satisfies the strict inequality. The theorem applies
+whether the belt vertices are coplanar or have different heights. It also
+applies when an edge of the triangulation is a facet diagonal.
+
+We use the companion nine-vertex tree and two-face certificates. With root~0,
+the possible parent lists, in order from vertex~1 through vertex~8, are
+\[
+\begin{array}{cc}
+\mathrm{A}&0,1,2,3,4,5,6,0\\
+\mathrm{B}&0,1,2,3,4,5,5,0\\
+\mathrm{C}&0,1,2,3,4,5,4,0.
+\end{array}
+\]
+Vertices $5,6,7$ span a triangular facet. Every triangulation of the facets
+avoiding vertex~2 contains one of $058,068,078,568,578,678$ in cases A and B,
+or one of $068,078,568,678$ in C. These two restrictions use only the chosen
+weak shadow inequalities and the volume centroid, so they also apply after
+replacing a parent by a nonadjacent vertex that satisfies such an inequality.
+
+\newpage
+\section{The projected belt}
+Write $A,B$ for the two hubs and $u_1,\ldots,u_7$ for the cyclic belt, with
+$A,u_i,u_{i+1}$ in outward order. Indices on the belt are taken modulo seven.
+
+\begin{lemma}
+Orthogonal projection along $A-B$ takes the belt once around the boundary
+of the projected polyhedron in positive order, with orientation given by
+$A-B$. In particular, for every cyclic triple $i,j,k$,
+\[
+ (A-B)\cdot\big((u_j-u_i)\mathbin{\times}(u_k-u_i)\big)\ge0.
+\]
+\end{lemma}
+\begin{proof}
+Let $e=v-u$ for one directed belt edge. The outward area normals to its two
+incident triangles sum to
+\[
+ (u-A)\times e-(u-B)\times e=(B-A)\times e.
+\]
+Every point $x$ of the solid is on the inward side of both triangles. The
+sum makes $(A-B)\cdot(e\times(x-u))\ge0$. Thus each projected edge of
+positive length has the entire projection on its left. The projection is a
+two-dimensional convex polygon, so every such edge follows its positively
+oriented boundary. Collapsed edges do not change the traversal.
+
+Every $A$-triangle has outward normal with nonnegative dot product against
+$A-B$, since $B$ is on its inward side. The $B$-triangles have the opposite
+inequality. At almost every point in the interior of the projected polygon,
+the parallel line meets a unique upper triangle with a strictly positive
+normal component. That triangle belongs to the $A$-fan. Thus the signed
+projected areas of the $A$-triangles sum to the area of the projection.
+Their oriented boundary is the belt, as their internal spokes cancel.
+One positive circuit of the polygon has precisely this signed area.
+The belt therefore makes one circuit, which gives the stated inequality
+for every cyclic triple. The argument includes coplanar adjacent triangles.
+\end{proof}
+
+Let $V$ be the volume of the solid. Use normalized signed tetrahedral volumes
+\[
+ d_{ijkl}=\frac{(r_j-r_i)\cdot((r_k-r_i)\times(r_l-r_i))}{6V}.
+\]
+The lemma shows that $d_{Bijk}-d_{Aijk}\ge0$ in cyclic belt order. It supplies
+35 additional nonnegative scalar expressions in each labeled system.
+The proof below can use each expression as a weight on a positive
+semidefinite copy of the full Gram matrix.
+
+\section{Signed moments}
+Let $G_{ij}=\ip{r_i}{r_j}$. For an ascending triple $i,j,k$ of nonroot
+labels use the products $X_{ijk,uv}=d_{0ijk}G_{uv}$ for $u\le v$. Each
+satisfies $|X_{ijk,uv}|\le G_{00}$, because a tetrahedron with vertices in
+the body has volume at most $V$, and the root has maximum radius. Every
+oriented four-volume is an integer linear combination of the root-based
+volumes, by the alternating boundary formula.
+
+\newpage
+For five labels $i_0,\dots,i_4$ the affine dependence of their positions
+gives
+\[
+ \sum_{s=0}^4(-1)^s d_{i_0\cdots\widehat{i_s}\cdots i_4}\,r_{i_s}=0.
+\]
+Dotting with any vertex gives a linear equation in $X$. For the reference
+fan of tetrahedra from the root, let $a_T$ be the absolute volume fraction
+of each tetrahedron. Its sign in the oriented chart follows from the
+outward boundary winding. Then $\sum_Ta_T=1$ and
+$\sum_Ta_T\sum_{i\in T}r_i=0$. These identities persist if a fan tetrahedron
+is flat. The second identity is the volume centroid formula. The first
+identifies the expression for $G_{00}$ used in the certificate.
+
+Each shadow, growth of the squared radius and each inequality
+$\lVert r_i\pm r_j\rVert^2\ge0$ gives a nonnegative linear form in $G$.
+If a reparenting creates a cycle or violates a certified tree or facet
+restriction, then $G_{ii}-G_{ij}>0$ for that proposed pair. The replay
+also uses the path bound for an ancestor $j$ at distance $d$ above $i$,
+\[
+ G_{ij}\ \ge\ -\cos^{d+1}\!\left(\frac{\pi}{d+1}\right)G_{jj}.
+\]
+Along the path each Euclidean radius is at most its parent's radius times
+the cosine of the intervening angle. On appending the angle from $r_i$ to
+$-r_j$, the spherical triangle inequality makes their sum at least $\pi$.
+Concavity of $\log\cos$ gives the bound whenever the projection onto
+$-r_j$ is positive. The companion proof checks the outward rational
+roundings of all constants used here.
+
+Multiply each valid Gram form by a known nonnegative tetrahedral volume
+or projected belt area. Each product is a valid inequality in $X$.
+If $s$ is one of these nonnegative geometric scalars, $sG$ is positive
+semidefinite. A positive definite integer matrix $M$ therefore gives
+$s\,\mathrm{tr}(MG)\ge0$. The certificates add nonnegative multiples of
+these inequalities to an integer multiple $D G_{00}$ and arbitrary multiples
+of the displayed equality rows. The remaining linear expression has
+coefficient vector $L$ in the coordinates $X$.
+
+Three auxiliary inequalities from the discovery search are dispensable.
+An atom volume times $729G_{ii}-G_{00}$ is bounded below by $-G_{00}$.
+A reference-fan expression $((k+1)\sum_{T\ni i}a_T-1)G_{00}$ with
+$k\ge0$ has the same bound. So does $(15-16a_T)G_{00}$, since $a_T\le1$.
+The checker charges their total integer multiplier $q$ at this full possible
+loss. Thus $D G_{00}\le(\lVert L\rVert_1+q)G_{00}$, a contradiction
+whenever $\lVert L\rVert_1+q<D$. This condition succeeds in every case.
+
+\newpage
+\section{Enumeration and verification}
+Start with two hubs and a seven-cycle. For each tree, send its root to
+each of the nine vertices and assign its remaining labels to unused adjacent
+vertices of their assigned parents. Keep the required triangular face and
+secondary triangle conditions, then identify repetitions of the resulting
+labeled face set. In B the two sibling labels 6 and 7 may be exchanged.
+The resulting counts are
+\[
+\begin{array}{c|ccc|c}
+\text{tree} &\mathrm A&\mathrm B&\mathrm C&\text{total}\\\hline
+\text{systems}&46&23&15&84.
+\end{array}
+\]
+The integer replay regenerates the enumeration, compares it with the face
+sets of its records, and checks the inequalities and all matrix pivots.
+The records contain 1,543 positive definite matrices. The largest adjusted
+residual is $6{,}068{,}310{,}121/10{,}000{,}000{,}000$.
+Run \texttt{python -B check\_all.py} in this packet. The solver is not
+required. The separate companion archive contains the prerequisite
+tree and facet certificates with their own integer replay.
+
+For the coarse maps, the program selects two nonadjacent hubs and extends the
+remaining old edges into a seven-cycle. It deletes the added edges from the
+resulting bipyramid triangulation and compares the boundaries of the merged
+triangles to all original facet cycles. The resulting abstract triangulations
+are realized by straight diagonals within the original convex facets.
+Exactly 47 entries of the supplied 296-map atlas pass this test. Run
+\texttt{python -B refine\_bipyramid.py maps9x9.json}. The output identifies
+the excluded 0-based atlas indices. The main exclusion applies at any edge
+count when the stated boundary triangulation exists.
+
+\paragraph{Credits.} The homogeneous center-of-mass approach and the
+use of quadratic infeasibility certificates build on work of Boz\'oki,
+Domokos, Papp and Reg\H{o}s. Taylor Bereiter directed the research.
+OpenAI Codex developed and checked the proofs and computations. The
+integer verification is included for independent inspection.
+
+\begin{thebibliography}{9}
+\bibitem{bdpr} S.~Boz\'oki, G.~Domokos, D.~Papp, K.~Reg\H{o}s,
+\emph{The smallest mono-unstable, homogeneous convex polyhedron has at least
+7 vertices}, 2024 preprint,
+\url{https://arxiv.org/abs/2401.17906}.
+\bibitem{comp} T.~Bereiter and OpenAI Codex,
+\emph{A compulsory triangular face in nine-vertex mono-unstable polyhedra}
+and \emph{A second required face in nine-vertex mono-unstable polyhedra},
+November 30, 2026. Companion archive and integer certificates provided.
+\end{thebibliography}
+\end{document}
