@@ -2,6 +2,10 @@
 
 Mathematical proofs, counterexamples and reproducible checks released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The derivations, code and internal proof checks were AI-assisted. Each result identifies its source, verification method and known earlier work.
 
+## The third term and symmetry of the square maximum
+
+For a density-one set of sizes, every planar configuration maximizing the number of squares lacks nontrivial rotational symmetry. For a set of positive lower density, requiring any nonidentity Euclidean symmetry costs at least a fixed multiple of n^(3/4) squares. An explicit center-dependent series gives the third term of the unrestricted maximum and separate formulas for the best symmetric and rotationally symmetric configurations. The normalized third term has a limiting probability law with bounded density. Every prescribed finite list of disk centers misses the circular maximum at almost every size. Peter Munn's conjecture allowing arbitrary disk centers remains open. Research directed and released by @taylorbereiter with OpenAI Codex, with internal AI review. [Paper (PDF)](geometry/centers-of-optimal-square-disks.pdf) · [Main results](geometry/centers-of-optimal-square-disks.md) · [Reproduce the calculations](REPRODUCE.md#the-third-term-and-symmetry-of-the-square-maximum) · [Original conjectures](https://oeis.org/A051602/a051602_2.pdf)
+
 ## The shape of optimal square configurations
 
 Every sufficiently large configuration that maximizes the number of planar squares agrees, after a similarity, with a full lattice disk except at O(n^(1/3)) sites in a shrinking boundary annulus. This gives the bounded Hausdorff-distance version of Conjecture 5.5, proposed by Benoît Jubin in the paper of Kurz, Munn and van der Sanden. The maximum has a second term of −n/4, with error O(n^(5/6)). Munn's Conjecture 5.2 about exact disk optimality for almost every size remains open. This is an internally reviewed AI-assisted preprint. [Paper (PDF)](geometry/square-disk-stability.pdf) · [Main results and proofs](geometry/square-disk-stability.md) · [Original conjectures](https://oeis.org/A051602/a051602_2.pdf)

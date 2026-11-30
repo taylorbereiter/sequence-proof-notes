@@ -1,5 +1,24 @@
 # Reproducing the checks
 
+## The third term and symmetry of the square maximum
+
+The [paper](geometry/centers-of-optimal-square-disks.pdf) contains the analytic proofs. These six Python programs use the standard library. The last two compute rigorous margins for the infinite Fourier series at the four half-period centers and on all square-lattice mirror lines, respectively. The other four independently check finite cases of the identities and constructions used in the paper.
+
+```sh
+python -B geometry/check_third_term.py
+python -B geometry/check_annular_squares.py
+python -B geometry/check_phase_shells.py
+python -B geometry/check_symmetry_orbits.py
+python -B geometry/check_center_exclusion.py
+python -B geometry/check_reflection_centers.py
+```
+
+The [plotting script](geometry/plot_center_profiles.py) uses NumPy and Matplotlib to regenerate the [center-profile figure](geometry/square-center-profiles.png). To rebuild the typeset paper, keep the graphic beside the [LaTeX source](geometry/centers-of-optimal-square-disks.tex) and run the following command from the repository root.
+
+```sh
+tectonic geometry/centers-of-optimal-square-disks.tex
+```
+
 ## The shape and second term of the square maximum
 
 The analytic proof is in the [paper](geometry/square-disk-stability.pdf) and its [LaTeX source](geometry/square-disk-stability.tex). The following five Python programs use the standard library. They check integral formulas, lattice scores, small boundary configurations and disk deformations. The infinite-size claims use the proofs in the paper.

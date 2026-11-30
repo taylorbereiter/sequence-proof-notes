@@ -1,0 +1,639 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.88in,bottom=.88in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,xcolor,graphicx}
+\usepackage[colorlinks,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\hypersetup{pdftitle={The third term and symmetry of extremal planar square configurations},pdfauthor={Research directed by @taylorbereiter with OpenAI Codex}}
+\title{The third term and symmetry of extremal\\planar square configurations}
+\author{Research directed by \texttt{@taylorbereiter}\\
+\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a set of \(n\) points anywhere in the plane, the maximum square count
+exceeds \((\pi-2)n^2/(4\pi)-n/4\) by a positive quantity of order \(n^{3/4}\).
+An explicit Fourier series determines this third term up to
+\(O(n^{2/3}\log n)\). The normalized excess has a limiting law with bounded
+density on a nondegenerate interval. At almost every size every maximizing
+configuration lacks rotational symmetry. On a set of positive lower density,
+requiring any nonidentity Euclidean symmetry costs at least \(b n^{3/4}\)
+squares for an absolute \(b>0\). No prescribed finite list of grid-disk centers
+comes within \(o(n^{3/4})\) of the circular maximum at a positive density of sizes.
+Munn's conjecture allowing the disk center to vary with \(n\) remains open.
+\end{abstract}
+\tableofcontents
+\clearpage
+
+
+\section{Main results}\label{sec:centers-of-optimal-square-disks}
+
+Given $n$ points anywhere in the plane, let $S(n)$ be the largest number of squares they can span. Peter Munn conjectured that, for almost every size $n$, an optimal configuration can be obtained by taking all the grid points inside a suitably chosen circle. The center and radius may both depend on $n$. We establish how much freedom in the choice of center this conjecture requires. \cite{ref1} \enspace \cite{ref2}
+
+\textbf{For almost every size $n$, every globally optimal planar configuration lacks nontrivial rotational symmetry. For a positive proportion of sizes it lacks reflection symmetry as well.} On the latter sizes, requiring any nonidentity Euclidean symmetry costs at least a fixed positive multiple of $n^{3/4}$ squares, even for point sets chosen anywhere in the plane. The numerical certificate compares a disk near $(7/32,3/32)$ against every disk center near a lattice mirror. A geometric stability argument transfers the comparison to arbitrary symmetric point sets. Here a positive proportion means positive lower natural density, and almost every size means natural density one. \hyperref[sec:asymmetric-maximizers]{Symmetry-breaking proof and certificate} \enspace \hyperref[sec:symmetric-square-maximum]{Extremal count under a symmetry constraint}
+
+\textbf{Every fixed finite list of disk centers misses the best circular count at almost every size.} Even coming within $o(n^{3/4})$ squares of the best disk happens on a set of natural density zero. This holds for every prescribed list of real centers modulo $\mathbb Z^2$, including the list of all rational centers up to any fixed denominator. A competing disk may still achieve the global optimum at a center that varies with $n$, as Munn conjectured. \hyperref[sec:density-zero-for-fixed-centers]{Density-zero proof}
+
+There is also a fixed-witness version. For every finite set $U$ of centers, there are a fixed center $w$, an open neighborhood $V$ of $U$ and a constant $b>0$ such that, on a set of sizes of positive lower natural density, the full disk at $w$ beats every $n$-point circular selection centered anywhere in $V$ by at least $bn^{3/4}$ squares. A circular selection may retain any subset of the sites tied at its outer radius. The center $w$ can be chosen to have distinct distances to all grid points. The proof below gives this stronger pointwise comparison on recurring runs of consecutive sizes.
+
+\textbf{The third term of the unrestricted maximum has order $n^{3/4}$ at every sufficiently large size.} Write $B(n)=(\pi-2)n^2/(4\pi)-n/4$ and $r=\sqrt{n/\pi}$. Define a function of a real radius and a center on the square torus by
+
+\begin{equation*}
+P(r,u)=\frac1{\pi^2}\sum_{v\in\mathbb Z^2\setminus\{0\}}
+ \frac{\cos(2\pi|v|r-5\pi/4)\cos(2\pi v\cdot u)}{|v|^{5/2}} .
+\end{equation*}
+
+The sum converges absolutely. The count for the $n$ nearest sites to any center $u$, including any choice among ties, is $B(n)+r^{3/2}P(r,u)+O(n^{2/3}\log n)$, uniformly in $u$. Both $S(n)$ and the best full lattice-disk count $D(n)$ are
+
+\begin{equation*}
+B(n)+r^{3/2}\max_{u\in\mathbb R^2/\mathbb Z^2}P(r,u)+O(n^{2/3}\log n).
+\end{equation*}
+
+The maximum of $P(r,\cdot)$ is bounded above and bounded away from zero, uniformly in $r$. Thus the positive difference $S(n)-B(n)$ is between two fixed multiples of $n^{3/4}$. After division by $r^{3/2}$ it has a limiting distribution with bounded density on a nontrivial closed interval. In particular it oscillates even along each fixed arithmetic progression of sizes. This sharpens the previous $O(n^{5/6})$ error estimate and its positive-density lower bound. Jayakar and Strichartz derived the radial Fourier expansion for the first Riesz mean of the circle discrepancy. The new geometric step here is the uniform estimate comparing square counts to that radial statistic at \emph{every} disk center. \hyperref[sec:uniform-third-term]{Uniform third-term proof} \enspace \hyperref[sec:third-term-distribution]{Limiting distribution} \enspace \cite{ref3} \enspace \cite{ref4}
+
+\begin{center}\includegraphics[width=.97\linewidth]{square-center-profiles.png}\end{center}
+
+The triangle shows distinct choices of disk center up to grid symmetries. Its three edges are mirror lines. Yellow marks the largest third-term coefficients. The first two panels show two limiting phase choices. In the third, the radius parameter is $72231/50$ and the circled interior center is $(7/32,3/32)$. The image uses modes of length at most 220. The proof certifies the comparison on all three edges with rigorous error bounds.
+
+\subsection{Passing from full disks to arbitrary choices at a tie}
+
+Let a circular selection at $u$ contain $n$ sites, and take its boundary radius $R$ to be the $n$th distance. The closed disk has $n+t$ sites, with $t=O(R^{2/3})$ by uniform discrepancy applied to closed and open disks. An outer site in the closed disk lies on $(\pi-2)R^2/2+O(R^{2/3})$ squares, by counting the available parity class in the intersection of two circular disks. Deleting any other outer site changes this score by at most three. At each intermediate size $k$, the change in $B(k)$ per deletion likewise has magnitude $(\pi-2)R^2/2+O(R^{2/3})$, since $k=\pi R^2+O(R^{2/3})$. Thus deleting the surplus sites changes the excess over $B$ by $O(R^{4/3})$ in total. The estimate $|R-r|=O(r^{-1/3})$ and the uniform $1/2$-Hölder continuity of $P$ cost another $O(r^{4/3})$ on replacing $R$ by $r$. This proves the fixed-size estimate for arbitrary ties. \cite{ref5}
+
+\subsection{Why a finite list of centers cannot suffice}
+
+Write each dual-vector length uniquely as $|v|=m\sqrt d$, with $d$ positive and squarefree and $m$ a positive integer. Replace $r\sqrt d$ in the series by a phase $\theta_d$ taken modulo one, obtaining a spatial function $\mathcal P(\theta,u)$. It depends continuously on the full sequence of phases in the product topology, uniformly in $u$, by absolute summability. Along $r=\sqrt{n/\pi}$ the phases equidistribute on the product of circles with its uniform probability measure. Indeed the roots of distinct squarefree integers are linearly independent over the rationals. For every resulting nonzero frequency $\lambda$, comparison with the integral yields $\sum_{n\le N}e^{i\lambda\sqrt n}=O_\lambda(\sqrt N)$. Finite trigonometric approximation gives equidistribution and positive lower frequency of visits to every nonempty open phase neighborhood. The distribution note gives the detailed proof. \hyperref[sec:third-term-distribution]{Phase equidistribution}
+
+Let $a=(1/2,1/2)$ and set $K(u)=\sum_{v\ne0}|v|^{-5/2}\cos(2\pi v\cdot u)$. At all-zero phases the field is $-K(u)/(\sqrt2\pi^2)$ and its unique maximum is at $a$. Indeed the Mellin integral for $K$ involves the product of the two one-dimensional heat theta functions minus one. The Jacobi product makes each positive factor in each coordinate minimal at the half period and gives a strict minimum there. At phases $\theta_d=d/2\bmod1$ the field is instead $-K(u+a)/(\sqrt2\pi^2)$, since $md$ and $m^2d=|v|^2$ have the same parity. Its unique maximum is then at the lattice site $0$. Consequently each of those centers has the following property for every one of its neighborhoods: on a set of sizes of positive lower density all centers outside the neighborhood fall a fixed positive multiple of $n^{3/4}$ short. The two sets of sizes may differ. \cite{ref6}
+
+To exclude the given finite set $U$, retain zero phases for $d\le L$ and put $\theta_d=d/2\bmod1$ for all $d>L$. Denote the resulting spatial field by $F_L$. The total weight of the altered terms is $O(L^{-1/4})$, since $|v|>\sqrt L$. Choose $L$ large enough that $F_L(a)>F_L(z)$ for every $z\in U\setminus\{a\}$, using the strict maximum of the all-zero field. To handle $a$ itself, write
+
+\begin{equation*}
+F_L(u)=-\frac{K(u+a)}{\sqrt2\pi^2}+G_L(u).
+\end{equation*}
+
+Here $G_L$ is Lipschitz for fixed $L$. For each of the finitely many squarefree classes retained in $G_L$, the sum of absolute spatial derivative bounds is at most a constant depending on $d$ times $\sum_{m\ge1}r_2(dm^2)m^{-3/2}<\infty$. This uses the divisor estimate for representations by two squares, $r_2(k)\le4\tau(k)\ll_\epsilon k^\epsilon$.
+
+For $h=(t,0)$ with $t>0$ small, $K(0)-K(h)\gg\sqrt t$. Every summand in this difference is nonnegative. In the box $1/(4t)\le v_1\le1/(3t)$, $|v_2|\le1/(4t)$, there are $\gg t^{-2}$ vectors, each contributing $\gg t^{5/2}$. The Lipschitz change of $G_L$ is $O_L(t)$, so $F_L(a+h)>F_L(a)$ for sufficiently small $t$. This gives a center beating every point of $U$ by a strict margin at the selected phases. Perturb it slightly to a fixed generic center $w$, keeping the margin. By continuity and compactness a fixed positive margin remains on a neighborhood of the phases and over some neighborhood $V$ of all of $U$. The uniform fixed-size asymptotic and phase equidistribution now prove the theorem. The recurrence argument in the distribution note also gives runs of at least $b_U\sqrt N$ consecutive such sizes within $[N,N+C_U\sqrt N]$ for all sufficiently large $N$.
+
+For a fixed maximum list length $m$ the gap constant, neighborhood radius and lower density can even be chosen uniformly over lists of length $m$. Each ordered list in the compact torus product has the strict inequalities just proved on open neighborhoods of its entries, with one witness and an open phase set. Shrink the entry neighborhoods by half, take a finite subcover of the compact space of lists, and take the smallest of the finitely many positive constants. The same argument allows a different witness center for each list.
+
+There is also a concrete example. For the series at $r=638/25$, the center $(1/4,0)$ gives a larger value than all four half-period centers by at least $1/24$. A rational interval computation includes the entire tail. Recurrence makes this a positive-density statement about actual sizes, throughout fixed neighborhoods of the competing centers. \hyperref[sec:four-center-exclusion]{Certified four-center comparison}
+
+\subsection{Which circles does OEIS A348469 count?}
+
+Kurz and Munn defined A348469 by circles with at least three grid sites on the boundary and their small perturbations excluding one consecutive block of boundary sites. Their entry explicitly asks whether this qualification leaves out other full-disk configurations. It leaves out none. Thus the $D(n)$ in this paper is precisely A348469, while $S(n)$ is A051602. The finite reduction below is the order-cell argument used in the earlier 452-point certificate, applied to a strict disk and its perturbation direction. \cite{ref7} \enspace \cite{ref8}
+
+Let a full nonempty disk have finite site set $A$ and center $u$. Its farthest included distance is strictly less than its nearest excluded distance. Its closed region of possible centers allowing ties is cut out by all linear inequalities $|x-p|\le |x-q|$ for $p\in A$, $q\in\mathbb Z^2\setminus A$. It has interior because the inequalities are strict at $u$, with a uniform margin locally by discreteness. It is bounded: four omitted sites far from one fixed $p\in A$ in opposite coordinate directions bound both coordinates of $x$. Within this bounded region all sufficiently remote $q$ give redundant inequalities, so it is a compact polygon. At a vertex $v$ two independent inequalities are tight. Their equalities occur at the same separating radius, the largest included distance and the smallest excluded distance at $v$. The circle there therefore passes through at least three grid points, including both retained and excluded ones. For any retained boundary site $p$ and excluded boundary site $q$, strict comparison at $u$ gives $(u-v)\cdot(p-q)>0$. A linear threshold thus strictly separates the two finite sets on the circle. The excluded sites are consecutive in circular order, and moving the center an arbitrarily small distance from $v$ toward $u$ realizes the desired set with a suitable radius. Conversely every such proper consecutive block can be cut off by a chord with endpoints in the two gaps, realized by a small change of center and radius. Keeping or excluding the entire shell is realized by adjusting the radius alone. The zero-site count is zero in both definitions.
+
+The exact optimum over arbitrary centers can still differ from the best circular count on a scale below this paper's third term. The earlier 452-point counterexample shows that this does happen at one size. Determining the frequency of such sizes is the remaining question. Research directed and released by \texttt{@taylorbereiter} with OpenAI Codex. The proofs and finite computations received internal AI review. External specialist review and independent priority assessment are pending.
+
+\section{The third term of the maximum number of squares on planar points}\label{sec:uniform-third-term}
+
+Let $D_R(u)=\mathbb Z^2\cap\{x:|x-u|\le R\}$ and $N=N_R(u)=|D_R(u)|$. Write $S(A)$ for the number of nondegenerate squares in $A$, $S(n)$ for its maximum over all planar $n$-point sets, and $D(n)$ for its maximum over full $n$-point lattice disks. Let $c=(\pi-2)/(4\pi)$ and $B(n)=cn^2-n/4$. Define on the square torus
+
+\begin{equation*}
+P(r,u)=\frac1{\pi^2}\sum_{v\in\mathbb Z^2\setminus\{0\}}
+\frac{\cos(2\pi |v|r-5\pi/4)\cos(2\pi v\cdot u)}{|v|^{5/2}},
+\qquad M(r)=\max_{u\in\mathbb R^2/\mathbb Z^2}P(r,u).
+\end{equation*}
+
+The series converges absolutely and uniformly. We prove, uniformly in the disk center,
+
+\begin{equation*}
+S(D_R(u))=B(N)+R^{3/2}P(R,u)+O(R^{4/3}\log(2+R)).
+\tag{1}
+\end{equation*}
+
+For $r=\sqrt{n/\pi}$, both $S(n)$ and $D(n)$ equal
+
+\begin{equation*}
+B(n)+r^{3/2}M(r)+O(r^{4/3}\log(2+r)).
+\tag{2}
+\end{equation*}
+
+There are absolute constants $0<b<C$ with $b\le M(r)\le C$ for all $r$. Consequently, for \textbf{every} sufficiently large $n$, the positive correction to $B(n)$ has order $n^{3/4}$. Formula (2) identifies the optimizing-center problem to this order. The $O(n^{2/3})$ gap within which exact disk optimality must be decided remains consequential below this order. The passage to arbitrary sets in (2) uses the \cite{ref3}. The proof of (1) itself concerns lattice disks only.
+
+\subsection{A point score on a centered disk}
+
+Let $D_0=D_R(0)$, $N_0=|D_0|$. For any lattice site $p$, occupied or not, let $F_{A}(p)$ count squares with vertex $p$ and all three other vertices in $A$. Fix an absolute $C_0>0$. Uniformly for $||p|-R|\le C_0$,
+
+\begin{equation*}
+F_{D_0}(p)=(N_0-1)/2-|p|^2+O_{C_0}(1).
+\tag{3}
+\end{equation*}
+
+We give the local geometric estimates explicitly. Sites in the annulus $||x|-R|\le C_0$ have at most $O_{C_0}(1+R\delta)$ arguments in any arc of length $\delta$. Indeed their disjoint centered unit cells lie in a bounded-width annulus and an arc enlarged by $O(1/R)$. In particular a bounded number of sites lie within angular distance $K/R$ of any prescribed angle for any fixed $K$. We may take $R$ sufficiently large and treat angles modulo $2\pi$.
+
+Let $p,t$ be distinct annular sites. For a reference disk of radius $R+O(1)$ centered at zero let $c_D(p,t)$ be the number of squares through the two sites with both other vertices in the disk. Except within $O_{C_0}(1/R)$ of the four separations $0,\pi/2,\pi,3\pi/2$, we have
+
+\begin{equation*}
+c_D(p,t)=H(\arg p-\arg t),\qquad H(\alpha)=\mathbf1_{\{\cos\alpha>0\}} .
+\tag{4}
+\end{equation*}
+
+For the two edge completions, scale to radius one and rotate the arguments of $p,t$ to $0,\phi$. The two new vertices of the chosen completion have squared moduli $3-2(\cos\phi+\sin\phi)+O(1/R)$, or both have $3-2(\cos\phi-\sin\phi)+O(1/R)$ for the other choice. Their crossings of one have simple zeros only at the indicated exceptional angles. Exactly one construction lies inside for acute separation and neither does for obtuse separation. Both edge completions preserve the lattice. If $p,t$ are opposite corners, the two other squared moduli are $1\pm\sin\phi+O(1/R)$. Both can lie inside only for $|\sin\phi|=O(1/R)$, already exceptional. A square with $p,t$ and at least one other annular site forces the separation of $p,t$ within $O(1/R)$ of one of the exceptional angles by the same formulas, irrespective of the fourth point. The constants are uniform over the whole fixed-width annulus. Each pair of distinct sites determines at most three squares.
+
+Set $a=|p|$ and compare $F_{D_0}(p)$ with $F_{D_a(0)}(p)$. The latter is exactly $(N_a(0)-1)/2-a^2$ by the centered boundary incidence identity. Expand the product of three site indicators about $D_a(0)$. The linear term is the signed sum of $c_{D_a(0)}(p,t)$ over the annulus of changed sites, with $c_D(p,p)$ taken to be zero. The terms of degree two and three involve squares containing $p$ and at least two changed points, hence only $O(1)$ squares by (4), the arc count and the three-squares bound. Equation (4) replaces the linear summands by $H$ at cost $O(1)$. The changed annulus is invariant under $t\mapsto-t$, so exactly half its sites contribute apart from $O(1)$ on its two perpendicular radial rays. Thus the linear term equals $(N_0-N_a(0))/2+O(1)$ and gives (3). We use the \cite{ref9}.
+
+\subsection{Moving the disk center}
+
+By integer translation take $|u|\le1/\sqrt2$. Put $D=D_R(u)$, $\sigma_p=\mathbf1_D(p)-\mathbf1_{D_0}(p)$, and let $\mu=\sum_p\sigma_p\delta_{\arg p}$ on the circle. All edits lie in a fixed-width annulus and number $O(R)$. Expand the product of the four indicators defining a square around $D_0$. The linear term is $\sum_p\sigma_p F_{D_0}(p)$. The quadratic term is $\frac12\sum_{p\ne t}\sigma_p\sigma_t c_{D_0}(p,t)$. By (4), pairs with exceptional separation number $O(R)$, and each pair occurs in at most three squares. The cubic and quartic terms likewise cost $O(R)$, since any square containing three annular vertices requires an exceptional pair of edited sites. Inserting the diagonal in the quadratic term contributes just $O(R)$. We obtain
+
+\begin{equation*}
+S(D)-S(D_0)=\frac{N_0-1}{2}(N-N_0)-\sum_p\sigma_p|p|^2
++\frac12\iint H(\theta-\phi)\,d\mu(\theta)\,d\mu(\phi)+O(R).
+\tag{5}
+\end{equation*}
+
+Put $e_\theta=(\cos\theta,\sin\theta)$, $dm(\theta)=R\,u\cdot e_\theta\,d\theta$, and $\nu=\mu-m$. We will establish the uniform bilinear discrepancy bound
+
+\begin{equation*}
+\left|\iint H(\theta-\phi)\,d\nu(\theta)\,d\nu(\phi)\right|
+\ll R^{4/3}\log(2+R).
+\tag{6}
+\end{equation*}
+
+Since $H*m=2R\,u\cdot e_\theta$, expansion of the quadratic term in (5) now gives
+
+\begin{equation*}
+\frac12\iint H\,d\mu\,d\mu=2R\int u\cdot e_\theta\,d\mu(\theta)
+-\pi R^2|u|^2+O(R^{4/3}\log(2+R)).
+\end{equation*}
+
+On the shell $p=Re_{\arg p}+O(1)$, with $O(R)$ edited points. Also $\sum_{D_0}p=0$. Thus the integral term with coefficient $2R$ is $2u\cdot\sum_{p\in D}p+O(R)$. Use the exact centered identity $S(D_0)=N_0(N_0-1)/4-\sum_{p\in D_0}|p|^2$ in (5). The uniform circle discrepancy $N_R(v)=\pi R^2+O(R^{2/3})$ shows that replacing the count polynomial $N_0(N_0-1)/4+(N_0-1)(N-N_0)/2$ by $N(N-1)/4$ costs $O(R^{4/3})$. Replacing $\pi R^2|u|^2$ by $N|u|^2$ costs $O(R^{2/3})$. Consequently
+
+\begin{equation*}
+S(D_R(u))=\frac{N(N-1)}4-\sum_{p\in D_R(u)}|p-u|^2
++O(R^{4/3}\log(2+R)).
+\tag{7}
+\end{equation*}
+
+This extends the centered moment identity with a uniform error below the scale of the third term.
+
+\subsection{Uniform angular discrepancy of the annulus}
+
+For all integers $|j|\le R^{2/3}$ we claim
+
+\begin{equation*}
+\left|\int e^{ij\theta}\,d\nu(\theta)\right|\ll R^{2/3},
+\tag{8}
+\end{equation*}
+
+with an absolute constant independent of the mode and center. The continuous radial endpoint of the translated disk at angle $\theta$ is $R+s(\theta)$, where
+
+\begin{equation*}
+s(\theta)=u\cdot e_\theta+\sqrt{R^2-|u|^2+(u\cdot e_\theta)^2}-R .
+\end{equation*}
+
+The function $s$ and its derivatives of any fixed order are bounded uniformly. The signed continuous area per angle is $R s+s^2/2=R\,u\cdot e_\theta+O(1)$, uniformly. It suffices to estimate the lattice discrepancy for
+
+\begin{equation*}
+f(x)=e^{ij\arg x}(\mathbf1_{\{|x-u|\le R\}}-\mathbf1_{\{|x|\le R\}}).
+\end{equation*}
+
+At all frequencies $\xi$ with $\rho=|\xi|\ge1$, the Fourier transform with exponential $e^{-2\pi i x\cdot\xi}$ satisfies
+
+\begin{equation*}
+|\widehat f(\xi)|\ll R^{1/2}\rho^{-3/2}.
+\tag{9}
+\end{equation*}
+
+Write $\cos(\theta-\arg\xi)=a(\theta)$. The signed polar integral for this transform is the angular integral of $e^{ij\theta}\int_R^{R+s(\theta)}r e^{-2\pi i\rho r a(\theta)}dr$. Choose a smooth partition of the angle circle between regions $|a|>1/2$ and $|a|<3/4$, translated along with the direction of $\xi$. On each of the $|a|>1/2$ arcs integrate in $r$ explicitly. This gives two endpoint terms of phase $j\theta-2\pi\rho(R+t)a(\theta)$, where $t=0$ or $s(\theta)$. Their amplitudes and first angular derivatives are $O(R/\rho)$, by the elementary antiderivative of $r e^{-2\pi i\rho r a}$. The second phase derivative has absolute value $\gg R\rho$, since $a''=-a$ and the terms from $s$ and its derivatives are $O(\rho)$. The second-derivative van der Corput estimate gives $O(R^{1/2}\rho^{-3/2})$. On the other region put $r=R+v s(\theta)$ and integrate over $0\le v\le1$, keeping the sign of $s$. The angular amplitude $s(\theta)(R+v s(\theta))$ and two derivatives are $O(R)$. The first phase derivative for $j\theta-2\pi\rho (R+vs(\theta))a(\theta)$ has magnitude $\gg R\rho$, because $|\sin(\theta-\arg\xi)|$ is bounded below and $|j|\le R^{2/3}$. The second and third derivatives are $O(R\rho)$. Two angular integrations by parts with the smooth partition bound this part by $O(R^{-1}\rho^{-2})$, proving (9).
+
+Convolve $f$ with a smooth compactly supported probability kernel of width $h=R^{-1/3}$. The lattice sum changes by $O(R^{2/3})$. Indeed within distance $O(h)$ of either circle this follows from the $O(R^{2/3})$ count in that thin annulus, obtained by applying the ordinary uniform disk discrepancy to its outer and inner radius, enlarging slightly for boundary points. At all other sites the only possible errors occur in a fixed-width annulus containing $O(R)$ sites, and the angular factor varies by $O(|j|h/R)$ per site. The continuous integral is invariant under smoothing. Poisson summation and (9), using rapid decay of the kernel transform, bound the resulting discrepancy by
+
+\begin{equation*}
+O\left(R^{1/2}\sum_{k\in\mathbb Z^2\setminus\{0\}}
+|k|^{-3/2}(1+h|k|)^{-3}\right)=O(R^{1/2}h^{-1/2})=O(R^{2/3}).
+\end{equation*}
+
+This proves (8). The ordinary uniform disk discrepancy used here has a \cite{ref5}.
+
+For (6), choose the normalized Fejér kernel of degree $L=\lfloor R^{2/3}\rfloor$ with total integral one. It has mean circular distance to zero $O(\log(2+L)/L)$ by the bound $O(\min(L,1/(L\theta^2)))$. The local angular packing estimate gives $|\nu|(I)\ll1+R|I|$ for any arc $I$, and $\|\nu\|\ll R$. Translating $H$ by an angle $\beta$ changes it on two arcs of length $|\beta|$ up to endpoints. Thus replacing $H$ by its Fejér convolution in (6) costs $O(R+R^2\log(2+L)/L)$. The Fourier coefficients of the convolution vanish for $|j|>L$ and are $O(1/(1+|j|))$ otherwise, by direct integration of $H$. By (8) the convolution contributes $O(R^{4/3}\log(2+L))$. Together these estimates give (6).
+
+\subsection{The translated Riesz mean and the optimizing center}
+
+Let $E_u(R)=N_R(u)-\pi R^2$. Direct algebra turns (7) into
+
+\begin{equation*}
+S(D_R(u))-B(N)=\frac{E_u(R)^2}{2\pi}
++\sum_{p\in\mathbb Z^2}(R^2-|p-u|^2)_+-\frac{\pi R^4}2
++O(R^{4/3}\log(2+R)).
+\end{equation*}
+
+The squared discrepancy is $O(R^{4/3})$. At nonzero dual vector $v$ the Fourier transform of the radial positive-part weight is $R^2J_2(2\pi R|v|)/(\pi|v|^2)$. The coefficients are absolutely summable. Poisson summation for translation by $u$ and the large-argument Bessel expansion give $R^{3/2}P(R,u)+O(R^{1/2})$ for the sum minus its zero frequency, uniformly in $u$. This proves (1). The radial transform and the origin-centered first Riesz mean were obtained in \cite{ref4}.
+
+For any full $n$-point disk, its radius $R$ differs from $r=\sqrt{n/\pi}$ by $O(r^{-1/3})$. The function $P$ has a uniform modulus $O(\delta^{1/2})$ for a change $\delta\le1$ in $r$ or $u$. Split the defining series at $|v|=1/\delta$ and bound each change of a trigonometric factor by $\min(2,2\pi|v|\delta)$. Thus the replacement of $R$ by $r$ in the oscillating term costs $O(r^{4/3})$. For the lower bound at the maximizing center choose a generic center within $r^{-1/3}$ of any maximizer of $P(r,\cdot)$. The excluded centers lie on countably many perpendicular bisectors. Its $n$ nearest sites form a full disk and the center perturbation costs another $O(r^{4/3})$. This proves (2) for $D(n)$. The previous theorem $0\le S(n)-D(n)\ll n^{2/3}$ now proves it for the unrestricted maximum.
+
+Finally the continuous function $u\mapsto P(r,u)$ has zero mean on the unit torus and a uniform upper bound in absolute value. Its Fourier coefficients at $(1,0)$ and $(2,0)$ are respectively $\pi^{-2}\cos(2\pi r-5\pi/4)$ and $\pi^{-2}2^{-5/2}\cos(4\pi r-5\pi/4)$. The two cosine factors have no simultaneous zero and their squared sum is bounded below by compactness in $r\bmod1$. Parseval gives a uniform positive lower bound for $\int P^2$. Since $\int P=0$, one has $2\int P_+=\int |P|\ge \int P^2/\|P\|_\infty$. In particular $\max_uP(r,u)$ is uniformly positive, as asserted.
+
+\section{Limiting distribution of the normalized square maximum}\label{sec:third-term-distribution}
+
+Put $r_n=\sqrt{n/\pi}$, $c=(\pi-2)/(4\pi)$ and $Y_n=(S(n)-cn^2+n/4)/r_n^{3/2}$. The \hyperref[sec:uniform-third-term]{uniform third-term formula} gives $Y_n=M(r_n)+o(1)$, where $M(r)=\max_u P(r,u)$ over the unit square torus. The same approximation holds with the best full disk count in place of $S(n)$. We determine a limiting probability measure with a bounded density for both sequences. Its support is a nondegenerate compact interval in $(0,\infty)$. Every open subinterval meeting this support has positive frequency, including in local averaging windows described below.
+
+\subsection{Independent phases}
+
+Write each nonzero lattice-vector length uniquely as $|v|=a_v\sqrt{d_v}$ with integer $a_v\ge1$ and squarefree $d_v$. Let $\mathcal D$ be the set of such $d_v$, and let $\mathbb T^\mathcal D$ have product uniform probability measure. For $x=(x_d)_{d\in\mathcal D}$ define
+
+\begin{equation*}
+\mathcal P(x,u)=\pi^{-2}\sum_{v\ne0}|v|^{-5/2}
+ \cos(2\pi a_v x_{d_v}-5\pi/4)\cos(2\pi v\cdot u),
+\qquad \mathcal M(x)=\max_{u\in\mathbb T^2}\mathcal P(x,u).
+\end{equation*}
+
+The series converges absolutely and uniformly, so $\mathcal P$ and $\mathcal M$ are continuous. Let $X_d$ be independent uniform random variables on $\mathbb T$. The limiting law of $Y_n$ is the law of $\mathcal M((X_d)_d)$. More precisely, for every continuous bounded test function $g$,
+
+\begin{equation*}
+\lim_{N\to\infty}\frac1N\sum_{n\le N}g(Y_n)
+=\int_{\mathbb T^\mathcal D}g(\mathcal M(x))\,dx.
+\tag{1}
+\end{equation*}
+
+The distinct squarefree radicals are linearly independent over $\mathbb Q$, including $\sqrt1=1$. For completeness, in the field obtained by adjoining the square roots of finitely many distinct primes, the monomials in the radicals with exponents zero and one form a basis. Inductively the only rational numbers having square roots in the field have square classes generated by those primes. A new prime therefore gives a genuine quadratic extension by unique factorization of rational numbers. In that extension, if $(a+b\sqrt p)^2$ lies in $\mathbb Q$ for $a,b$ in the previous field, then $ab=0$, which preserves the square-class assertion. The basis assertion now follows along the same tower.
+
+For a finite integer combination $\lambda=\sum k_d\sqrt{d}$ with some $k_d\ne0$, we have $\lambda\ne0$ and $\sum_{n\le N}e^{2\pi i\lambda r_n}=O_\lambda(\sqrt N)$. Compare with the integral by integrating the absolute derivative on each unit interval. Substitution $y=\sqrt{x/\pi}$ bounds the integral by $O_\lambda(\sqrt N)$ after one integration by parts. Thus all nonconstant characters on finite coordinate sets have average zero. Finite trigonometric polynomials in those coordinates uniformly approximate continuous functions on the product torus by Stone–Weierstrass. This proves (1), including the vanishing approximation error in $Y_n$. The same law holds along every fixed arithmetic progression of $n$, by the same sum-integral argument with $\sqrt{(an+b)/\pi}$ for fixed positive integer $a$.
+
+Equation (1) also holds with the average over $N<n\le N+H$ as $N\to\infty$, for any $H\le N$ with $H/\sqrt N\to\infty$. Indeed a fixed nontrivial character on such an interval has integral $O_\lambda(\sqrt N)$ by the substitution above, and the sum-integral error is $O_\lambda(1+H/\sqrt N)$. Divide by $H$ and use the same approximation.
+
+\subsection{The support and its nonzero length}
+
+Let $\alpha=\min_x\mathcal M(x)$ and $\beta=\max_x\mathcal M(x)$. Compactness gives both extrema. The product torus is connected and its uniform measure gives positive mass to every nonempty open set. Therefore the image is $[\alpha,\beta]$ and is the support of the limiting measure. Every interval meeting the interior has positive lower asymptotic density of sampled values, using a continuous nonnegative test function supported in the interval. This also proves $\liminf Y_n=\alpha$ and $\limsup Y_n=\beta$. The argument applies on arithmetic progressions and to the moving averages above. The uniform lower bound for $\mathcal M$ follows from its two non-simultaneously vanishing spatial Fourier coefficients at $(1,0)$ and $(2,0)$, just as in the proof of the third-term theorem, with $x_1$ in place of $r$.
+
+To check $\alpha<\beta$ exactly, put $Z=\sum_{v\ne0}|v|^{-5/2}$ and $\mathbf0=(0)_d$. Then $\mathcal P(\mathbf0,u)$ is $-1/(\sqrt2\pi^2)$ times the spatial cosine series with coefficients $|v|^{-5/2}$. That series is uniquely minimized at $u_*=(1/2,1/2)$. Indeed use the Gamma integral for $|v|^{-5/2}$ to express it as
+
+\begin{equation*}
+\Gamma(5/4)^{-1}\int_0^\infty t^{1/4}
+ [\Theta_t(u_1)\Theta_t(u_2)-1]\,dt,
+\qquad
+\Theta_t(s)=\sum_{k\in\mathbb Z}e^{-tk^2}e^{2\pi i k s}.
+\end{equation*}
+
+Absolute summability after integrating the nonzero terms justifies the interchange. The Jacobi product for $\Theta_t(s)$ consists of positive factors, each minimized at $\cos(2\pi s)=-1$, with strict inequality away from that value. Thus $\Theta_t$ is positive and uniquely minimized at $1/2$. At $u_*$ the signs of the cosine series are $(-1)^{v_1+v_2}$. Its even-parity sublattice is a copy of the square lattice dilated by $\sqrt2$. Therefore
+
+\begin{equation*}
+\mathcal M(\mathbf0)=\frac{(1-2^{-1/4})Z}{\sqrt2\,\pi^2}.
+\end{equation*}
+
+Here the product identity is \cite{ref6}.
+
+At $\mathbf h=(1/2)_d$ and the spatial origin the temporal signs instead depend on the parity of $a_v$. This integer is even exactly when $v_1,v_2$ are both even: a sum of two squares is divisible by four exactly in that case. The even terms thus form the sublattice $2\mathbb Z^2$. It follows that
+
+\begin{equation*}
+\mathcal M(\mathbf h)\ge\mathcal P(\mathbf h,0)
+=\frac{(1-2^{-3/2})Z}{\sqrt2\,\pi^2}>\mathcal M(\mathbf0).
+\end{equation*}
+
+Consequently the normalized maximum has no limiting constant. The two values give the explicit lower bound $(2^{-1/4}-2^{-3/2})Z/(\sqrt2\,\pi^2)$ on the width $\beta-\alpha$.
+
+\subsection{A bounded probability density}
+
+We first show that for almost every temporal phase vector $x$ there is no spatial point $u$ where all the derivatives $\partial_{x_p}\mathcal P(x,u)$ for primes $p\equiv1\pmod4$ vanish. For such a prime put
+
+\begin{equation*}
+C_{p,a}(u)=\sum_{v_1^2+v_2^2=pa^2}e^{2\pi i v\cdot u},
+\qquad
+G_p(t,u)=-\frac2\pi\sum_{a\ge1} a^{-3/2} C_{p,a}(u)\sin(2\pi a t-5\pi/4).
+\end{equation*}
+
+The coefficients $C_{p,a}$ are real by negation symmetry. Unique factorization in the Gaussian integers gives $r_2(pa^2)\le8\tau(a^2)$, with equality $r_2(p)=8$ at $a=1$. Indeed a split prime of exponent $e$ in a norm allows $e+1$ choices for distributing its conjugate factors, an inert prime contributes at most one choice, and the ramified prime contributes one. Account for the four units and the one additional split prime factor $p$. For every $s>1$ the series $\sum_{a\ge1}\tau(a^2)a^{-s}$ converges, by its Euler factors $\sum_{k\ge0}(2k+1)\ell^{-ks}=(1+\ell^{-s})/(1-\ell^{-s})^2$ over primes $\ell$. Thus $G_p$ is bounded uniformly in $p,t,u$, and termwise differentiation gives $G_p(x_p,u)=p^{5/4}\partial_{x_p}\mathcal P(x,u)$. The modulus in $u$ satisfies
+
+\begin{equation*}
+|G_p(t,u)-G_p(t,w)|\le C(\sqrt p\,|u-w|)^{1/4}.
+\end{equation*}
+
+Indeed each spatial character changes by $O((a\sqrt p\,|u-w|)^{1/4})$, and the resulting series with exponent $5/4$ is summable. The distance on the spatial torus is Euclidean distance modulo the lattice.
+
+There are constants $\delta,\eta>0$ such that for every $p,u$,
+
+\begin{equation*}
+\mathbb P_t(|G_p(t,u)|>\delta)\ge\eta,
+\tag{2}
+\end{equation*}
+
+where $t$ is uniform on the circle. For $a=1,2,3,4,8$, all solutions of $v_1^2+v_2^2=pa^2$ are $a$ times the eight solutions at $a=1$. Divisibility of a sum of two squares by four forces both coordinates even, and divisibility by three forces both divisible by three. Hence $C_{p,a}(u)$ for these five $a$ are the power sums $s_a$ of eight complex unit numbers $z_j=e^{2\pi i v_j\cdot u}$ at the corresponding exponents. At least one has absolute value at least $1/8$. Indeed, if $|s_1|,\ldots,|s_4|\le1/8$, Newton's identities give $|e_j|\le1/8$ inductively for the first four elementary symmetric polynomials, using $j|e_j|\le(1+(j-1)/8)/8$. For unit numbers $e_{8-k}=e_8\overline{e_k}$, so the same bounds extend to $e_5,e_6,e_7$. Since $|s_a|\le8$ and $|e_8|=1$, Newton's identity at degree eight gives $|s_8+8e_8|\le7$, hence $|s_8|\ge1$. Orthogonality of different sine frequencies now bounds $\int |G_p(t,u)|^2dt$ below uniformly, and the uniform upper bound for $|G_p|$ gives (2).
+
+Let $\mathcal Q_j$ be the primes congruent to $1\bmod4$ in $2^j\le p<2^{j+1}$. For $j$ large this set has size $\gg2^j/j$, by the prime number theorem in the progression, or the explicit Chebyshev-function estimate of Bennett, Martin, O'Bryant and Rechnitzer at modulus four. For example $\theta(2x;4,1)-\theta(x;4,1)=x/2+O(x/\log x)$ suffices. \cite{ref10}
+
+Call the block bad if some $u$ satisfies $\max_{p\in\mathcal Q_j}|G_p(x_p,u)|\le\delta/2$, and denote this event by $B_j$. A net of $O(2^j)$ points in the spatial torus with mesh $\epsilon 2^{-(j+1)/2}$ contains a point within that distance of every $u$. Fix $\epsilon$ so that $C\epsilon^{1/4}<\delta/2$. Whenever $B_j$ occurs some net point $w$ has $|G_p(x_p,w)|\le\delta$ for every $p$ in the block. Independence and (2) then give
+
+\begin{equation*}
+\mathbb P(B_j)\ll 2^j(1-\eta)^{|\mathcal Q_j|}\ll 2^j\exp(-b2^j/j)
+\end{equation*}
+
+for some $b>0$. These events depend only on the phase coordinates of their own blocks.
+
+Fix $p$ and all coordinates except $t=x_p$. Write $m(t)=\mathcal M(x_{\ne p},t)$ and let $A^+$ consist of those $t$ admitting a maximizing $u$ with $G_p(t,u)\ge\delta/2$. Define $A^-$ using $G_p(t,u)\le-\delta/2$. These sets are compact by continuity and compactness in $u$. Uniformly in $p,u$, the function $G_p$ has modulus of continuity $C|t-t'|^{1/4}$ in $t$, by summing $O(a^{-3/2}\tau(a^2)(a|t-t'|)^{1/4})$ as before. Choose a fixed $h_0>0$ so that over any interval of this length the change in $G_p$ is at most $\delta/4$. If $t<t'$ in $A^+$ lie on such an interval, a maximizer at $t$ has slope at least $\delta/(4p^{5/4})$ in its unmaximized function throughout $[t,t']$. Therefore $m(t')-m(t)\ge\delta(t'-t)/(4p^{5/4})$. On $A^-$ use a maximizer at the later point $t'$ and integrate backwards to obtain the reverse inequality with negative slope. Divide the phase circle into a fixed finite number of intervals of length at most $h_0$. On each piece and each sign, the inverse from $m(A^\pm)$ to $A^\pm$ is Lipschitz with constant $4p^{5/4}/\delta$. For any real interval $I$ this gives the uniform conditional estimate
+
+\begin{equation*}
+\mathbb P_t(m(t)\in I,\ t\in A^+\cup A^-)\ll p^{5/4}|I|.
+\tag{3}
+\end{equation*}
+
+Start at a fixed sufficiently large block $j_0$. Almost surely there is a first good block $j\ge j_0$, since the probability of failure in every block is at most $\inf_{j\ge j_0}\mathbb P(B_j)=0$. In a good block, at every spatial maximizer some $p$ has active derivative of magnitude at least $\delta/2$. On the first good block with $j>j_0$, the preceding block was bad. For $p\in\mathcal Q_j$, this preceding event is measurable in the coordinates other than $x_p$. Fubini and the conditional bound (3) therefore bound the probability of $\mathcal M(x)\in I$ on that first-good-block event by
+
+\begin{equation*}
+C |I|\,\mathbb P(B_{j-1})\sum_{p\in\mathcal Q_j}p^{5/4}
+\ll |I|\,2^{9j/4}\mathbb P(B_{j-1}).
+\end{equation*}
+
+For $j=j_0$ omit the preceding probability. The resulting series is finite by the exponential block estimates. We obtain $\mathbb P(\mathcal M(x)\in I)\le C'|I|$ for every interval with an absolute constant $C'$. Hence the law is absolutely continuous with essentially bounded density.
+
+In particular (1) holds for interval indicators with any choice of endpoints. Each nonempty open interval intersecting the support has positive limiting frequency along the original sequence and along every fixed arithmetic progression. Every single threshold has limiting mass zero.
+
+\subsection{Recurrence in blocks of cardinalities}
+
+For every open interval $I$ intersecting $[\alpha,\beta]$, there exist constants $L_I>0$ and $b_I>0$ such that, for every large $N$, some run of at least $b_I\sqrt N$ consecutive integers in $[N,N+L_I\sqrt N]$ has $Y_n\in I$. Choose a phase $x$ whose image lies in $I$ and a nonempty open finite-coordinate cylinder with closure mapped a positive distance inside $I$. Choose a smaller cylinder with closure within it. The continuous positive-time flow $r\mapsto(r\sqrt d\bmod1)_d$ is dense on any selected finite torus, by the nonzero character integrals and the same trigonometric approximation. The positive flow from any starting phase is also dense, so translates of the smaller cylinder by negative times cover that compact finite torus. A finite subcover gives a uniform time bound for entry. Once there the flow remains in the larger cylinder for a fixed positive time, by compact inclusion and continuity on the finite set of coordinates. Thus every real $r$-interval of some fixed length contains a subinterval of fixed positive length with $\mathcal M$ in the prescribed interior of $I$. The samples $r_n=\sqrt{n/\pi}$ have spacing asymptotic to $1/(2\pi r_n)$. Converting these two fixed lengths to cardinalities and absorbing the uniform $o(1)$ error gives the asserted runs.
+
+\section{Fixed centers attain a near-optimal square count on a density-zero set}\label{sec:density-zero-for-fixed-centers}
+
+Let $D(n)$ denote the greatest square count in a full $n$-site lattice disk. Fix any finite list $U$ of centers modulo $\mathbb Z^2$. For every sequence $\eta_n\to0$ of nonnegative numbers, the sizes $n$ at which one of these centers comes within $\eta_n n^{3/4}$ squares of $D(n)$ have natural density zero. All choices at a boundary tie are allowed. In particular, almost every size requires a center outside the list, even to attain the best circular count. This applies to all rational centers up to any fixed denominator.
+
+The key probabilistic statement is stronger. In the phase distribution of the third term, each \emph{prescribed} center $u$ almost surely fails to be even a local maximum. The quantifier fixes $u$ before sampling the phases. Every continuous sample field still attains a maximum on the torus.
+
+\subsection{The circular average near a single center}
+
+Use the continuous random field $\mathcal P(\theta,u)$ from the \hyperref[sec:uniform-third-term]{uniform asymptotic} and the \hyperref[sec:third-term-distribution]{limiting distribution}. Its coordinates $\theta_d$ are independent and uniform modulo one, indexed by positive squarefree $d$. A dual vector $v\ne0$ has $|v|=m\sqrt d$ for a unique $d,m$. Fix $u$, write $e_t=(\cos t,\sin t)$, and consider
+
+\begin{equation*}
+X_h=\frac1{2\pi}\int_0^{2\pi}\mathcal P(\theta,u+h e_t)\,dt-\mathcal P(\theta,u).
+\end{equation*}
+
+The local average of the spatial character of $v$ multiplies it by $J_0(2\pi h|v|)$. This follows directly from the angular integral for the Bessel function. In particular $|1-J_0(s)|\le C\min(s^2,1)$ and $J_0(s)<1$ for all $s>0$, by averaging the cosine. Splitting up the absolutely convergent series gives $X_h=\sum_d X_{h,d}$ in independent, centered variables. The $m$th harmonic in the phase $\theta_d$ is a cosine with amplitude
+
+\begin{equation*}
+\frac{A_{dm^2}(u)}{\pi^2(m\sqrt d)^{5/2}}
+\big(J_0(2\pi hm\sqrt d)-1\big),\qquad
+A_k(u)=\sum_{|v|^2=k}\cos(2\pi v\cdot u).
+\end{equation*}
+
+Different positive $m$ are orthogonal in that phase. The variance $\sigma_h^2=\mathbb E X_h^2$ is therefore half the sum of all squared amplitudes. We will use the two estimates
+
+\begin{equation*}
+\sigma_h^2\gg \frac{h^3}{\log(1/h)},\qquad
+\sum_{d\le h^{-3/2}}\mathbb E X_{h,d}^2\ll_\epsilon h^{13/4-4\epsilon}
+\end{equation*}
+
+for all sufficiently small $h$, uniformly in $u$. For the lower bound take primes $p\equiv1\bmod4$ in $[h^{-2},2h^{-2}]$. Their number is $\gg h^{-2}/\log(1/h)$. For each such prime, some $m\in\{1,2,3,4,8\}$ has $|A_{pm^2}(u)|\ge b$ for an absolute $b>0$. Here is the finite observation behind this fact. The eight representations of $p$ by two squares, multiplied by $m$, give all representations of $pm^2$ for these five $m$. Divisibility of a sum of two squares by $3$ or $4$ forces both coordinates divisible by $3$ or $2$, respectively. Apply this repeatedly. The eight unit complex numbers $\exp(2\pi i v\cdot u)$ at $|v|^2=p$ have real power sums by conjugate pairing. Their power sums of orders $1,2,3,4,8$ cannot all vanish. Indeed, if the first four do, Newton's identities make the elementary symmetric polynomials $e_1,\ldots,e_4$ zero. Since all roots are unit, $e_{8-j}=e_8\overline{e_j}$, hence $e_5,e_6,e_7$ vanish too. Newton's identity then makes the eighth power sum $-8e_8$, of magnitude eight. Compactness of the space of eight unit roots gives the uniform lower bound. The arguments $2\pi hm\sqrt p$ lie in a compact subset of $(0,\infty)$, where $1-J_0$ is bounded below. The one successful harmonic of every prime contributes $\gg h^5$ to the variance, yielding the first estimate. \cite{ref10}
+
+For the upper estimate use $|A_k(u)|\le r_2(k)\ll_\epsilon k^\epsilon$. For $d\le h^{-3/2}$ put $x=h\sqrt d\le1$. Orthogonality in $\theta_d$ gives
+
+\begin{equation*}
+\mathbb E X_{h,d}^2\ll_\epsilon d^{-5/2+2\epsilon}
+\sum_{m\ge1}m^{-5+4\epsilon}\min((mx)^4,1)
+\ll_\epsilon d^{-5/2+2\epsilon}x^{4-4\epsilon}
+=h^{4-4\epsilon}d^{-1/2}.
+\end{equation*}
+
+Split at $m=1/x$ to obtain the second inequality. Summing over $d$ proves the asserted estimate. Fix $0<\epsilon<1/32$ henceforth.
+
+\subsection{Small independent terms and a tail event}
+
+After division by $\sigma_h$, the part $d\le h^{-3/2}$ tends to zero in mean square. For every remaining $d$, summing the bounds on the amplitudes without using the small-argument Bessel estimate gives
+
+\begin{equation*}
+\|X_{h,d}\|_\infty\ll_\epsilon d^{-5/4+\epsilon}
+\ll_\epsilon h^{15/8-3\epsilon/2}=o(\sigma_h).
+\end{equation*}
+
+Thus the normalized high-index sum tends in law to a standard real Gaussian as $h\downarrow0$. To see this directly, its independent centered summands have variances summing to $1+o(1)$ and their largest absolute value tends to zero. In their characteristic functions, the total cubic Taylor error at any fixed frequency is bounded by a constant times that largest value times their total variance. Multiplying the characteristic functions gives the Gaussian limit. The countably infinite product can first be truncated with an arbitrarily small variance tail at each $h$, justified by the convergent defining series. The negligible low-index part gives the same limit for $X_h/\sigma_h$.
+
+Take $h_j=2^{-j}$. For each fixed $d$, the variance bound above shows $\sum_j \mathbb E X_{h_j,d}^2/\sigma_{h_j}^2<\infty$. By Chebyshev's inequality and Borel–Cantelli, removing any finite number of phase coordinates changes the normalized sum by a quantity tending to zero almost surely. The event $\limsup_j X_{h_j}/\sigma_{h_j}>1$ therefore agrees up to a null set with an event independent of any prescribed initial segment of coordinates. Kolmogorov's zero-one law applies. Its probability is positive: the Gaussian limit gives a positive limiting probability for the events $X_{h_j}/\sigma_{h_j}>2$, and their upper limit has at least this probability. It follows that the circular mean strictly exceeds the value at the center for arbitrarily small radii, almost surely. The same argument applied to $-X_h$ rules out a local minimum there as well.
+
+\subsection{Consequences for actual sizes}
+
+For finite $U$, the nonnegative continuous phase function
+
+\begin{equation*}
+G_U(\theta)=\max_z\mathcal P(\theta,z)-\max_{u\in U}\mathcal P(\theta,u)
+\end{equation*}
+
+has probability zero of equaling zero, by the preceding result and a finite union. Therefore the measure of the closed set $\{G_U\le t\}$ tends to zero as $t\downarrow0$. By phase equidistribution, for each fixed $t>0$ that measure bounds the upper density of sizes whose phases belong to the closed set. The uniform third-term formula, including boundary ties, turns a deficit at most $\eta_n n^{3/4}$ into $G_U(\theta(n))=o(1)$. Let $t$ decrease to zero to obtain the density-zero assertion. Replacing $D(n)$ by the unrestricted $S(n)$ gives the same conclusion.
+
+More strongly, for fixed $m$ a researcher can choose the best list of at most $m$ centers \emph{after} specifying the range $n\le N$. Even then the fraction of sizes captured with a vanishing normalized tolerance tends to zero. One may also allow centers within $\delta_N$ of the list, with any $\delta_N\to0$. Otherwise choose a counterexample subsequence of lists and pass to one where all $m$ entries converge, repeating entries as needed. Uniform continuity in the center shows that the resulting fixed limiting list captures the same positive fraction within a new vanishing normalized tolerance. The same closed-set argument, after discarding any fixed initial segment of sizes, contradicts this. This uniform statement fixes the number of centers available in an entire range. It allows the successful choice among them to vary with each $n$.
+
+\section{Asymmetric maximizers at a positive density of cardinalities}\label{sec:asymmetric-maximizers}
+
+For a set of integers of positive lower natural density, every configuration of $n$ points in the Euclidean plane spanning the maximum possible number of squares has \textbf{trivial Euclidean symmetry group}. For these sizes every configuration invariant under any nonidentity isometry has fewer squares than an optimum. We first prove a stronger count gap for circular selections whose centers are close to any symmetry axis of the square grid.
+
+Let $W\subset\mathbb R^2/\mathbb Z^2$ comprise all the mirror lines of the lattice. Under the eight signed coordinate permutations the torus reduces to the closed chamber $0\le u_2\le u_1\le1/2$. The three walls of that chamber represent $W$. They are $u_2=0$, $u_1=1/2$, and $u_1=u_2$. The grid mirrors have equations $x_j\in\tfrac12\mathbb Z$ or $x_1\pm x_2\in\mathbb Z$. Every possible center of a nonidentity square-lattice rotation also belongs to $W$, since half-turn centers have both coordinates in $\tfrac12\mathbb Z$ and quarter-turn centers are among these.
+
+Write $R_n=\sqrt{n/\pi}$. We use the uniform third-term expansion for the square count in an $n$-site disk of center $u$, including any selection on its boundary. The center-dependent coefficient of $R_n^{3/2}$ in that expansion is
+
+\begin{equation*}
+P_u(s)=\pi^{-2}\sum_{v\in\mathbb Z^2\setminus\{0\}}
+  |v|^{-5/2}\cos(2\pi v\cdot u)\cos(2\pi s|v|-5\pi/4).
+\end{equation*}
+
+The expansion has a uniform residual $o(R_n^{3/2})$. The point $w=(7/32,3/32)$ and the radius $s_*=72231/50$ satisfy
+
+\begin{equation*}
+P_w(s_*)>\max_{u\in W}P_u(s_*)+1/50.                 \tag{1}
+\end{equation*}
+
+\subsection{Certifying a strict gap on entire mirror lines}
+
+To check (1) directly, use the radial weight
+
+\begin{equation*}
+f_s(u)=\sum_{p\in\mathbb Z^2}(s^2-|p-u|^2)_+,\qquad
+V_s(u)=s^{-3/2}(f_s(u)-\pi s^4/2).
+\end{equation*}
+
+The absolutely convergent Poisson expansion has nonzero Fourier coefficients $s^2J_2(2\pi s|v|)/(\pi |v|^2)$ for $f_s$. This follows by polar integration of the weight; the same first Riesz mean is evaluated by Jayakar and Strichartz. \cite{ref4}
+
+Here is an explicit uniform Bessel error estimate for the conversion to $P$. Put $y(x)=\sqrt{\pi x/2}J_2(x)$ and $\omega=x-5\pi/4$. The Bessel equation gives $y''+y=15y/(4x^2)$. The leading asymptotics of $J_2$ and its derivative give $y-\cos\omega=o(1)$ and $y'+\sin\omega=o(1)$ at infinity. Integrate the differential equation with these boundary data against the sine kernel to obtain
+
+\begin{equation*}
+|y(x)-\cos\omega|\le \frac{15}{4}\int_x^\infty |y(t)|t^{-2}\,dt .
+\end{equation*}
+
+Writing $M_x=\sup_{t\ge x}|y(t)|<\infty$, we obtain $M_x\le1+15M_x/(4x)$. Thus $|y(x)-\cos\omega|\le4/x$ for $x\ge100$. Substitution in the Poisson series and grouping integer vectors by the maximum of their absolute coordinates give, for $2\pi s\ge100$, the following estimate. \cite{ref11}
+
+\begin{equation*}
+\sup_u|V_s(u)-P_u(s)|\le
+\frac{4}{2\pi^3s}\sum_{v\ne0}|v|^{-7/2}
+\le\frac{4}{2\pi^3s}\,8\sum_{j\ge1}j^{-5/2}
+\le\frac{4}{2\pi^3s}\frac{40}{3}.
+\end{equation*}
+
+The finite verification uses the common denominator $q=800$ for $s_*$, $w$, and every sample point at coordinate increments $1/200$ on the three closed chamber walls. For each integer abscissa $x$, an integer square root locates the first and last ordinates with nonnegative weight, and summing their squares gives $q^2 f_{s_*}(u)$ exactly as an integer.
+
+Between two neighboring sample points $a,b$, the value at $u=(1-t)a+tb$ satisfies
+
+\begin{equation*}
+f_s(u)\le(1-t)f_s(a)+t f_s(b)+N_0 t(1-t)|a-b|^2 ,
+\end{equation*}
+
+where $N_0=(2(\lfloor s\rfloor+3)+1)^2$ covers all lattice sites whose weights can be positive anywhere on the walls. Indeed, adding $|u|^2$ to each summand in $f_s$ makes it the maximum of the convex function $|u|^2$ and the affine function $s^2-|p|^2+2p\cdot u$. Its secant bound gives the displayed estimate term by term. Here $|a-b|^2\le2/200^2$. After this uniform interpolation error and both Bessel errors, the three lower bounds on $P_w(s_*)-\sup_u P_u(s_*)$, with $u$ on each wall in the order above, are respectively larger than $0.0336,0.1402,0.0341$. Deducing $1/50$ uses integer and rational arithmetic throughout. \cite{ref12}
+
+\subsection{Transfer to maximizing sets}
+
+The series for $P$ converges absolutely and uniformly in $(u,s)$. Thus (1) persists with a smaller fixed margin when $u$ is in a fixed open neighborhood of all of $W$, when the comparison center is sufficiently close to $w$, and when the phases of a sufficiently large finite truncation lie sufficiently close to their values at $s_*$. The last condition has positive lower density along $s=R_n$. Indeed the phases along these samples equidistribute in the compact subgroup traced by the continuous real parameter $s$. Each character has average one if its total frequency is zero. At a nonzero frequency the comparison of $\sum_{n\le X} e^{i\lambda\sqrt n}$ to its integral has error $O_\lambda(\sqrt X)$, by integration of the absolute derivative. The integral itself is $O_\lambda(\sqrt X)$ by substituting $t=\sqrt x$. Finally, Haar measure in the compact subgroup is positive on the relatively open phase neighborhood.
+
+Choose a fixed generic center sufficiently close to $w$, so that a full $n$-point disk exists for each $n$ by taking nearest sites. The uniform expansion proves that on the indicated positive lower density of sizes, every circular selection centered in the neighborhood of $W$ loses at least $b n^{3/4}$ squares relative to this full disk for some fixed $b>0$.
+
+Now let $A$ attain the unrestricted maximum on such a size. By the previous stability theorem, up to similarity $A$ lies in the grid and differs from a full $n$-point disk $D$ of center $u$ and radius $r\asymp R_n$ in at most $O(r^{2/3})$ sites. The discrepant sites have radial distance $r+O(r^{-1/3})$ and $S(A)-S(D)=O(r^{4/3})$, including for this particular comparison disk by the equal number of additions and deletions and their uniform score estimates. Since $r^{4/3}=o(n^{3/4})$, its center stays outside the fixed neighborhood of $W$. \cite{ref3}
+
+The centroid of $A$ is $u+O(r^{-1/3})$. For the full disk, sum either smooth normalized coordinate $(p_j-u_j)/r$ over its lattice sites. The area integral vanishes by symmetry. The weighted disk discrepancy is $O(r^{2/3})$, uniformly in the center, by the previous preprint's weighted Poisson estimate. This gives a centroid error $O(r^{-1/3})$ after restoring the coordinate scale and dividing by $n$. The edits contribute at most $O(r\cdot r^{2/3}/n)=O(r^{-1/3})$ more. \cite{ref5}
+
+Any Euclidean isometry preserving $A$ fixes its centroid. It is also a grid isometry. Indeed the filled interior contains neighbors of a lattice site in each positive coordinate direction. The orthogonal linear part carries both coordinate unit vectors to differences of grid points of length one, hence is a signed coordinate permutation. The translation part is integral because at least one grid site maps to a grid site. A nonidentity reflection or rotation would force the centroid into $W$. This contradicts the established center separation. A nonzero translation or glide reflection has no fixed point. Thus $A$ has trivial symmetry group, as asserted. This conclusion about the unrestricted optimum permits an asymmetric full disk to realize it. Whether a full disk does so for almost every cardinality is Munn's separate open problem. \cite{ref1}
+
+\section{The square maximum under a symmetry constraint}\label{sec:symmetric-square-maximum}
+
+Let $S_{\rm sym}(n)$ be the largest number of squares spanned by $n$ arbitrary planar points invariant under at least one nonidentity Euclidean isometry. Write $R=\sqrt{n/\pi}$ and $B(n)=((\pi-2)/(4\pi))n^2-n/4$. Use the center profile $P_u(R)$ of the uniform disk expansion on the torus $\mathbb T^2=\mathbb R^2/\mathbb Z^2$. Define the following closed subsets of this torus.
+
+\begin{itemize}
+\item For even $n$, $W_n$ consists of all square-lattice mirror lines: $u_j\in\tfrac12\mathbb Z$ for at least one coordinate, or $u_1\pm u_2\in\mathbb Z$.
+\item For odd $n$, $W_n$ consists of the mirrors that contain lattice sites: $u_j\in\mathbb Z$ for at least one coordinate, or $u_1\pm u_2\in\mathbb Z$.
+\end{itemize}
+
+Then
+
+\begin{equation*}
+S_{\rm sym}(n)=B(n)+R^{3/2}\max_{u\in W_n}P_u(R)+O(R^{4/3}\log(2R)).
+\end{equation*}
+
+In particular there is a positive lower natural density of $n$ at which the true optimum exceeds the best symmetric configuration by at least $b n^{3/4}$ for some absolute $b>0$. This is a count gap for all symmetric planar configurations. It follows by the explicit positive-density gap to all the mirror lines. \hyperref[sec:asymmetric-maximizers]{Mirror certificate and recurrence}
+
+The maximum $S_{\rm rot}(n)$ among configurations with a nonidentity orientation-preserving symmetry has the same formula with $W_n$ replaced by
+
+\begin{equation*}
+U_n=\begin{cases}
+\{(0,0)\},&n\ {\rm odd},\\
+\{(1/2,0),(0,1/2),(1/2,1/2)\},&n\ {\rm even}.
+\end{cases}
+\end{equation*}
+
+These points are taken modulo the lattice. For all sufficiently large $n$, an optimizing configuration of either restricted problem is similar to a subset of the square lattice.
+
+\subsection{The comparison with a closest disk}
+
+We record the quantitative geometric facts used in the proof. In any fixed copy of the unit square lattice, take a closest full $n$-site disk $D$ to an arbitrary $n$-point set $A$, measured by the number $k=|A\setminus D|$ of point replacements. Allow points of $A$ off the lattice. The previous preprint's quadratic stability argument gives the following slightly more precise formulation, with absolute $b_0,C,\eta>0$:
+
+\begin{equation*}
+S(A)\le S(D)-b_0 k^2+C R^{4/3}
+\quad (k\le\eta n,\ n\ \hbox{sufficiently large}).              \tag{1}
+\end{equation*}
+
+Here is why the same argument compares to the particular closest disk. In its contradiction proof the assumed sequence has $k=o(n)$ and $k/R^{2/3}\to\infty$. The proof requires $S(A)-S(D)\ge-o(k^2)$ first for the depth estimate (its equation (3)) and then for the nonnegative lower bound on the limiting quadratic variation (its equation (6)). These are the only uses of near-optimal square counts. With that assumption unchanged, the proof forces the discrepancy to agree up to $o(k)$ with translating the center of $D$, contradicting that $D$ is closest. Equivalently, there exist $M,b_0,\eta>0$ for which $S(A)\le S(D)-b_0k^2$ when $M R^{2/3}\le k\le\eta n$ and $n$ is large. Otherwise one could choose a violating sequence with $M\to\infty$, $\eta,b_0\to0$ and $n\to\infty$. Below this range, the elementary depth estimate itself gives $S(A)-S(D)\le O_M(R^{4/3})$ and absorbs the $b_0 k^2$ term. This works for any minimizing $D$. \cite{ref13}
+
+We will also use its elementary depth estimate. Let $r$ be the radius of $D$, $u$ its center, and $s$ the number of off-lattice additions. For each removed lattice point $p$, set $L(p)=r-|p-u|$ and for each added lattice point put $L(p)=\min(|p-u|-r,r)$. Then $r\asymp R$ and
+
+\begin{equation*}
+S(A)-S(D)\le -s(\pi-2)r^2/2-c_0r\sum_{p}L(p)
+                   +O(kR^{2/3}+k^2),                           \tag{2}
+\end{equation*}
+
+where the sum is over lattice edits. This follows by summing the first-order point scores of the additions and deletions. Each pair of edited sites contributes at most a constant to the upper error, as two sites belong together to at most three squares. A lattice deletion costs at least $(\pi-2)r^2/2+c_0 r L(p)-O(R^{2/3})$. A lattice addition gains at most $(\pi-2)r^2/2-c_0 r L(p)+O(R^{2/3})$. An off-lattice addition completes no square from three lattice sites. These uniform estimates follow from the circular lens calculation in the previous preprint. \cite{ref5}
+
+\subsection{Constructing symmetric sets}
+
+Given $u\in W_n$, choose a mirror line $L$ of the appropriate type containing it. Perturb $u$ by at most $R^{-1/3}$ along $L$ to a center $u'$ at which the only possible tied distances arise from a mirror pair. Indeed for every other distinct pair of sites its perpendicular bisector meets $L$ in at most one point. The uniform half-Hölder estimate changes the profile by $O(R^{-1/6})$. When $L$ has no lattice site, $n$ is even and every distance level has two points. Taking the $n$ nearest sites gives a full reflection-invariant disk. When $L$ contains sites, levels have one or two points. If no level straddles the threshold, again take the full $n$-site disk. Otherwise the full disk stopping just before the tied pair has size $n-1$. Add the closest unoccupied lattice site on $L$ to this disk. This singleton preserves reflection symmetry and its radial distance is within $O(1)$ of the circumference, because the sites on $L$ are spaced by at most $\sqrt2$. Its square score is $2cn+O(R)$, where $c=(\pi-2)/(4\pi)$, by the near-boundary lens estimate. Also $B(n)-B(n-1)=2cn+O(1)$, and changing $\sqrt{(n-1)/\pi}$ to $R$ costs $O(R)$ in the third term by the uniform half-Hölder estimate. The uniform disk expansion now gives the stated lower bound for $S_{\rm sym}(n)$ by maximizing in $u$.
+
+For $S_{\rm rot}$ take $u\in U_n$. At an integral center keep the central site. At a nonintegral half-period center there is no central site. All other points form two-element orbits under the half-turn. Include every complete inner shell and then enough pairs in the next tied shell to attain $n$. The parity in $U_n$ makes this possible. The expansion for arbitrary partial circular selections applies and gives the rotational lower bound.
+
+\subsection{Restricting the center and paying for edits}
+
+In either restricted problem a maximizing set $A$ exists, since counts are integers in a bounded nonempty set. The lower constructions and the bounded profile give $S(A)\ge B(n)-O(R^{3/2})$. The unrestricted maximum is $B(n)+O(R^{3/2})$. The global edit estimate of the preceding preprint therefore locates $A$, after similarity, within $k=O(R^{3/4})$ replacements of a full $n$-point disk $D$ in a square lattice, which we normalize to the unit square lattice. Choose a closest disk in this lattice. Equations (1) and (2) apply. Since $S(D)-S(A)=O(R^{3/2})$ in absolute value and $kR^{2/3}+k^2=O(R^{3/2})$, (2) excludes all off-lattice points for large $n$. \cite{ref3}
+
+Every isometry $g$ preserving $A$ now preserves its lattice. The disk $D$ contains $\gg n$ sites $p$ for which $p,p+(1,0),p+(0,1)$ all lie in its interior. Only $O(k)$ such triples can fail to belong to $A$, so some triple belongs to $A$. Its image has integral vertices and orthonormal unit sides, forcing the linear part of $g$ to be a signed coordinate permutation. Its translation part is integral as well. Both $D$ and $gD$ are within $k$ replacements of $A$, so they differ in at most $4k$ sites and intersect. Their centers are at most $2r$ apart, because their radii are equal. With all their sites consequently within $3r$ of $u$, their centroids differ by $O(k/R)$. A full disk centroid differs from its geometric center by $O(R^{-1/3})$, by applying the weighted disk discrepancy estimate to each normalized linear coordinate $(p_j-u_j)/r$. Therefore
+
+\begin{equation*}
+|u-gu|\ll k/R+R^{-1/3}.                                      \tag{3}
+\end{equation*}
+
+This argument uses only the bounded disks to compare centroids and allows outlying sites in $A$ before (2) is applied.
+
+A nonidentity finite-set symmetry fixes the centroid of the set. It is either a reflection or a rotation of order two or four. The distance from $u$ to its fixed set is at most a constant times $|u-gu|$. For a reflection this puts $u$ within the bound in (3) of a grid mirror; if $n$ is odd, at least one orbit must be a fixed lattice site, so this mirror contains sites. For a rotation, the square of any quarter-turn is a half-turn with the same fixed point $z$, and the center of a grid half-turn satisfies $2z\in\mathbb Z^2$. If $n$ is odd there must be a fixed site for this half-turn and hence $z$ is an integer point. Thus (3) puts $u$ within $O(k/R+R^{-1/3})$ of $W_n$.
+
+For the purely rotational question and even $n$ an integral rotation center is impossible in a restricted optimizer of large size. The integral fixed point $z$ would have to be absent by parity. By (3) it is within $o(r)$ of the disk center and therefore a deleted interior point with $L(z)\gg r$. Its term in (2) would alone force $S(A)-S(D)\le -c_1R^2+O(R^{3/2})$, a contradiction. This proves the sharper restriction of $u$ to a neighborhood of $U_n$ in the rotational case.
+
+Finally the uniform half-Hölder estimate shows
+
+\begin{equation*}
+R^{3/2}P_u(R)\le R^{3/2}\max_{v\in W_n}P_v(R)
+                    +O(R\sqrt{k}+R^{4/3}).
+\end{equation*}
+
+Combine the disk expansion with (1). The possible increase $O(R\sqrt{k})$ is canceled to sufficient accuracy by the edit penalty: for fixed constants the supremum of $C_1R\sqrt{k}-b_0 k^2$ over $k\ge0$ is $O(R^{4/3})$ by substituting $k=R^{2/3}x$. This yields the required upper bound. Replacing $W_n$ by $U_n$ gives the rotational result. The proof also gives $k=O(R^{2/3}\sqrt{\log(2R)})$ for either kind of restricted optimum by comparing this upper inequality to the matching lower construction.
+
+\appendix
+
+\section{A quarter-axis center beats all four half-period centers}\label{sec:four-center-exclusion}
+
+There exist a fixed radius $\epsilon>0$, a fixed constant $b>0$ and a positive lower density of integers $n$ for which every $n$-point circular selection centered within $\epsilon$ of $(0,0)$, $(0,1/2)$, $(1/2,0)$ or $(1/2,1/2)$ modulo the square grid has at least $bn^{3/4}$ fewer squares than a competing full $n$-point disk. The comparison holds for arbitrary choices on the outer boundary of the four classes. The competing disk center can be taken in any prescribed neighborhood of $(1/4,0)$. Thus the quarter-turn symmetric and the half-turn symmetric centers are simultaneously excluded, even after allowing a fixed displacement. Both center and displacement are expressed in grid-spacing units.
+
+Use the uniform third-term expansion with the continuous and uniformly convergent function
+
+\begin{equation*}
+P_u(s)=\pi^{-2}\sum_{v\in\mathbb Z^2\setminus\{0\}} |v|^{-5/2}\cos(2\pi v\cdot u)\cos(2\pi |v|s-5\pi/4).
+\end{equation*}
+
+Put $w=(1/4,0)$. A direct rational interval certificate shows that at $s_*=638/25$ the gaps $P_w-P_u$ for $u=(0,0),(1/2,1/2),(1/2,0)$ exceed $0.0971,0.5455,0.0659$ respectively. Interchanging the two coordinates gives the same value for the remaining half-period center. In particular every gap is greater than $1/24$. These inequalities include the entire infinite tail.
+
+For completeness the certificate sums over the squared lengths $j\le 196^2$ by enumerating all signed permutations of each nonnegative pair in decreasing order. For a vector $(x,y)$ the center characters in the three competitor classes are $1,(-1)^{x+y},(-1)^x$, and the witness character is $1,0,-1,0$ according to $x$ modulo four. For each length the certificate encloses the square and fourth roots by integer square roots at a common binary denominator $2^{55}$. Machin's arctangent formula gives the enclosing bounds for $\pi$. Reducing the phase in turns before conversion to radians puts it in $[-3.15,3.15]$ radians. Interval evaluation of the degree-24 cosine polynomial has additional absolute error at most $3.15^{26}/26!$. All operations use outward rounding. For an individual profile the discarded terms have absolute value at most
+
+\begin{equation*}
+\frac4\pi(1+1/K)^{5/2}(K-1)^{-1/2},\qquad K=196.
+\end{equation*}
+
+Indeed tile the plane by centered unit squares. For a vector $|v|>K$ and a point $x$ in its tile, $|x|\le(1+1/K)|v|$ and $|x|\ge K-1$. Integrating $|x|^{-5/2}$ gives the bound. The code takes twice this error on differences, enlarging $4/\pi$ to $4/3$ and the exponent to $3$. It independently checks the earlier two-center sign witness at $57/5$, giving upper bounds $-0.13066$ and $-0.15380$ for the two quarter-turn-center profiles. \cite{ref14}
+
+The first displayed gaps persist with smaller fixed margins on neighborhoods of the indicated centers because the defining series converges uniformly in $u$ and $s$. For recurrence, fix a common truncation so that its tail for all centers is smaller than one tenth of the margin. In the finite-dimensional torus of the associated radial phases, every sufficiently close return to the point attained at $s_*$ retains the inequalities. For $s=\sqrt{n/\pi}$ these phases equidistribute on the closed subgroup traversed by the real parameter $s$. Indeed each integer character with nonzero combined frequency has average tending to zero, since $\sum_{n\le N}e^{i\lambda\sqrt n}=O_\lambda(\sqrt N)$ for fixed $\lambda\ne0$. The bound follows from comparison to the integral using the integral of the absolute derivative on unit intervals, and from substituting $t=\sqrt x$ in that integral. Constant characters have average one. Haar measure on the subgroup gives every nonempty relative open set positive mass, which proves the positive lower density claim. The uniform error of the third-term expansion is $o(n^{3/4})$. A fixed generic center arbitrarily close to $w$ gives a full disk of each specified cardinality by taking its nearest sites.
+
+The distinction between the center restriction and the unrestricted disk question is essential. Peter Munn's original conjecture permits the disk center to be anywhere. This comparison exhibits full lattice disks beating other disk constructions and leaves exact optimality among all configurations open. \cite{ref1} \enspace \cite{ref15}
+
+\section{An exact pair-count identity for a translated lattice disk}\label{sec:translated-disk-pair-identity}
+
+There is an exact reduction of the translated disk count to a truncated pair count. For any $u\in\mathbb C$ put $A=\mathbb Z[i]\cap B_R(u)$, where $B_R(u)$ is closed, $N=|A|$ and $T=\#\{(p,q)\in A^2:|p-q|\le\sqrt2 R\}$. Let $L=\sqrt2 R$, $D_L=\{d\in\mathbb Z[i]:|d|\le L\}$, $N_L=\#D_L$ and $M_L=\sum_{d\in D_L}|d|^2$. Then
+
+\begin{equation*}
+4S(A)+N=2T-NN_L+M_L .
+\tag{1}
+\end{equation*}
+
+For each nonzero Gaussian integer $d$ with $|d|\le L$, every translate of $d\mathbb Z[i]$ modulo the ordinary lattice has a point in $A$, by covering radius $|d|/\sqrt2$. In each such translate use horizontal step $d$ and vertical step $id$. The nonempty rows of $A$ are consecutive and consist of nested intervals of grid points: all the row intervals come from intervals with the same real center, of increasing lengths on approaching the central row and decreasing lengths thereafter. Their lengths form a unimodal sequence. The number of elementary grid squares between two successive rows of lengths $l_j,l_{j+1}$ is $\min(l_j,l_{j+1})-1$, since these two intervals are nested and nonempty. Summing over rows gives the number of sites minus the number of columns minus the number of rows plus one. This uses $\sum_j\min(l_j,l_{j+1})=\sum_j l_j-\max_j l_j$, and the longest row contains all columns.
+
+Write $C(d)=|A\cap(A-d)|$. Summing row counts across translates gives $N-C(d)$ by counting horizontal edges in each nonempty consecutive row, and similarly the sum of column counts is $N-C(id)$. There are $|d|^2$ nonempty translates, so this direction contributes $C(d)+C(id)-N+|d|^2$ elementary squares. Larger side lengths cannot occur since the circumradius exceeds $R$. Summing over $0<|d|\le L$ counts every square four times, while $\sum_{0<|d|\le L}C(d)=T-N$. This gives (1), including all boundary ties.
+
+\cite{ref16}
+
+\small\begin{thebibliography}{99}\setlength{\itemsep}{.12em}
+
+\bibitem{ref1} \href{https://oeis.org/A051602}{OEIS Foundation. A051602, maximum number of squares determined by planar points.}
+
+\bibitem{ref2} \href{https://oeis.org/A051602/a051602_2.pdf}{S. Kurz, P. Munn and H. van der Sanden. Plane point sets with many squares (2022), \S{}\S{}3 and 5.}
+
+\bibitem{ref3} \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/9246abdb08e3640af3a178fa290202fa76f8030b/geometry/square-disk-stability.md}{\texttt{@taylorbereiter} with OpenAI Codex. The shape and second term of the maximum number of planar squares (2026).}
+
+\bibitem{ref4} \href{https://arxiv.org/abs/1206.1613}{S. Jayakar and R. S. Strichartz. Average number of lattice points in a disk, Lemma 1 and Theorem 2.}
+
+\bibitem{ref5} \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/9246abdb08e3640af3a178fa290202fa76f8030b/geometry/swap-stability-near-disks.md}{\texttt{@taylorbereiter} with OpenAI Codex. Site scores and square-count stability near lattice disks (2026).}
+
+\bibitem{ref6} \href{https://dlmf.nist.gov/20.5.E3}{NIST Digital Library of Mathematical Functions. Jacobi product for the third theta function, Eq. 20.5.3.}
+
+\bibitem{ref7} \href{https://oeis.org/A348469/internal}{S. Kurz and P. Munn. Definition and comments for OEIS A348469.}
+
+\bibitem{ref8} \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/84396c3ca54cb8479e41bd10d69cb5db8b2fd0a9/geometry/circle-counterexample-452.md}{\texttt{@taylorbereiter} with OpenAI Codex. A circular exception at 452 planar points (2026).}
+
+\bibitem{ref9} \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/9246abdb08e3640af3a178fa290202fa76f8030b/geometry/radial-square-identity.md}{\texttt{@taylorbereiter} with OpenAI Codex. An exact square count for a centered lattice disk (2026).}
+
+\bibitem{ref10} \href{https://arxiv.org/abs/1802.00085}{M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer. Explicit bounds for primes in arithmetic progressions.}
+
+\bibitem{ref11} \href{https://dlmf.nist.gov/10.17}{NIST Digital Library of Mathematical Functions. Asymptotic expansions of Bessel functions for large arguments, \S{}10.17.}
+
+\bibitem{ref12} \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.12/geometry/check_reflection_centers.py}{Exact certificate for all mirror centers.}
+
+\bibitem{ref13} \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/9246abdb08e3640af3a178fa290202fa76f8030b/geometry/discrete-quadratic-stability.md}{\texttt{@taylorbereiter} with OpenAI Codex. Quadratic stability for finite square configurations (2026).}
+
+\bibitem{ref14} \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.12/geometry/check_center_exclusion.py}{Integer interval checker.}
+
+\bibitem{ref15} \href{https://oeis.org/A348469}{OEIS Foundation. A348469, maximum for circular lattice configurations.}
+
+\bibitem{ref16} \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/v2026.11.30.12/geometry/check_annular_squares.py}{Independent enumeration on translated disks.}
+
+\end{thebibliography}
+\end{document}
