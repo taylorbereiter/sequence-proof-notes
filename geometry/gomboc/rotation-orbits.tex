@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\R}{\mathbb R}
+\title{Edge complexity and rotational symmetry of mono-monostatic polyhedra}
+\author{Research directed by \texttt{@taylorbereiter}\\
+\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A homogeneous convex polyhedron with precisely one stable and one unstable
+equilibrium and a rotation of order \(n\ge2\) has at least \(5n+1\) vertices,
+\(5n+1\) facets and \(10n\) edges. As the rotation order tends to infinity,
+every such sequence has \(\liminf E/n^2\ge\pi\). After scaling the
+centered circumradius to one, the centered inradius \(b\) satisfies
+\(\limsup n(1-b)\le\pi\). The proof bounds the directions of a path of
+increasing radii and rules out four nonaxial vertex orbits by axial first
+moments, in both the solid and its polar. A short rational-arithmetic
+checker verifies the one-dimensional trigonometric bounds.
+\end{abstract}
+
+\begin{theorem}\label{thm}
+Let \(P\subset\R^3\) be a full-dimensional homogeneous convex polyhedron
+with nondegenerate equilibria, one strictly stable facet and one strictly
+unstable vertex. If its symmetry group contains a rotation of finite order
+\(n\ge2\), then \(V\ge5n+1,\ F\ge5n+1,\ E\ge10n\).
+Along any sequence with \(n\to\infty\), one further has
+\(\liminf E/n^2\ge\pi\).
+\end{theorem}
+Domokos, L\'angi and V\'arkonyi proved existence for every such rotation
+order \cite[Theorem 2]{sym}. Here \(V,F,E\) count vertices, facets and edges.
+All distances and polars use the origin at the volume centroid of \(P\).
+A stable facet contains the perpendicular foot of the origin in its relative
+interior. At a strictly unstable vertex \(v\), the plane through \(v\) normal
+to \(v\) supports the polyhedron only at \(v\).
+
+\section{An antipodal path of increasing radii}
+The centroid lies on the rotation axis. The unique stable foot and unstable
+vertex are fixed by the rotation. They attain the minimum and maximum radial
+distance, respectively, and occupy opposite rays since each ray has one
+boundary point. The vertex is the only axial vertex. Indeed, at the opposite
+endpoint the stable foot lies inside a facet perpendicular to the axis.
+Every remaining vertex has a full orbit of \(n\) vertices.
+
+The inclusion \(-P/3\subset P\) follows by triangulating the facets away
+from any vertex \(a\) and coning the triangles to \(a\). The tetrahedron
+with other vertices \(b,c,d\) has centroid \((a+b+c+d)/4\).
+Thus \(-a/3\) is a convex combination of the triangle centroids.
+This inclusion places the ratio of the centered circumradius to the
+centered inradius at most three, since their directions are opposite.
+Polarity transfers the same inclusion to \(P^\circ\).
+
+For \(K=P\) or \(P^\circ\), orient and uniformly scale coordinates so that
+the unique unstable vertex is \(A=(0,0,1)\) and the stable foot is
+\(B=(0,0,-b)\), with \(b\ge1/3\). These hypotheses are legitimate for the
+polar about the specified origin: a facet inequality \(v\cdot x\le1\)
+of \(P\) gives the polar vertex \(v\); its foot \(v/|v|^2\) satisfies
+every other facet inequality strictly exactly when \(v\) is strictly
+unstable in \(P^\circ\). The reverse correspondence follows by polarity.
+An equilibrium on any lower-dimensional face is nondegenerate precisely
+when the contact lies in the relative interior of the corresponding
+supporting face; the reciprocal contact has this same incidence property.
+Thus the polar has the required axial endpoints. Its volume centroid need
+not be the designated origin.
+
+Start at \(B\), move to any vertex of its facet and then, at each vertex
+\(v\ne A\), move to a vertex \(w\) with \(v\cdot(w-v)\ge0\).
+Such a vertex exists by the definition of a strictly unstable vertex.
+The first step has equality since it lies in the stable plane.
+Each step strictly increases the norm, since
+\(|w|^2\ge |v|^2+|w-v|^2\), so the path ends at \(A\).
+It visits each nonaxial orbit at most once. If \(\theta\) is the central
+angle for a step then \(|v|\le |w|\cos\theta\) and \(0\le\theta<\pi/2\).
+For \(L\) steps the spherical triangle inequality and concavity of
+\(\log\cos\theta\) give
+\[
+ b\le\prod_{j=1}^L\cos\theta_j\le\cos(\pi/L)^L .
+\]
+In particular \(L\ge5\). For \(L\le2\) the angles cannot span \(\pi\).
+For three or four steps, pad with zero angles to reach four and use
+\(\cos(\pi/4)^4=1/4\).
+
+Suppose \(K\) has at most four nonaxial vertex orbits. The path then has
+exactly five steps and visits one representative from each of four orbits.
+Number these representatives \(1,2,3,4\) starting from \(A\), in reverse
+path order. Write \(z_i=\rho_i\cos\phi_i\) for height and
+\(h_i=\rho_i\sin\phi_i\) for horizontal radius, with \(\rho_i\) the
+distance from the origin and \(\phi_i\) the angle from the positive axis.
+The same angle-product bound on the two portions of the path gives
+\begin{equation}\label{range}
+ \frac{1}{3\cos((\pi-\phi_i)/(5-i))^{5-i}}
+ \ \le\ \rho_i\ \le\ \cos(\phi_i/i)^i .
+\end{equation}
+Both cosine arguments are below \(\pi/2\).
+
+\section{Bounds on the four orbit profiles}
+\begin{lemma}\label{profile}
+Let \(D\) be the upper boundary function of the planar convex hull of
+\((1,0),(-b,0)\) and \((z_i,h_i)\), where the first coordinate denotes
+height. Then
+\[
+ b<7/20,\qquad
+ D(z)\le\min(7/10,z+7/10),\qquad D(0),D(1/2)\ge2/5 .
+\]
+Furthermore \(z_1,z_2,z_3>-1/3\).
+\end{lemma}
+\begin{proof}
+The five-step bound gives \(b\le\cos(\pi/5)^5<7/20\).
+The scalar inequalities from \eqref{range}, recorded below, use outward
+rational interval arithmetic as described in Section~\ref{check}.
+All four vertices satisfy \(h_i<7/10,\ h_i-z_i<7/10\). The two axial
+points satisfy the corresponding weak inequalities. This proves both upper
+bounds on the hull. In addition \(z_1,z_2,z_3>-1/3\), and
+\begin{align*}
+ h_1+z_1/5&\ge1/2, & h_1&\ge4(1-z_1)/5,\\
+ 0<z_2&<1/2, & h_2+z_2/5&\ge1/2, & h_2-z_2/5&\ge2/5,\\
+ z_3&<0, & h_3-z_3/5&\ge2/5 .
+\end{align*}
+Join orbit points 2 and 3 above the line \(h=2/5+z/5\) to obtain
+\(D(0)\ge2/5\). If \(z_1\ge1/2\), join 1 and 2 above
+\(h=1/2-z/5\). If \(z_1<1/2\), join 1 to the tip above
+\(h=4(1-z)/5\). Both give \(D(1/2)\ge2/5\).
+\end{proof}
+For \(n=2\), Lemma~\ref{profile} leaves only orbit 4 available on the
+stable plane \(z=-b\le-1/3\). Its two vertices cannot span a facet.
+This rules out four orbits for both \(P\) and \(P^\circ\) in that case.
+
+\section{Two axial moment comparisons}
+Assume \(n\ge3\). Write \(A(z)\) for the area of the horizontal section
+of \(K\) at height \(z\). In each orbit plane the regular \(n\)-gon of
+circumradius \(h_i\) has area \(c_n h_i^2\), where
+\(c_n=n\sin(2\pi/n)/2\ge3\sqrt3/4>2\pi/5\).
+For example, monotonicity follows from the decrease of
+\(\sin x/x\) on \((0,\pi)\). Pairwise Minkowski interpolation of the
+sections and the planar Brunn--Minkowski inequality give concavity of
+\(\sqrt{A(z)}\), hence \(\sqrt{A(z)}\ge\sqrt{c_n}\,D(z)\).
+Every section is contained in the centered disk of radius \(D(z)\), by
+the triangle inequality on convex combinations of the vertices.
+On \(0\le z\le 1/2\), concavity gives \(D(z)\ge2/5\), and on
+\(1/2\le z\le1\) it gives \(D(z)\ge4(1-z)/5\).
+The axial first moment of \(K\) is consequently positive:
+\begin{align*}
+ \frac1\pi\int_0^1 zA(z)\,dz
+ &\ge \frac25\left[\int_0^{1/2}z(2/5)^2\,dz+
+             \int_{1/2}^1z(4/5)^2(1-z)^2\,dz\right]
+ =\frac25\,\frac{11}{300},\\
+ \frac1\pi\int_{-b}^0(-z)A(z)\,dz
+ &\le \int_{-7/20}^0(-z)(7/10+z)^2\,dz
+ =\frac{26411}{1920000}.
+\end{align*}
+Their difference is at least \(583/640000>0\). In particular \(K\)
+cannot be the original homogeneous polyhedron centered at the origin.
+
+The axial moment of \(K^\circ\) has the opposite sign. At height \(w\)
+the inequalities from orbit \(i\) define a regular polygon with
+inradius \((1-wz_i)/h_i\) when the numerator is nonnegative.
+The axial tip inequality is \(w\le1\). On \(0\le w\le1\) all
+numerators are nonnegative. If
+\(t=\min_i(1-wz_i)/h_i\), then \(wz_i+th_i\le1\) at all orbit
+points and also at both axial points. Lemma~\ref{profile} at \(z=1/2\)
+gives \(t\le(5/2)(1-w/2)\). An orbit attaining the minimum yields the
+section area bound \(n\tan(\pi/n)t^2\le 2\pi t^2\).
+Indeed \(\tan x/x\) increases on \((0,\pi/2)\) and \(3\sqrt3<2\pi\).
+The positive moment of \(K^\circ\), divided by \(\pi\), is therefore at most
+\[
+ 2(5/2)^2\int_0^1 w(1-w/2)^2\,dw
+ =2(25/4)(11/48).
+\]
+For the negative moment let \(w=-s\). A centered disk of radius \(d\)
+is feasible if \(d h_i\le1+s z_i\) for every orbit, together with the
+tip inequality. At \(s=0,10/7\) the choice \(d=10/7\) follows from
+\(h_i\le7/10\) and \(h_i-z_i\le7/10\), respectively. At \(s=20/7\)
+one can take \(d=0\), since \(z_i\ge-b>-7/20\). Linear interpolation
+gives feasible disks at every intermediate height. The magnitude of the
+negative moment, divided by \(\pi\), is at least
+\[
+ \int_0^{10/7}s(10/7)^2\,ds+
+ \int_{10/7}^{20/7}s(20/7-s)^2\,ds
+ =(10/7)^4(11/12)>2(25/4)(11/48).
+\]
+This rules out a centroid at the origin in \(K^\circ\). Consequently
+neither \(P\) nor \(P^\circ\) can have four or fewer nonaxial vertex
+orbits. Applying polarity to count facets of \(P\) and then Euler's
+formula \(E=V+F-2\) proves the linear bounds of Theorem~\ref{thm}.
+
+\section{An explicit shape bound and quadratic edge growth}
+Normalize the original homogeneous \(P\) to have outer radius one and
+let \(b\) be its centered inradius, so \(1/3\le b<1\).
+Write \(H(z)\) for the greatest horizontal radius in its section at height
+\(z\), and \(M(z)=\sqrt{z^2+H(z)^2}\). This last function is
+nondecreasing. Indeed, if \(M(s)>M(t)\) at \(s<t\), maximize squared
+distance on \(P\cap\{z\le t\}\). A maximizer \(p\) lies strictly below
+the cutting plane. For each \(x\in P\setminus\{p\}\), a short initial
+segment from \(p\) to \(x\) lies in this half. Expanding the squared
+norm on that segment forces \(p\cdot(x-p)<0\). This produces a strictly
+unstable vertex distinct from the tip at height one.
+
+In particular \(H(z)\ge H(-z)\) for \(0\le z\le b\). For \(n\ge3\),
+the inscribed regular \(n\)-gon through any point attaining \(H(z)\)
+and the circumscribed disk of radius \(H(z)\) give
+\[
+ c_n H(z)^2\le A(z)\le \pi H(z)^2,\qquad
+ \delta_n=1-\frac{c_n}{\pi}=1-\frac{\sin(2\pi/n)}{2\pi/n}.
+\]
+Thus \(A(z)\ge(1-\delta_n)A(-z)\). The centroid identity
+\(\int_{-b}^1 z A(z)\,dz=0\) bounds the remaining positive moment by
+\[
+ \int_b^1 zA(z)\,dz
+ \le\delta_n\int_{-b}^0(-z)A(z)\,dz
+ \le\pi\delta_n(b^2/2-b^4/4),
+\]
+using the outer unit sphere in the final inequality.
+
+The centered sphere of radius \(b\) lies in \(P\). Its horizontal disk
+at height \(b^2\) has radius \(b\sqrt{1-b^2}\). Coning that disk to the
+tip gives \(A(z)\ge\pi b^2(1-z)^2/(1-b^2)\) for \(b\le z\le1\).
+Since \(\int_b^1z(1-z)^2\,dz=(1-b)^3(1+3b)/12\), we obtain
+\begin{equation}\label{thin}
+  g(b):=\frac{(1-b)^2(1+3b)}{3(1+b)(2-b^2)}
+       \le \delta_n .
+\end{equation}
+In particular \(b\to1\) as \(n\to\infty\). The expansion
+\(n^2\delta_n\to 2\pi^2/3\) and \eqref{thin} then yield
+\(\limsup n(1-b)\le\pi\). This conclusion holds for every sequence of
+such polyhedra, with each centered outer radius normalized to one.
+
+If \(k\) denotes the number of off-axis vertex orbits in either \(P\)
+or \(P^\circ\), the normalized ratio of inner to outer radius is the
+same \(b\) for both. Pad the ascent with zero angles up to \(k+1\)
+steps to get \(b\le\cos(\pi/(k+1))^{k+1}\).
+Since \(\log\cos x\le-x^2/2\) for \(0\le x<\pi/2\),
+\[
+  k+1\ge\frac{\pi^2}{2\log(1/b)}.
+\]
+It follows that \(\liminf k/n\ge\pi/2\), for both vertices and facets.
+Euler's formula now gives \(\liminf E/n^2\ge\pi\).
+
+For finite orders the same two inequalities give the following bounds.
+\[
+\begin{array}{c|rrrrrrrr}
+ n&9&10&11&12&13&14&16&20\\ \hline
+ E\ \text{at least}&126&160&220&264&338&392&544&960
+\end{array}
+\]
+For an entry \(2nm\), the checker verifies
+\(g(\cos(\pi/m)^m)>\delta_n\). This excludes \(k+1\le m\), since
+\(g\) decreases on \(0<b<1\): the numerator of its derivative after
+multiplication by \(3(1+b)^2(2-b^2)^2\) is
+\(-2b(1-b)(9+3b-4b^2)\).
+
+\section{Rational verification of the scalar bounds}\label{check}
+The companion file \texttt{four\_ring\_check.py} uses Python's
+standard-library rational arithmetic. Divide \(\phi/\pi\in[0,1]\) into
+1024 equal closed intervals. For endpoints \(s\in[0,1]\), enclose
+\(\cos(\pi s)\) by the Taylor polynomial of order 17 at
+\(x=(355/113)s\), with error bounded by
+\[
+ x^{18}/18!+s(355/113-333/106).
+\]
+This uses \(333/106<\pi<355/113\), the Taylor remainder bound and the
+unit Lipschitz constant of cosine. Round outwards to multiples of
+\(10^{-7}\). On each cell \([l,u]\), bound the upper radius in
+\eqref{range} using \(l\), and the denominator in the lower radius
+using \(1-u\). Discard cells on which the argument restriction cannot
+hold or the radius interval is empty. Bound the cosine and sine of
+\(\phi\) on the remaining cell by monotonicity (split the sine bound
+at \(1/2\)). Multiplication with the radius interval encloses
+\(z_i,h_i\); direct comparisons give every inequality in
+Lemma~\ref{profile}. The numbers of retained cells for \(i=1,2,3,4\)
+are \(135,166,166,135\). The checker may be run with
+\texttt{python four\_ring\_check.py}. The finite-order table uses
+\(\delta_n\le x^2/6-x^4/120+x^6/5040\) at \(x=2(355/113)/n<1\),
+by the alternating sine series and monotonicity of this upper polynomial.
+
+\paragraph{Status.} This AI-assisted preprint awaits external mathematical
+review.
+\begin{thebibliography}{9}
+\bibitem{sym} G. Domokos, Z. L\'angi, P. L. V\'arkonyi,
+A characterization of the symmetry groups of mono-monostatic convex bodies,
+\emph{Monatsh. Math.} \textbf{201} (2023), 703--724.
+\href{https://doi.org/10.1007/s00605-023-01847-w}{doi:10.1007/s00605-023-01847-w}.
+\end{thebibliography}
+\end{document}

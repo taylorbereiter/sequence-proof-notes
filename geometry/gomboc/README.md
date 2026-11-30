@@ -1,6 +1,16 @@
 # Bounds on mono-monostatic polyhedra
 
-The least edge count in the uniform-density prize class satisfies **16 ≤ e ≤ 364**. The lower bound follows from nine required faces, nine required vertices and Euler's formula. The 364-edge solid has 138 faces and 228 corners. Two exact arithmetic programs locate the stable face and unstable corner and exclude all saddle edges at the uniform-density centroid. [Two views](E364.png) · [Exact solid](E364.json) · [All-pairs check](E364-all-pairs.json) · [Second check](E364-general.json) · [Lower-bound paper](face-nine.pdf).
+The verified interval for the least edge count is **16 ≤ e ≤ 300**. The 300-edge solid has 135 faces, 167 vertices, one stable resting face and one unstable vertex. It descends from the construction of Tancredi Schettini Gherardini. Its integer-plane input is 6,733 bytes. [Two views](E300.png) · [Exact data](E300.json) · [All-pairs check](E300-all-pairs.json) · [Second check](E300-general.json) · [Lower-bound paper](face-nine.pdf).
+
+## What sixteen edges would require
+
+Any 16-edge solution would have nine vertices, nine faces, and no geometric symmetry other than the identity. More generally, nine vertices, one strictly unstable vertex and any nonidentity symmetry require at least eighteen edges. The proof tests the parent choices allowed by symmetry and then 9,960 possible labeled graphs. [Paper](nine-vertex-symmetry.pdf) · [Reproducible graph proof](nine-vertex-symmetry.zip).
+
+Exactly three of the 286 rooted trees on nine vertices survive the necessary conditions proved so far. Each requires a particular triangular face, and a second face that connects to it. The certificate package includes the source manuscripts, two papers, and an exact replay of 403,306 matrix tests. [Triangular-face theorem](nine-vertex-triangle.pdf) · [Second face](terminal-link.pdf) · [Full certificate](nine-vertex-two-facets.zip). A separate bound shows each removable leaf of a nine-vertex shadow tree accounts for more than 1/14,577 of the volume. [Proof and certificate](leaf-volume.zip).
+
+## How rotational symmetry limits edge count
+
+A rotation of order n ≥ 2 requires at least 10n edges. A half-turn requires 20 edges, and a 13-fold rotation requires 338. Along any sequence of increasing rotation orders the lower limit of the edge count divided by n² is at least π. [Paper](rotation-orbits.pdf) · [Source](rotation-orbits.tex) · [Rational scalar checker](four_ring_check.py).
 
 ## A quartic for a self-righting solid
 
@@ -33,9 +43,9 @@ Run these commands in this directory with assertions enabled. The two face-bound
 ~~~sh
 python replay_eight_faces.py
 python audit_polar_union.py
-python all_pairs_verify.py E364.json
-python general_verify.py E364.json
-python verify_shadow_pair.py E364.json
+python all_pairs_verify.py E300.json
+python general_verify.py E300.json
+python verify_shadow_pair.py E300.json
 ~~~
 
 The face certificate covers 115 rooted trees with two disjoint files. The input digest for the earlier 149-face construction is `3f167970e7b8ea0851dd0c3e61426f1ccb8c6fa85644650c0cfa0ffd7a96e019`, computed over normal and offset array bytes. The polyhedral example descends from Tancredi Schettini Gherardini's published, MIT-licensed construction. [All-pairs report](F149-all-pairs.json) · [Hull-based report](F149-general.json) · [Source license](LICENSE-source.txt).

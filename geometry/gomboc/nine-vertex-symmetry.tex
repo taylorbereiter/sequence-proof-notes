@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{A symmetry obstruction for nine-vertex polyhedra with one unstable equilibrium}
+\author{Research directed by \texttt{@taylorbereiter}\\\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A homogeneous convex three-polytope with nine vertices, one strictly unstable
+vertex and a nonidentity Euclidean symmetry has at least eighteen edges.
+Consequently a sixteen-edge solution of the homogeneous G\"omb\"ocedron
+problem would have trivial geometric symmetry. The proof uses two independently
+reproducible restrictions on faces and a finite enumeration of possible
+reflections. The existence of an asymmetric sixteen-edge solution is open.
+\end{abstract}
+\begin{theorem}
+Suppose $P$ is a full-dimensional homogeneous convex polytope in $\mathbb R^3$
+with nine vertices and exactly one strictly unstable vertex. If $P$ has
+at most seventeen edges, its Euclidean symmetry group is trivial.
+\end{theorem}
+\section*{Choosing the parents of vertices}
+Place the volume centroid at the origin. An arrow $v\to w$ is a weak shadow
+if $v\cdot(w-v)\ge0$. It strictly increases the radius, since
+$|w|^2\ge|v|^2+|v-w|^2$. At any vertex other than the unique strictly
+unstable vertex there is at least one such arrow to an adjacent vertex.
+Indeed the incident edges generate the tangent cone. Negativity along all
+these edges would give strict negativity along every other vertex direction.
+Choosing one parent for every nonroot therefore gives a rooted spanning
+tree of edges. The use of shadow trees in this problem goes back to
+Boz\'oki, Domokos, Papp and Reg\H{o}s \cite{shadow}.
+
+The companion nine-vertex and second-facet certificates \cite{triangle}
+provide the following inputs. For any weak shadow tree, label the unique
+unstable vertex $0$. Up to relabeling the parents of $1,\ldots,8$ have
+one of three lists. In every such labeling $567$ is a triangular facet.
+Also, for every choice of triangulations of the facets away from vertex
+$2$, some triangle has vertex set in the following set:
+\[
+\begin{array}{c|c|l}
+\text{Type}&\text{Parent list}&\text{Possible secondary triangles}\\\hline
+A&(0,1,2,3,4,5,6,0)&058,068,078,568,578,678\\
+B&(0,1,2,3,4,5,5,0)&058,068,078,568,578,678\\
+C&(0,1,2,3,4,5,4,0)&068,078,568,678
+\end{array}
+\]
+Here $058$ means the set $\{0,5,8\}$. Triangulations in this statement
+use the vertices of the respective facet.
+
+Let $s$ be an involutive isometry. It fixes the root. If $p(i)$ is
+a shadow parent for $i$, so is $s(p(s(i)))$. Every independent selection
+between the two choices at each nonroot must give one of the three rooted
+types. Enumerate all involutions on labels $1,\ldots,8$ and all these
+parent selections. Discard disconnected choices and reject a permutation
+if any resulting rooted type is excluded. Encoding a rooted tree by
+parentheses around the sorted encodings of its child subtrees gives the
+following complete list of nonidentity permutations.
+\[
+\begin{array}{c|l}
+A&(1\ 8)\\ B&(1\ 8),\ (6\ 7),\ (1\ 8)(6\ 7)\\
+C&(1\ 8),\ (5\ 7),\ (1\ 8)(5\ 7)
+\end{array}
+\]
+
+\section*{Testing the possible reflections}
+Every symmetry fixes the origin and the nonzero root. A proper nonidentity
+symmetry is a finite rotation about their axis. There is only one axial
+vertex. Indeed, rotation averages project the polytope onto its axial
+segment. An axial vertex must be a segment endpoint, and no other vertex
+can attain its axial height, since that vertex's rotational average would
+be the axial vertex. It is therefore strictly unstable. All eight
+nonaxial vertices have full rotational orbit, so the order divides eight.
+Some power would be a half-turn swapping four pairs, which the table
+excludes. An orientation-reversing isometry fixing a nonzero vector and
+the origin is a reflection.
+
+If a reflection swaps only one pair, all seven fixed vertices are in
+convex position in the mirror plane. An exposed edge between fixed vertices
+must join consecutive vertices of their convex hull: a supporting plane
+cannot contain an interior chord unless it is the mirror plane, and the
+swapped vertices lie on both sides. Each fixed vertex has at most two
+fixed neighbors. Its degree is at least three, so it is adjacent to both
+exchanged vertices and to at least one fixed neighbor. Hence there are at
+least $14+\lceil 7/2\rceil=18$ edges.
+
+It remains to check the two double transpositions. Insert all selected
+tree edges, their images under the involution and the edges of the
+required triangular facet. On the unused vertex pairs add every possible
+union of reflection orbits yielding $14,15,16$ or $17$ edges. The degree
+bound excludes counts below fourteen. Two quick necessary tests are that
+vertex $8$ has a neighbor on $567$ and that the subgraph induced by the
+five fixed vertices has maximum degree at most two. The first follows by
+clipping the ear at $8$ in each facet containing it, using the secondary
+triangle condition. The second is the supporting-plane argument above.
+
+For each remaining three-connected graph, fix triangle $567$ at
+$(0,0),(1,0),(0,1)$ and solve the six barycenter equations putting each
+remaining vertex at the average of its neighbors. Tutte's theorem
+\cite{tutte} guarantees a crossing-free drawing for any qualifying graph
+with this outer face. The checker works over the rationals. It rejects
+coincident vertices, vertices in unrelated edges and crossings, then reads
+the cyclic orders by signed determinants. For every forced parent choice
+and each of its isomorphisms to a canonical labeled tree, test the two
+facet conditions in the first table. To check the second condition, split
+each cyclic polygon recursively into a triangle and two smaller polygons.
+If every facet away from $2$ has some triangulation avoiding the specified
+triangles, that labeling contradicts the second condition.
+\[
+\begin{array}{c|r|rr|rr|r}
+& &\multicolumn{2}{c|}{\text{Graph completions}}&
+\multicolumn{2}{c|}{\text{After initial and embedding tests}}&\\
+&E&B&C&B&C&\text{Final survivors}\\\hline
+&14&358&156&0&0&0\\&15&848&442&0&0&0\\
+&16&1750&1050&0&4&0\\&17&3200&2156&6&12&0
+\end{array}
+\]
+All 9,960 completions are accounted for. This proves the theorem. \qed
+
+\paragraph{Application to the prize.} At sixteen edges, the known
+nine-vertex and nine-facet lower bounds \cite{counts} and Euler's formula
+force exactly nine of each. Thus any prize-class polyhedron with sixteen
+edges must be asymmetric. At seventeen edges a symmetric example would
+need ten vertices and nine facets. A combinatorially symmetric graph can
+have a geometrically asymmetric realization.
+
+\paragraph{Reproduction.} The companion release includes all inputs.
+Run \texttt{python replay\_all.py} in the terminal-link certificate and
+\texttt{python verify\_symmetry.py} in the symmetry certificate directory
+with Python 3.10 or later and assertions enabled. These preprints await
+external mathematical review.
+\begin{thebibliography}{4}
+\bibitem{shadow} S. Boz\'oki, G. Domokos, D. Papp and K. Reg\H{o}s,
+\href{https://arxiv.org/abs/2401.17906}{arXiv:2401.17906}.
+\bibitem{triangle} Research directed by \texttt{@taylorbereiter} with OpenAI
+Codex, A compulsory triangular face in nine-vertex mono-unstable polyhedra,
+and companion terminal-link certificate, same research release (2026).
+\bibitem{counts} Same project, homogeneous vertex and face lower bounds,
+\href{https://github.com/taylorbereiter/sequence-proof-notes/tree/v2026.11.30.19/geometry/gomboc}{research collection and exact verifiers} (2026).
+\bibitem{tutte} W. T. Tutte, How to draw a graph, Proc. London Math. Soc.
+\textbf{13} (1963), 743--767,
+\href{https://doi.org/10.1112/plms/s3-13.1.743}{doi:10.1112/plms/s3-13.1.743}.
+\end{thebibliography}
+\end{document}

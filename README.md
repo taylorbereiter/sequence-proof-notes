@@ -16,7 +16,7 @@ An explicit smooth solid of uniform density has the same width between parallel 
 
 ## Bounds on the Gömböcedron
 
-The least edge count lies between **16 and 364**. Every qualifying homogeneous polyhedron needs at least nine faces and nine vertices. Our 364-edge example reduces a construction of Tancredi Schettini Gherardini. The two papers and exact arithmetic checkers cover the lower and upper bounds. The exact minimum remains open. [Nine-face proof](geometry/gomboc/face-nine.pdf) · [Vertex bound](geometry/gomboc/bounds.pdf) · [Data and certificates](geometry/gomboc/README.md)
+The verified range is **16 to 300 edges**. We give a 300-edge solid of uniform density with exactly one stable face and one unstable corner, refining Tancredi Schettini Gherardini’s construction. Any 16-edge solution would have to be geometrically asymmetric. An n-fold rotation with n ≥ 2 requires at least 10n edges. The exact minimum remains open. [Geometry papers, exact data and replay programs](geometry/gomboc/README.md)
 
 ## When moving one lattice point improves a square count
 
