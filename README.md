@@ -16,7 +16,7 @@ An explicit smooth solid of uniform density has the same width between parallel 
 
 ## Bounds on the Gömböcedron
 
-The verified range is **16 to 300 edges**. We give a 300-edge solid of uniform density with exactly one stable face and one unstable corner, refining Tancredi Schettini Gherardini’s construction. Any 16-edge solution would have to be geometrically asymmetric. An n-fold rotation with n ≥ 2 requires at least 10n edges. The exact minimum remains open. [Geometry papers, exact data and replay programs](geometry/gomboc/README.md)
+The verified range is **16 to 293 edges**. A 130-face solid of uniform density has exactly one stable face and one unstable corner, refining Tancredi Schettini Gherardini’s construction. At sixteen edges, three complete arrangements of faces and edges have been ruled out by a signed-volume proof. One of the three is the pyramid over an arbitrary convex octagon. A separate proof requires every nine-vertex candidate to be geometrically asymmetric. The prize minimum remains open. [Geometry papers, exact data and replay programs](geometry/gomboc/README.md)
 
 ## When moving one lattice point improves a square count
 

@@ -1,10 +1,12 @@
 # Bounds on mono-monostatic polyhedra
 
-The verified interval for the least edge count is **16 ≤ e ≤ 300**. The 300-edge solid has 135 faces, 167 vertices, one stable resting face and one unstable vertex. It descends from the construction of Tancredi Schettini Gherardini. Its integer-plane input is 6,733 bytes. [Two views](E300.png) · [Exact data](E300.json) · [All-pairs check](E300-all-pairs.json) · [Second check](E300-general.json) · [Lower-bound paper](face-nine.pdf).
+The verified interval for the least edge count is **16 ≤ e ≤ 293**. The 293-edge solid has 130 faces, 165 vertices, one stable resting face and one unstable vertex. It descends from the construction of Tancredi Schettini Gherardini. Its integer-plane input is 8,281 bytes. [Two views](E293.png) · [Exact data](E293.json) · [All-pairs check](E293-all-pairs.json) · [Second check](E293-general.json) · [Lower-bound paper](face-nine.pdf).
 
 ## What sixteen edges would require
 
-Any 16-edge solution would have nine vertices, nine faces, and no geometric symmetry other than the identity. More generally, nine vertices, one strictly unstable vertex and any nonidentity symmetry require at least eighteen edges. The proof tests the parent choices allowed by symmetry and then 9,960 possible labeled graphs. [Paper](nine-vertex-symmetry.pdf) · [Reproducible graph proof](nine-vertex-symmetry.zip).
+Any 16-edge solution would have nine vertices and nine faces. Three of the possible edge patterns, including the pyramid over a convex octagon, force at least two strictly unstable vertices in every uniform-density convex realization. The signed-volume proof covers 111 distinct tree labelings. [Preprint](solid-moment-exclusions.pdf) · [Exact replay and prerequisite proofs](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.1/sixteen-edge-type-exclusions.zip).
+
+Every nine-vertex homogeneous convex polyhedron with one strictly unstable vertex has trivial Euclidean symmetry, regardless of the number of stable faces. [Symmetry proof and exact replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.11.30.20/nine-vertex-trivial-symmetry.zip).
 
 Exactly three of the 286 rooted trees on nine vertices survive the necessary conditions proved so far. Each requires a particular triangular face, and a second face that connects to it. The certificate package includes the source manuscripts, two papers, and an exact replay of 403,306 matrix tests. [Triangular-face theorem](nine-vertex-triangle.pdf) · [Second face](terminal-link.pdf) · [Full certificate](nine-vertex-two-facets.zip). A separate bound shows each removable leaf of a nine-vertex shadow tree accounts for more than 1/14,577 of the volume. [Proof and certificate](leaf-volume.zip).
 
@@ -43,9 +45,9 @@ Run these commands in this directory with assertions enabled. The two face-bound
 ~~~sh
 python replay_eight_faces.py
 python audit_polar_union.py
-python all_pairs_verify.py E300.json
-python general_verify.py E300.json
-python verify_shadow_pair.py E300.json
+python all_pairs_verify.py E293.json
+python general_verify.py E293.json
+python verify_shadow_pair.py E293.json
 ~~~
 
 The face certificate covers 115 rooted trees with two disjoint files. The input digest for the earlier 149-face construction is `3f167970e7b8ea0851dd0c3e61426f1ccb8c6fa85644650c0cfa0ffd7a96e019`, computed over normal and offset array bytes. The polyhedral example descends from Tancredi Schettini Gherardini's published, MIT-licensed construction. [All-pairs report](F149-all-pairs.json) · [Hull-based report](F149-general.json) · [Source license](LICENSE-source.txt).

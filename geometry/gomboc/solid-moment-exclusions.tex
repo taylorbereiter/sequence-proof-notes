@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\raggedbottom
+\title{Three sixteen-edge polyhedral types cannot balance\\on a unique unstable vertex}
+\author{Research directed by Taylor Bereiter (\texttt{@taylorbereiter})\\
+  \small Proof development, computation and preparation with OpenAI Codex}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude three face lattices at the first unresolved edge count for the
+homogeneous polyhedral Gömböc. The proof combines exact signed tetrahedron
+volumes with the Gram matrix of vertex positions about the physical centroid.
+A computer certificate covers every relevant placement of a rooted shadow
+tree on each graph. The types include every pyramid over a convex octagon.
+The conclusion allows any number of stable faces.
+\end{abstract}
+
+\begin{theorem}
+Every full-dimensional homogeneous convex polyhedron with one of the three
+edge patterns below has at least two strictly unstable vertices.
+\end{theorem}
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{solid-moment-graphs.pdf}
+\end{center}
+
+The pictures specify incidences. Angles, lengths and symmetries in a
+picture impose no restriction on a spatial realization. For completeness,
+here are all facet cycles, including the exterior face in each drawing.
+\begin{center}
+\begin{tabular}{c l}
+\toprule
+Pattern & Facets, with vertices given in cyclic order\\
+\midrule
+163 & $056,\ 658,\ 578,\ 768,\ 3106,\ 3421,\ 2501,\ 5247,\ 6743$\\
+166 & $056,\ 658,\ 578,\ 643,\ 3106,\ 3421,\ 2501,\ 5247,\ 7468$\\
+295 & $234,\ 245,\ 406,\ 547,\ 104,\ 431,\ 468,\ 874,\ 60132578$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three types have nine vertices, sixteen edges and nine facets. The
+Gömböcedron prize concerns a homogeneous polyhedron with one stable
+and one unstable equilibrium \cite{prize}. Each type is thereby excluded
+from the prize class. The exact minimum edge count remains open.
+
+\newpage
+\section*{Covering all rooted trees}
+Let $r_i$ denote vertex positions measured from the volume centroid. A
+strictly unstable vertex is a strict maximum of the radial function on its
+incident edges. A farthest vertex always has this property. If there is
+just one, label it 0 and scale the solid so that $\lVert r_0\rVert=1$.
+At each other vertex choose a neighboring parent $p(i)$ such that
+$\ip{r_i}{r_{p(i)}-r_i}\ge0$. Such a neighbor exists because edge rays
+generate the tangent cone. Radius strictly increases along these arrows.
+They form a tree directed to 0 \cite{bdpr}.
+
+We use the prior nine-vertex classification and its two mandatory facet
+conditions \cite{facets}. In the labels of that result the parent lists
+are $01234560,\ 01234550,\ 01234540$ (A, B and C). The triangle $567$
+is a facet. Some facet avoiding vertex 2 must contain an allowed triangle
+in every triangulation. The allowed triples are $058,068,078,568,578,678$
+in A and B, and $068,078,568,678$ in C. One may triangulate the facets
+independently, so existence of an allowed triangle in every complete
+triangulation implies this single-facet condition.
+
+The verifier tries each possible root and extends the parent list using
+unused adjacent vertices. It checks the two facet conditions, enumerating
+polygon triangulations. It identifies identical labeled facet cycles up to
+cyclic order and reversal. The two interchangeable children in B may be
+exchanged. This leaves 34 distinct systems for pattern 163, 69 for pattern
+166 and eight for pattern 295. The check uses no assumption about a symmetry of a geometric solid or
+about a second tree in the polar.
+
+Write $G_{ij}=\ip{r_i}{r_j}$. For a fixed labeled system the tree gives
+$G_{i,p(i)}-G_{ii}\ge0$. If replacing one parent gives a cycle or a tree
+with no labeling meeting the two facet conditions, then $G_{ii}-G_{ij}\ge0$
+for that proposed replacement $j$. The prior classification and mandatory
+facets apply to weak shadow comparisons even between nonneighbors. The
+original tree chosen for enumeration uses only actual edges.
+
+We also use $0\le G_{ii}\le1$, $\lVert r_i\pm r_j\rVert^2\ge0$ and the
+ancestor bound $G_{av}\ge -B_dG_{aa}$ at tree distance $d$, with
+$B_d=\cos^{d+1}(\pi/(d+1))$. Along each step the descendant's radius
+is at most the preceding radius times the cosine of the angle turned.
+If the ancestor-to-descendant angle $\theta$ is obtuse, the $d$ angles
+turned and $\pi-\theta$ sum to at least $\pi$. Concavity of $\log\cos$
+gives the bound. The checker uses the rational upper bounds in the
+companion vertex-depth calculation \cite{depth}.
+
+\section*{Signed volumes and the centroid}
+For an ordered quadruple $T$, let $d_T$ be its signed tetrahedral volume
+divided by the polyhedron's volume. Its absolute value is at most one.
+For a triangle $abc$ on a facet and a vertex $h$ off that facet, the face
+cycles fix the sign of $d_{abch}$ up to a common spatial orientation.
+A quadruple in one facet has zero volume. Define the signed matrix
+$H_T=d_TG$. The matrices $|d_T|G$ are positive semidefinite. Every
+valid homogeneous linear inequality in $G$ holds for these matrices.
+
+\newpage
+All signed matrices are linear combinations of matrices $H_{0ijk}$.
+Indeed $d_{ijkl}=d_{0jkl}-d_{0ikl}+d_{0ijl}-d_{0ijk}$ when the four
+indices are in increasing order and exclude 0. The alternating cofactor
+identity for each ordered five-set $S=(s_0,\ldots,s_4)$ is
+\[
+  \sum_{j=0}^4 (-1)^j H_{S\setminus s_j} e_{s_j}=0.
+\]
+It follows by taking the alternating minors of the $4\times5$ matrix
+with columns $(1,r_{s_j})$, then taking inner products of the resulting
+vector equation with all nine vertices. Here $e_i$ is a coordinate vector.
+
+In a triangulation $\mathcal F$ coned from the root, put $M_T=|d_T|G$.
+The tetrahedra partition the polyhedron and have centroids
+$\tfrac14\sum_{i\in T}r_i$. Consequently
+\[
+  \sum_{T\in\mathcal F} M_T=G,\qquad
+  \sum_{T\in\mathcal F} M_T\sum_{i\in T}e_i=0.
+\]
+The verifier uses the second identity and the $00$ entry of the first,
+which equals one.
+
+\section*{An integer contradiction for each labeled system}
+Collect the distinct coordinates of the signed reference matrices
+$H_{0ijk}$ in a vector $X$. Since $\lVert r_i\rVert\le1$ and
+$|d_T|\le1$, every entry of $X$ has absolute value at most one.
+Write $L(X)=\sum_{T\in\mathcal F}(M_T)_{00}=1$.
+For each labeled system the data give integer coefficients and positive
+definite integer matrices. They form a linear expression $C(X)$ by
+combining the preceding equalities, nonpositive inequalities, and terms
+$-\mathrm{tr}(Y_TM_T)$ with $Y_T$ positive definite. The last terms
+are nonpositive because $M_T$ is positive semidefinite.
+
+Some additional inequalities in the search can have the wrong sign in
+a solid with several stable faces. We can bound the total contribution
+of all such rows using only $0\le |d_T|\le1$. A row
+$(M_T)_{00}-729(M_T)_{ii}$ is at most one.
+For a fan and a specified vertex, let $s$ be the summed volume fraction
+of the tetrahedra containing that vertex. The row $1-(k+1)s$ is at
+most one for every listed $k\ge0$, and $16|d_T|-15$ is at most one.
+Thus $C(X)\le A$, where $A$ is the sum of the nonnegative coefficients
+of all these extra rows. No lower bound on an inradius or a removed
+volume is needed.
+
+Let $a$ be the exact coefficient vector of $D L-C$ for $D=10^{10}$.
+The independent verifier checks the integer matrix pivots and, in every
+case, verifies $A+\sum_j|a_j|<D$. This would give
+\[
+           D=C(X)+a^T X\le A+\sum_j|a_j|<D .
+\]
+This contradiction rules out the labeled system. Exhaustion of all 111
+systems proves the theorem. The replay uses integer arithmetic and
+the Python standard library. Numerical optimization was used to discover
+the certificates. External mathematical review is pending.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{prize} G.~Domokos, F.~Kovács, Zs.~Lángi, K.~Regős and P.~T.~Varga,
+\emph{Balancing polyhedra}. \url{https://real.mtak.hu/114066/}.
+\bibitem{bdpr} S.~Bozóki, G.~Domokos, D.~Papp and K.~Regős,
+\emph{The smallest mono-unstable, homogeneous convex polyhedron has at least 7 vertices}.
+\url{https://arxiv.org/abs/2401.17906}.
+\bibitem{facets} T.~Bereiter and OpenAI Codex, \emph{Two compulsory facets
+in nine-vertex mono-unstable polyhedra}.
+\href{https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.11.30.20/nine-vertex-two-facets.zip}{Paper and full exact replay}.
+\bibitem{depth} T.~Bereiter and OpenAI Codex, \emph{A homogeneous mono-stable convex polyhedron has at least nine faces}, section on vertex depths.
+\href{https://github.com/taylorbereiter/sequence-proof-notes/blob/main/geometry/gomboc/face-nine.tex}{Source manuscript}.
+\end{thebibliography}
+\end{document}
