@@ -22,6 +22,7 @@ python -B primes/check_disjoint_bertrand.py
 python -B primes/check_prime_array_limits.py
 python -B primes/check_bertrand_lower_constant.py
 python -B congruences/check_a362676_binary.py
+python -B congruences/check_a206622_sturm.py --quick
 python -B notes/check_deficient_multiplier.py
 python -B primes/check_factorial_prime_ratios.py
 python -B automata/check_catalog.py
@@ -30,6 +31,8 @@ python -B automata/check_triangular_spectrum.py
 ```
 
 The strip-walk check `python -B notes/check_strip_walks.py` uses SymPy. The full prime-count search `python -B bounds/sun_pi_sieve.py 1000000000` uses NumPy. The perfect-power search `python -B bounds/all_powers.py 50` uses a system GMP shared library. The two bounded checks cover every eligible input through the limits in the commands. [Dependencies and finite claims](bounds/)
+
+For the three larger A206622 certificates as well, run `python -B congruences/check_a206622_sturm.py`. The largest test uses all coefficients through degree 4,829,006.
 
 ## Lean
 
