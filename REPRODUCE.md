@@ -1,5 +1,15 @@
 # Reproducing the checks
 
+## Planar squares and prime digit frequencies
+
+These standard-library scripts check the finite calculations accompanying the proofs.
+
+```sh
+python -B geometry/check_square_measure.py
+python -B primes/check_ten_frequency_constants.py
+python -B notes/check_antihydra_blocks.py
+```
+
 ## Simultaneous prime values, modal transitions and lattice walks
 
 These Python 3 checks use the standard library. They verify the finite examples, modular factors, interval certificates and enumerations. The manuscripts prove the asymptotic statements using the cited analytic theorems.
