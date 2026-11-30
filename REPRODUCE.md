@@ -1,5 +1,22 @@
 # Reproducing the checks
 
+## Computing the exact square maximum for large sizes
+
+The paper gives a deterministic algorithm using the earlier thin-boundary stability proof. Its guarantee of global optimality holds for all sufficiently large sizes. No numerical cutoff is available. The standard-library Python reference uses exact integers and rationals. Its hash tables and interpreter multiplication can have different performance from the deterministic implementation analyzed in the paper.
+
+```sh
+python -B geometry/annulus_dp.py
+python -B geometry/check_strict_disks.py
+python -B geometry/unrestricted_square_search.py --check
+python -B geometry/unrestricted_square_search.py 9 --scales power --points --compare-disk
+python -B geometry/unrestricted_square_search.py 452 --scales power --compare-disk
+python -B geometry/strict_disks.py 452
+```
+
+The first program checks 28,928 boundary subsets across eight windows. The second checks the strict disk sweep. The third includes a 452-point search window in which choosing four of 18 boundary sites yields 18,454 squares. The final command independently calculates the strict disk maximum of 18,453 at that size. Future calls reporting a strict advantage over the disk maximum certify an exception at their input. The 452-point comparison reproduces the earlier exception.
+
+The optional figure program uses matplotlib. [Paper](geometry/polynomial-planar-square-maximum.pdf) · [LaTeX](geometry/polynomial-planar-square-maximum.tex) · [Figure source](geometry/plot_square_annulus.py)
+
 ## The third term and symmetry of the square maximum
 
 The [paper](geometry/centers-of-optimal-square-disks.pdf) contains the analytic proofs. These six Python programs use the standard library. The last two compute rigorous margins for the infinite Fourier series at the four half-period centers and on all square-lattice mirror lines, respectively. The other four independently check finite cases of the identities and constructions used in the paper.
