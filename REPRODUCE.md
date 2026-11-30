@@ -1,5 +1,7 @@
 # Reproducing the checks
 
+Run `python primes/check_balazard_log_concavity.py` for all 77 cutoffs and the finite block used in the all-cutoff proof. Run `lake env lean lean/BalazardLogConcavity.lean` in the pinned Lean environment for the first counterexample. The prime-descendant checks run with `python primes/check_decimal_prime_descendants.py`. The [sieve note](notes/perfect-756839/bounded-sieve.md) gives the Rust command for the full 32-bit factor search and the Python command to check its compressed divisibility certificate.
+
 For A096352, run `python primes/check_dyadic_almost_prime_rows.py`. For A354073 and the A146542 extension, the [catalogue verification](notes/multiperfect-preimages.md) and [ordered preimage enumeration](notes/a146542-perfect-preimages.md) give commands and identify the two original input files. With the pinned Lean and Mathlib versions below, run `lake env lean lean/PerfectPreimage1279.lean` for the explicit perfect-number witness.
 
 Most Python checks use the standard library. From the repository root, run:

@@ -1,5 +1,7 @@
 # Divisor-sum preimages of the 32nd even perfect number
 
+**Updated factor search.** The reduction proved below has now been tested against every prime through $2^{32}-1$. It leaves 18,537 candidates, down from the original 26,688. [New certificate and exact scope](perfect-756839/bounded-sieve.md)
+
 Jaroslav Krizek conjectured that 8128 is the only perfect number, and the only multiply-perfect number, absent from the image of the divisor-sum function $\sigma$. Consider $P=756839$, $M=2^P-1$ and the perfect number $N=2^{P-1}M$. There are no even preimages of $N$. Every odd preimage is described below by a single primality condition. This leaves 26,688 possible exponents after trial-factor sieving. Whether $\sigma(x)=N$ has a solution remains unresolved here. [A354072](https://oeis.org/A354072) · [A354073](https://oeis.org/A354073)
 
 Let $E$ be the set of 31 smaller Mersenne-prime exponents. GIMPS verified that $M$ is the 32nd Mersenne prime in 1997. The exponents in $E$ sum to 704338. T. D. Noe recorded the resulting gap in the attainable subset sums in 2006. The supplied verifier lists all 31 exponents. [GIMPS milestones](https://www.mersenne.org/report_milestones/) · [GIMPS prime list](https://www.mersenne.org/primes/) · [A063883](https://oeis.org/A063883)

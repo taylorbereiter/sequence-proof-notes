@@ -32,3 +32,14 @@ $$
 $$
 
 [Exact enumeration](check_dyadic_almost_prime_rows.py)
+
+## Growth of the limiting values
+
+For the related cumulative sequence A052130, David W. Wilson identified $T(n)$ with the number of products of half-odd-primes $p/2$ whose value is at most $2^n$, including the empty product. In 2020 Robert G. Wilson v recorded a quadratic fit to $\log T(n)$ with negative leading coefficient. The asymptotic growth follows directly from an earlier theorem of Jean-Louis Nicolas. With $C_2=\prod_{p>2}(1-1/(p-1)^2)$, the twin-prime constant, it gives
+
+$$
+ T(n)\sim\frac{\log2}{4C_2}\,n\,2^n,\qquad
+ \log T(n)=n\log2+\log n+\log\!\left(\frac{\log2}{4C_2}\right)+o(1).
+$$
+
+Indeed, each of the products has at most $n\log2/\log(3/2)<3n$ odd factors. Multiplying its odd numerator by enough factors of two to obtain exactly $3n$ factors gives a bijection onto all integers with $3n$ prime factors up to $2^{4n}$. Nicolas's uniform large-rank formula for the count up to $X$ with rank $k$ has main term $(4C_2)^{-1}(X/2^k)\log(X/2^k)$. Its range includes $X=2^{4n}$ and $k=3n$ for all sufficiently large $n$. Substitution proves the assertion. The limiting row value in A092097 equals $T(n+1)-T(n)$ for $n>0$, so it too is asymptotic to $(\log2)/(4C_2)\,n\,2^n$. This identifies the large-$n$ growth behind the observations using Nicolas's 1984 theorem. [A052130 and the original fit](https://oeis.org/A052130) · [Nicolas, *Sur la distribution des nombres entiers ayant une quantité fixée de facteurs premiers*](https://doi.org/10.4064/aa-44-3-191-200) · [Balazard's restatement, equation (7)](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.17.pdf#page=11)
