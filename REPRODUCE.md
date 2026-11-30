@@ -1,5 +1,25 @@
 # Reproducing the checks
 
+## Digit permutations, prime distances and divisor matchings
+
+Run the following commands from the repository root. The second decimal compatibility check requires SymPy. All other Python checks in this group use the standard library.
+
+```sh
+python -B primes/check_permutable_structure.py
+python -B primes/check_base_four_by_orbits.py
+python -B primes/check_compatible_primes.py
+python -B primes/independent_compatible_counts.py
+python -B primes/check_nearest_prime_bound.py
+python -B primes/check_prime_residue_stopping.py
+python -B primes/divisor_kernel.py --last 8
+python -B primes/divisor_kernel.py --distinct --last 8
+python -B primes/odd_shadow.py
+```
+
+The complete base-four classification is a single file with only Mathlib dependencies. Copy `lean/BaseFourClassification.lean` into the pinned project described below and run `lake env lean BaseFourClassification.lean`. The final line reports the axioms of the equivalence for every natural number.
+
+Run `python -B notes/check_a113599_exact.py` and `python -B notes/check_a113599_prefix_dp.py` for the finite part of the A113599 proof. The two checks enumerate the candidates independently. The manuscript proves the formula for the infinite tail.
+
 For Balazard's divisor injections, run `python -B primes/check_injection_thresholds.py` to reproduce the first five exact cutoffs for each of the three ranks. Run `lake env lean lean/BalazardMatching.lean` in the pinned Lean environment to check the multiplicity theorem at every rank. For the decimal prime forests, run `python -B primes/check_decimal_forest_shapes.py`. For the permutable-prime digit bound, `python -B primes/permutable_lengths.py` and `python -B primes/check_permutable_lengths_independent.py` reproduce the prime-divisor certificate using the Python standard library.
 
 Run `python primes/check_balazard_log_concavity.py` for all 77 cutoffs and the finite block used in the all-cutoff proof. Run `lake env lean lean/BalazardLogConcavity.lean` in the pinned Lean environment for the first counterexample. The prime-descendant checks run with `python primes/check_decimal_prime_descendants.py`. The [sieve note](notes/perfect-756839/bounded-sieve.md) gives the Rust command for the full 32-bit factor search and the Python command to check its compressed divisibility certificate.
