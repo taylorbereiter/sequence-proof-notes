@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\cen}{\operatorname{cen}}
+\newcommand{\pol}{^{\circ}}
+\title{Homogeneous mono-monostatic bodies and polyhedra\protect\\ with negative self-polarity}
+\author{Research directed by \texttt{@taylorbereiter}\\ \small AI-assisted research with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+There is a convex three-dimensional polytope whose polar at its homogeneous volume centroid is its negative and whose only equilibria are one stable and one unstable position. We first construct smooth analytic examples by an odd perturbation of a gradient graph. A paired spike and truncation protect the two extrema under a self-polar polyhedral completion. A spherical change of section then puts the volume centroid exactly at the polarity center. The existence argument supplies no competitive bound on the number of edges.
+\end{abstract}
+
+For a convex body containing $0$ in its interior write
+$K\pol=\{y:\langle x,y\rangle\le1\ (x\in K)\}$.
+At reference point $0$, an equilibrium is a boundary point $x$ at which $x$ is an outward supporting normal, or equivalently
+$\langle x,z-x\rangle\le0$ for all $z\in K$.
+For a polytope, the perpendicular foot in the relative interior of a facet is stable, and a vertex strictly inside its own normal cone (viewing its position vector as a direction) is unstable.
+The homogeneous centroid is the ordinary volume centroid.
+General homogeneous mono-monostatic existence in the smooth and polyhedral categories is due to V\'arkonyi--Domokos and L\'angi, respectively \cite{vd,langi}. Here we impose Euclidean negative self-polarity about precisely that centroid.
+
+\begin{theorem}\label{main}
+There exist a convex body in $\R^3$ with real-analytic boundary of positive curvature and a convex three-polytope, each satisfying $\cen K=0$ and $K=-K\pol$. Each has exactly two equilibria, one stable minimum and one unstable maximum. Both kinds of examples can be taken arbitrarily close to the unit ball in Hausdorff distance.
+\end{theorem}
+
+For each example the origin is also its Santal\'o point. Indeed, it is the centroid of $K\pol=-K$, which characterizes the Santal\'o point of $K$ at the origin \cite[Remark 2.4]{iz}.
+
+\section{An analytic seed}
+The companion construction for constant width \cite{cw} supplies an odd real-analytic Morse function $f$ on $\sph^2$ with two critical points and vanishing vector moment. Set $q(z)=(3z-z^3)/2$ and $t(z)=\cos(\pi q(z))$. Define
+\[
+ A(z)+iB(z)=\frac{\sqrt3\,t(z)+i}{\sqrt3\,t(z)-i},
+ \qquad f(x,y,z)=x A(z)+y B(z).
+\]
+The pair $(A,B)$ is even in $z$ and has unit norm. A longitude rotation depending analytically on $z$ makes $f$ the ordinary first coordinate, proving its Morse assertion and oddness. Integration by longitude gives the first two dipole coordinates as the real and imaginary parts of
+$\pi\int_{-1}^1(1-z^2)(A+iB)\,dz$. Set $s=\pi q(z)$. The imaginary part of the new integrand cancels by a half-period shift and the real part is $1-2/(1+3\cos^2s)$, of mean zero. The $z$ component vanishes by longitude integration.
+
+For small parameters $e\in\R$ and $b\in\R^3$, put
+\[
+ G(z)=|z|^2(e f(z/|z|)+\langle b,z/|z|\rangle),\qquad G(0)=0.
+\]
+It is odd, positively two-homogeneous and analytic off the origin. Its gradient $w$ is even, positively one-homogeneous and globally Lipschitz with constant less than one for small parameters. Indeed its derivative is uniformly small on the sphere and homogeneous of degree zero away from zero. The map $z\mapsto x=z+w(z)$ is a global bi-Lipschitz homeomorphism by contraction and is analytically invertible off zero. Define $T(x)=z-w(z)$. Its derivative $(I-Dw)(I+Dw)^{-1}$ is symmetric positive definite with uniform bounds. By homogeneity,
+\[
+ \phi(x)=\tfrac12\langle x,T(x)\rangle,\qquad \nabla\phi(x)=T(x).
+\]
+This identity extends at zero by continuity, and $\phi$ is globally strongly convex. Evenness of $w$ says that $(x,T(x))\mapsto(-T(x),-x)$ preserves its graph. Thus $T^{-1}(x)=-T(-x)$, giving $\phi^*(x)=\phi(-x)$ for the Legendre transform, since both functions vanish at zero and their gradients agree. For
+$K(e,b)=\{x:\phi(x)\le1/2\}$, homogeneity gives $\phi(x)=\tfrac12\gamma_K(x)^2$ in terms of its gauge. Optimizing the Legendre transform first in the radial variable gives $\phi^*(p)=\tfrac12 h_K(p)^2$ in terms of its support function. Consequently $K(e,b)=-K(e,b)\pol$. Its boundary is analytic with positive Gaussian curvature.
+
+On the unit sphere the radial function is
+\[
+ r(u)=(2\phi(u))^{-1/2}
+ =1+2(e f(u)+\langle b,u\rangle)+O((|e|+|b|)^2)
+\]
+with the remainder controlled in $C^2$. This follows by differentiating the analytic inverse map at zero parameters, which gives $T(x)=x-2\nabla G(x)+O((|e|+|b|)^2)$ on a compact annulus. The centroid satisfies
+\[
+ C(e,b)=\frac34\frac{\int u r(u)^4\,d\sigma}{\int r(u)^3\,d\sigma}.
+\]
+The sphere identities give $D_b C(0,0)=2I$ and $\partial_e C(0,0)=0$. The implicit function theorem supplies $b(e)=O(e^2)$ with $C(e,b(e))=0$. For small $e>0$, $(r-1)/(2e)$ is $C^2$-close to $f$, so it has exactly the same two Morse extrema. This proves the smooth part.
+
+\section{Making the polar pair robust}
+For any $K=-K\pol$, equilibria at zero occur in pairs under the fixed-point-free involution
+\begin{equation}\label{pair}x\longmapsto x^\sharp=-x/|x|^2.\end{equation}
+Indeed, the supporting inequality at $x$ is equivalent to $x^\sharp\in K$, and the defining polar inequality gives the supporting inequality at $x^\sharp$. At a strict apical maximum the partner is the foot in the relative interior of its dual facet.
+
+Consider one smooth seed with its two nondegenerate extrema. Its maximum is $p=Ru$ with $|u|=1$ and its minimum is $q=-u/R$. For small $\delta>0$ set
+\[
+ P=(R+\delta)u,\qquad H=\{x:\langle P,x\rangle\ge-1\},
+ \qquad L=\conv((K\cap H)\cup\{P\}).
+\]
+This modification uses Jensen's add-and-cut construction \cite[Theorem 7.4]{jensen}. We check the necessary commutation $L=\conv(K\cup\{P\})\cap H$. The only segments requiring verification are $[P,y]$ with $y\in K\setminus H$. Such $y$ converge uniformly to $q$ as $\delta\to0$, by strict convexity and the unique support point in direction $-u$. Their intersections with $u^\perp$ converge uniformly to $0\in\operatorname{int}K$. Thus $[P,y]\cap\partial H\in K\cap H$, by convexity between that middle intersection and $y$. This proves the claim. Negative polarity exchanges these two descriptions of $L$, so $L=-L\pol$.
+
+In $\langle x,u\rangle\ge0$ the body agrees locally with the added hull. The points on its old smooth surface inherit only possible old equilibria, and $p$ is now interior. The cone from $P$ has generators to the tangency points $w$ of $K$. All such points converge uniformly to $p$. In graph coordinates at $p$,
+\[
+ w=(s,g(s)),\qquad g(s)=R-\tfrac12\langle Bs,s\rangle+O(|s|^3).
+\]
+The strict nondegenerate radial maximum says $RB-I$ is positive definite. Tangency gives $R+\delta=g(s)-\nabla g(s)\cdot s$, whence $\delta=\frac12\langle Bs,s\rangle+O(|s|^3)$. It follows that
+$w\cdot(P-w)=\langle(RB-I)s,s\rangle+O(|s|^3)>0$.
+For $y=w+t(P-w)$, $0\le t<1$, also $y\cdot(P-y)>0$, excluding any equilibrium on these generators. The apex is a strict radial maximum. Formula \eqref{pair} accounts for the opposite half: the only remaining equilibrium is $P^\sharp$, in the relative interior of $L\cap\partial H$.
+
+We may arrange $\cen L=0$. Fix $e>0$ small and vary $b$ in a closed ball around $b(e)$ such that all original radial maxima and minima are nondegenerate and unique, and $b\mapsto C(e,b)$ is a local diffeomorphism. All preceding operations depend continuously on $b$. The maximum $p(b)$ is smooth by its nondegeneracy. The cap assertions hold uniformly on a sufficiently small closed parameter ball, by their strict local estimates and compactness. Uniformly on that ball $L(b,\delta)\to K(e,b)$ in Hausdorff distance and hence in centroid. On the boundary of the parameter ball the original centroid map avoids zero and has degree $\pm1$. For sufficiently small fixed $\delta$, the modified centroid map has the same degree. Fix a zero, giving a centered $L$ with the robust polar pair just constructed.
+
+\section{Polyhedral completion and exact centering}
+Choose three points $q_1,q_2,q_3$ in the dual planar face $L\cap\partial H$ so that $P^\sharp$ is strictly inside their triangle, which is possible since the perpendicular foot lies in the relative interior. Take inscribed polytopes $D_j\subset L$ converging to $L$ and containing $P,q_1,q_2,q_3$ and a fixed neighborhood of zero. Because $L=-L\pol$, one has $D_j\subset-D_j\pol$. Jensen's polyhedral sandwich theorem \cite[Corollary 7.3]{jensen} gives polytopes
+\[
+ D_j\subset E_j=-E_j\pol\subset-D_j\pol .
+\]
+Jensen's construction proceeds through successive orthants \cite[Theorem 7.2 and Corollary 7.3]{jensen}. See also \cite[Proposition 4.13]{gl}. Thus $E_j\to L$. Each $E_j$ contains $P$ and is supported there by $\langle x,q_i\rangle=-1$ for $i=1,2,3$. The positive cone of the three outward normals $-q_i$ contains the vector $P$ in its interior. In particular $P$ is a vertex with a quantitative normal-cone margin uniform in $j$.
+
+For completeness we explain the centering adjustment. Lift $E_j$ to the Euclidean self-dual cone $C_j=\operatorname{cone}(\{1\}\times E_j)\subset\R^4$ using the dual convention of nonnegative inner products. For a unit vector $a\in\operatorname{int} C_j$, the section $C_j\cap\{\langle a,x\rangle=1\}$ translated by $-a$ into $a^\perp$ is again negatively self-polar. Indeed two section points $a+x,a+y$ have inner product $1+x\cdot y$, and the section generates the cone. Define
+\[
+ F_C(a)=\int_C \exp(-\langle a,x\rangle)\,dx.
+\]
+This is smooth on the interior of $C^*$, and is positively homogeneous of degree $-4$. On the unit sphere its Hessian on tangent vectors is the Euclidean Hessian plus $4F_C I$ and hence positive definite. Also $\nabla F_C(a)$ is parallel to the negative of the centroid of $C\cap\{a\cdot x=1\}$, by scaling the parallel sections of the cone \cite[Lemma 4.4]{iz}. A spherical critical point therefore makes this centroid equal to $a$.
+
+Let $a_0=(1,0,0,0)$ and $C=\operatorname{cone}(\{1\}\times L)$. Since $L$ is centered, $a_0$ is a strict nondegenerate local minimum of $F_C$ on the sphere. In this chart
+\[
+ F_{C_j}(a)=6\int_{E_j}(a_0'+a'\cdot x)^{-4}\,dx,
+ \qquad a=(a_0',a').
+\]
+This formula and its first two derivatives converge uniformly near $(1,0,0,0)$ to those for $C$, since all bodies are uniformly bounded, their indicators converge almost everywhere, and the denominator stays bounded away from zero. Thus spherical minimizers $a_j\to a_0$ exist in the interiors of the cones: minimize on a small closed spherical ball where the limiting function has a strict interior minimum and use the positive Hessian. Choose rotations tending to the identity that identify $a_j$ with $a_0$. In the resulting section coordinates, the centered polytopes $B_j=-B_j\pol$ converge to $L$. The images $P_j,q_{ij}$ of $P,q_i$ converge to the original points. Their incidence is preserved: the original lifted rays $(1,P)$ and $(1,q_i)$ are orthogonal. Thus $-q_{ij}$ are supporting normals at $P_j$, and cone positivity persists uniformly.
+
+If $x_j$ are equilibria of $B_j$ converging to $x$, then $x$ is an equilibrium of $L$, by passing to the limit in the supporting inequalities. The origin stays uniformly interior. Hence all equilibria of $B_j$ eventually lie in arbitrarily small neighborhoods of $P$ and $P^\sharp$. The uniform cone margin gives $\eta>0$ such that $P_j+\eta v$ belongs to the normal cone at $P_j$ for every unit $v$. Applying the supporting inequality with $v=(y-P_j)/|y-P_j|$ gives
+\[
+ P_j\cdot(P_j-y)\ge\eta|P_j-y|\qquad(y\in B_j).
+\]
+If $0<|y-P_j|<\eta$, then $y\cdot(P_j-y)>0$ and $y$ is not an equilibrium. This leaves only $P_j$ near $P$. Every equilibrium near $P^\sharp$ is paired with one near $P$ by \eqref{pair}, leaving precisely $P_j^\sharp$. It belongs to the relative interior of its dual facet, since the triangle spanned by $q_{1j},q_{2j},q_{3j}$ still surrounds it strictly. This proves the polyhedral assertion of Theorem~\ref{main}. By first taking $e$, then $\delta$, and then the polyhedral approximation error small, the examples approach the unit ball.
+
+\section{Certificates on the vertex graph}
+For a negatively self-polar polytope with vertex set $V$, its facets are exactly
+$F_v=\{x\in K:v\cdot x=-1\}$ for $v\in V$. Hence $|V|$ equals the number of facets, and the number of edges is $2|V|-2$ by Euler's formula. A vertex is never incident to its paired facet. The foot of the perpendicular to the plane of $F_v$ is $v^\sharp$.
+
+For any $v\in V$, the conditions that $v$ is an equilibrium and that $v^\sharp\in F_v$ are equivalent to $v\cdot w\le |v|^2$ for all $w\in V$. When $v$ is not an equilibrium one can choose a witnessing vertex $w$ adjacent to $v$. Indeed, the incident edge vectors generate the tangent cone at $v$, so one has $v\cdot(w-v)>0$. Since this implies $|w|>|v|$, choosing one such neighbor for each vertex other than a unique unstable vertex $p$ gives a spanning tree directed toward $p$, whenever $p$ is the only vertex equilibrium. Each edge of this tree simultaneously certifies that its tail is not an equilibrium and that the paired facet misses its perpendicular foot. The strict inequalities $p\cdot(w-p)<0$ for all neighbors $w$ certify the remaining vertex and facet as a strict unstable and a strict stable equilibrium. The construction above also excludes degenerate equilibria of other types.
+
+The polyhedral existence statement can be realized with real algebraic vertex coordinates. For a fixed polyhedral type, convex hull membership is expressed by barycentric coordinates, and the polar is expressed by the finitely many vertex inequalities. Equilibrium is expressed by the supporting inequality against every vertex. Fix an oriented triangulation of the facets and join each triangle to the origin. Vanishing of the volume centroid is expressed by the three polynomial equations
+\[
+ \sum_{(i,j,k)} \det(v_i,v_j,v_k)(v_i+v_j+v_k)=0 .
+\]
+Orient the triangles outward so their determinants are positive. These descriptions, the facet incidences, the existence of an interior ball, and the requirement of exactly the stated two strict equilibria are first-order conditions over the rationals. The transfer principle for real closed fields supplies algebraic coordinates when there are real solutions. Neither this observation nor the polyhedral sandwich argument specifies a competitive edge count.
+
+\begin{thebibliography}{9}
+\bibitem{vd} P. L. V\'arkonyi and G. Domokos, Mono-monostatic bodies: the answer to Arnold's question, \emph{Math. Intelligencer} \textbf{28} (2006), 34--38.
+\bibitem{cw} Research directed by \texttt{@taylorbereiter} with OpenAI Codex, \emph{Homogeneous bodies of constant width with two equilibria}, public preprint, 2026, \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/85b8100e3bdfaeb0d85b1138fc630a287e694c66/geometry/gomboc/constant-width.pdf}{archived manuscript}.
+\bibitem{langi} Z. L\'angi, A solution to some problems of Conway and Guy on monostable polyhedra, \emph{Bull. London Math. Soc.} \textbf{54} (2022), 501--516.
+\bibitem{jensen} A. Jensen, Self-polar polytopes, \emph{Contemp. Math.} \textbf{764} (2021), 101--124, \href{https://arxiv.org/abs/1902.00784}{arXiv:1902.00784}.
+\bibitem{gl} J. Gouveia and B. F. Louren\c{c}o, Self-dual polyhedral cones and their slack matrices, \emph{SIAM J. Matrix Anal. Appl.} \textbf{44} (2023), \href{https://doi.org/10.1137/22M1519869}{doi:10.1137/22M1519869}.
+\bibitem{iz} I. Izmestiev, Matching centroids by a projective transformation, \emph{Geom. Dedicata} \textbf{217} (2023), article 53, \href{https://doi.org/10.1007/s10711-023-00789-9}{doi:10.1007/s10711-023-00789-9}.
+\end{thebibliography}
+\end{document}

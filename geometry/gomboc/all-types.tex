@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A mono-monostatic weighting for every\\ non-tetrahedral polyhedral type}
+\author{Research directed by \texttt{@taylorbereiter}\\
+\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every combinatorial type of convex three-polytope other than the tetrahedron has a realization with an interior center of mass giving exactly one stable and one unstable equilibrium. This proves the conjecture following Theorem~15 of Alm\'adi, Dawson, Domokos and Reg\H{o}s. We construct the realizations by Tutte's wheel theorem. A prescribed diagonal of a face can be opened through arbitrarily small perturbations using the vertex--face ordering in a proof of Steinitz's theorem. After a generic choice of the weight center, this preserves the counts of stable and unstable equilibria. Polarity gives the dual operation. All coordinates and weights may be chosen rational.
+\end{abstract}
+
+Alm\'adi, Dawson, Domokos and Reg\H{o}s \cite[Theorems 9 and 15]{addr} showed that the tetrahedron admits no mono-monostatic weighting, while each other legal three-dimensional face vector occurs for some weighted mono-monostatic polyhedron. They conjectured the corresponding assertion for every combinatorial type. Here the body may carry nonuniform mass, so the center of mass is a prescribed interior point.
+
+\begin{theorem}\label{main}
+Every combinatorial type of convex three-polytope other than the tetrahedron has a realization $P$ and a point $o$ in its interior with exactly two equilibria relative to $o$: a strict stable equilibrium on a facet and a strict unstable equilibrium at a vertex. The vertices and $o$ can all be rational.
+\end{theorem}
+
+\section{Equilibria and a geometric edge insertion}
+Take $o$ as origin. A point $x$ of the boundary of $P$ is an equilibrium if $x\cdot(z-x)\leq0$ for all $z\in P$. A facet has a strict stable equilibrium if the foot from $0$ to its plane lies in its relative interior. A vertex $v$ has a strict unstable equilibrium if $v\cdot(w-v)<0$ at every other vertex $w$. For an interior point in general position the remaining equilibria are saddles on edges, and $S+U-H=2$, where $S,U,H$ are the numbers of stable, unstable and saddle equilibria \cite{addr}. For a fixed polytope, nongeneric centers lie in finitely many planes: avoid a facet foot on a boundary line, a vertex normal on the boundary of its normal cone, and the analogous endpoint equalities on edges. A small generic change of center preserves strict stable and unstable counts when all the deciding tests are strict. Any interior point can be realized as the mass centroid, for instance by positive masses on all the vertices.
+
+\begin{lemma}\label{opening}
+Let $F$ be a facet of a convex three-polytope $P$, and let $a,b$ be two nonconsecutive vertices of $F$. There are convex polytopes approaching $P$ that realize the combinatorial subdivision of $F$ along the diagonal $ab$. Corresponding vertices and planes of unsplit facets converge to their originals. The two new facets converge to the two closed subpolygons into which $ab$ divides $F$.
+\end{lemma}
+
+\begin{proof}
+The graph $G$ after insertion of $ab$ is planar and 3-connected. Its vertex--facet incidence system has an ordering starting with $a,b$ and the two new facets $F_1,F_2$ such that each later element is incident with at most three earlier elements \cite[Lemma 2.3]{gr}. This is the ordering used in the Steinitz construction for adding back a deleted edge. We spell out its local realization at the specified $P$.
+
+Choose coordinates with $0\in\operatorname{int}P$. Represent a vertex by its vector $v$ and a facet plane by $n\cdot x=1$, with the body on the side $n\cdot x\le1$. At the limit assign every variable its value in $P$, with both new facets assigned the old normal $n$. Keep $a,b$ in place. Choose a nonzero $d$ perpendicular to both vectors $a,b$. In the old facet plane, $d\cdot x=0$ is precisely the line $ab$. Label the children so their remaining old vertices have $d\cdot x>0$ on the first side and $d\cdot x<0$ on the second. Start the two facet variables at $n_1=n+\epsilon d$ and $n_2=n-\epsilon d$ for $\epsilon>0$.
+
+Process the other variables in order. A new vertex vector $z$ must satisfy $n_i\cdot z=1$ for the preceding incident facets, and a new facet vector $z$ must satisfy $v_i\cdot z=1$ for the preceding incident vertices. In either case the at most three row vectors of the linear system $Mz=\mathbf1$ are independent at the limit. Three distinct vertices of an old facet are noncollinear, hence independent as vectors in a plane avoiding $0$. Dually, any three distinct normals at an old vertex are vertices of a single facet of the polar and are independent for the same reason. These arguments also give independence for one or two rows. No later vertex is incident to both children, since only $a,b$ are shared. Thus duplicated limiting planes never enter a later system together.
+
+Full row rank persists for small $\epsilon$. Choose $z$ to be the orthogonal projection of its original value $z_0$ onto the solution space, namely
+\[
+ z=z_0+M^{\mathsf T}(MM^{\mathsf T})^{-1}(\mathbf1-Mz_0)
+\]
+for a nonempty row set, and $z=z_0$ otherwise. Inductively every variable converges to its assigned limit and all required incidences hold.
+
+Every old strict nonincidence remains strict. If a vertex $z$ lies on $F_1$ but not $F_2$, then $d\cdot z>0$ for small $\epsilon$ and $n_2\cdot z=1-2\epsilon d\cdot z<1$. The other side is identical with signs reversed. Thus each assigned facet supports the convex hull of the assigned vertices and contains exactly its assigned polygon. The polygonal cycles persist because each limit polygon is strictly convex in its plane. Every prescribed edge is shared by its prescribed two facets. These facets exhaust the boundary: a convex polytope has connected facet adjacency graph, and no edge of any of the prescribed facets can lead to an additional facet. This also proves the asserted convergence. For rational inputs, choose $d$ proportional to $a\times b$ and choose rational $\epsilon$. All the formulas are rational.
+\end{proof}
+
+\begin{lemma}\label{counts}
+The property of admitting a realization and a generic interior point with specified strict counts $(S,U)$ is preserved when an edge is added across a face or when the dual operation of properly splitting a vertex is performed. Rational inputs may be retained.
+\end{lemma}
+
+\begin{proof}
+In the face case choose the center $o$ in its open chamber so that the perpendicular foot on the split face plane also avoids the line of the new diagonal. This excludes just one further plane of centers. Apply Lemma~\ref{opening}. In fact the counts persist for \emph{every sequence} of centers $o_\epsilon\to o$. The set of vertices has the same labels as before. The strict inequalities at each unstable vertex persist, and each remaining vertex retains some strict witness $w$ satisfying $(v-o)\cdot(w-v)>0$. Every unchanged facet retains a perpendicular foot strictly inside its polygon or outside its closed polygon. For the split facet, if the old foot was outside the closed facet, both new feet remain outside their polygons. If it was inside, its location off the chord puts it strictly inside one limit child and strictly outside the other. The feet for $o_\epsilon$ converge to the old foot, so the strict tests persist. This argument uses only convergence of the labeled vertices, supporting planes, and the two closed child polygons as in Lemma~\ref{opening}. Choose a generic final center, rational if desired.
+
+For the other move put the original center at zero and take the polar $P^\circ=\{y:y\cdot x\le1,\ x\in P\}$. Strict stable facets become strict unstable vertices and conversely. Indeed, for a facet with normalized normal $n$, its foot $n/|n|^2$ lies strictly inside that facet just when $n\cdot m<|n|^2$ for all other facet normals $m$, precisely the strict vertex test at $n$ in the polar. The reverse statement follows by applying polarity again. A proper vertex split in the primal plane graph is addition of a diagonal in the dual. Apply the face case to the polar with its center allowed to move in the open chamber, translate the new center to zero and polarize back. The counts are exchanged twice. The translated polar and its polar have rational vertices if the inputs and choices are rational.
+\end{proof}
+
+\begin{corollary}\label{hom}
+If a combinatorial type admits a homogeneous realization with generic centroid and equilibrium counts $(S,U)$, then so does every type obtained from it by diagonal face subdivisions and proper vertex splits.
+\end{corollary}
+
+\begin{proof}
+Place the volume centroid at zero. A linear transformation $T$ close to the identity keeps it at zero and preserves all strict deciding tests. One can choose the transformation so the limiting foot misses a prescribed diagonal. Indeed, writing $n\cdot x=1$ for the facet plane, the preimage of the perpendicular foot in the metric transformed by $T$ is
+\[
+ \frac{Q^{-1}n}{n\cdot Q^{-1}n},\qquad Q=T^{\mathsf T}T .
+\]
+As $Q$ varies near the identity this point covers a neighborhood of the original foot in the facet plane: for any sufficiently small prescribed displacement $h$ perpendicular to $n$, a small symmetric perturbation of the identity can send $n$ to $n+h$. For a face split the homogeneous centroids of the new polytopes converge to zero by convergence of volume and first moment. Apply the preceding proof with those exact centroids as $o_\epsilon$.
+
+For a proper vertex split, first make this generic choice in the polar, on which the available linear transformations are $T^{-\mathsf T}$. Let $D_\epsilon$ be the split polars from Lemma~\ref{opening}, and set $P_\epsilon=D_\epsilon^\circ$. They converge to the original primal body, so $c_\epsilon=\operatorname{cen}(P_\epsilon)$ converges to zero. The polar of $P_\epsilon-c_\epsilon$ is the projective image of $D_\epsilon$ under
+\[
+ r\longmapsto \frac{r}{1-r\cdot c_\epsilon}.
+\]
+This follows by transforming each inequality $r\cdot x\le1$. The denominator is uniformly positive, the maps tend uniformly to the identity on a neighborhood of all these bounded bodies, and they preserve all incidences and map each face polygon to its corresponding face polygon. Consequently the labeled facet planes, old vertices, and both children of the split converge exactly as in Lemma~\ref{opening}. Apply the strict comparisons in Lemma~\ref{counts} to these images at zero and polarize back. This gives the original strict counts at the actual centroids.
+
+If needed, finish with an arbitrarily small invertible linear transformation to make a homogeneous centroid generic while preserving the strict tests. For each vertex--edge endpoint equality the excluded metrics satisfy $v^{\mathsf T}Q(w-v)=0$, a proper linear condition on symmetric $Q$. For a facet foot on an edge line the preceding foot formula gives a proper condition as well. There are finitely many such exclusions. The procedure iterates.
+\end{proof}
+
+\section{Wheels and the induction}
+Write $W_m$ for the graph of the pyramid over an $m$-gon. Figure~7 of \cite{addr} gives a weighted example for $W_4$. Its base vertices in cyclic order are $A,B,D,C$ and its apex is $E$, with coordinates
+\[
+\begin{array}{c|rrrrrr}
+ & A &B &C &D &E &o\\ \hline
+x&0&10000&10000&11216&11216&10790\\
+y&0&0&2890&1008&968&643\\
+z&0&0&0&0&280&84
+\end{array}
+\]
+The facet $BDE$ and vertex $A$ give the two strict equilibria. For instance, the maxima of $(v-o)\cdot(w-v)$ over the other vertices, listed in order $A,B,C,D,E$, are
+\[
+ -107900000,\quad 7900000,\quad 1406170,\quad 168914,\quad 51754.
+\]
+The stated facet can also be checked by its perpendicular foot. The center can be made generic by a small perturbation.
+
+Given such a pyramid over an $m$-gon, choose a point $t$ strictly inside one base edge $bc$. Choose $t$ so that $(t-o)\cdot(c-b)\ne0$ and, if the side triangle over $bc$ is stable, its perpendicular foot is off the segment from the apex to $t$. Only finitely many positions are excluded. In the base plane add a point just across $bc$ near $t$, strictly on the old inner side of every other edge line. The resulting base is an $(m+1)$-gon, with every old vertex retained. The new vertex is blocked by $b$ or $c$ by the first strict inequality at $t$. Every old nonunstable vertex retains its old witness. At the old unstable vertex the additional test against $t$ is strict, since $t$ is a distinct convex combination of two other points or lies strictly between that vertex and a different point. The base and all old side facets except the one over $bc$ retain their counts. The two replacement side triangles converge to the two triangles separated by the segment from the apex to $t$ and inherit the old side count as in Lemma~\ref{counts}. This proves the assertion for $W_m$ for every $m\ge4$. All choices may be rational.
+
+Tutte's wheel theorem \cite{tutte}, in the planar form in \cite[Lemma 2.4]{gr}, constructs every simple 3-connected planar graph from a wheel by adding edges between nonadjacent vertices or properly splitting vertices. Each step may be taken planar, since its reverse is an edge deletion or contraction in the final planar graph. The embeddings are unique up to reflection. Thus an edge addition is a diagonal of a face, and the dual of a proper vertex split is a diagonal addition. The tetrahedral wheel $W_3$ has neither a missing edge nor a vertex of degree at least four to split. A sequence producing a non-tetrahedral graph therefore starts at some $W_m$ with $m\ge4$. Apply Lemma~\ref{counts} at each step starting with the weighted pyramid. The final generic center satisfies $H=S+U-2=0$. This proves Theorem~\ref{main}. With rational vertices and center, positive rational masses may be assigned at the vertices: the linear barycentric equations are rational and their strictly positive solution set contains a rational point.
+
+\begin{thebibliography}{9}
+\bibitem{addr} G. Alm\'adi, R. J. MacG. Dawson, G. Domokos and K. Reg\H{o}s, On equilibria of tetrahedra, \emph{Math. Intelligencer} \textbf{46} (2024), 247--254, \href{https://doi.org/10.1007/s00283-023-10294-2}{doi:10.1007/s00283-023-10294-2}.
+\bibitem{gr} B. Gr\"unbaum, Graphs of polyhedra; polyhedra as graphs, \emph{Discrete Math.} \textbf{307} (2007), 445--463, \href{https://doi.org/10.1016/j.disc.2005.09.037}{doi:10.1016/j.disc.2005.09.037}.
+\bibitem{tutte} W. T. Tutte, A theory of 3-connected graphs, \emph{Indag. Math.} \textbf{23} (1961), 441--455.
+\end{thebibliography}
+\end{document}

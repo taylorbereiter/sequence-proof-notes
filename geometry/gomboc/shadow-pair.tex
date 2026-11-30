@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Complementary shadow trees for a polyhedron with two equilibria}
+\author{Research directed by \texttt{@taylorbereiter}\\
+\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We relate the vertex and facet tests for static equilibrium at an interior
+point of a convex three-polytope. At each noncritical vertex, choose an
+incident edge of greatest positive outward radial slope. The remaining
+edges, apart from the saddle edges, admit a bijection to the nonstable
+facets. Each assigned edge gives a strictly increasing shadow step
+in the polar. In the case of one minimum and one maximum, the two
+oriented spanning trees therefore use complementary edges.
+\end{abstract}
+
+Let $P$ contain the origin in its interior. Write its irredundant
+half-spaces as $r_f\cdot x\le1$. The polar $P^\circ$ has a vertex $r_f$
+for each facet $f$. A shadow step $x\to y$ between adjacent vertices
+satisfies $x\cdot(y-x)>0$. In particular $|y|>|x|$. A strictly unstable
+vertex has negative outgoing derivatives along all its edges. A strictly
+stable facet contains the perpendicular foot from the origin in its
+relative interior. A saddle edge has an interior perpendicular foot and
+a supporting plane there that meets $P$ exactly in the edge. The radial
+gradient and equilibrium classifications on a convex polyhedral surface
+are studied by Ludm\'any, L\'angi and Domokos \cite{morse}. The use of
+vertex shadows in bounding homogeneous polyhedra follows Boz\'oki,
+Domokos, Papp and Reg\H{o}s \cite{shadow}.
+
+\begin{theorem}
+Assume that no incident primal or polar vertex and edge have zero outgoing
+radial derivative. The primal edges admit a partition into a forest of
+shadow steps toward the unstable vertices, a dual forest of polar shadow
+steps toward the stable facets, and the saddle edges. When there is one
+stable face and one unstable vertex and no saddles, the two forests are
+complementary spanning trees.
+\end{theorem}
+\begin{proof}
+For a unit direction $d$ from vertex $v$ along an edge, the derivative of
+half the squared radius at $v$ is $s(d)=v\cdot d$. Choose an edge of
+greatest positive slope at every vertex where one exists. An edge
+cannot have positive slope from both ends. Following these choices
+increases the radius strictly, so they form a forest with roots precisely
+at the unstable vertices.
+
+We need the order of slopes along the rays of the tangent cone $T$ at
+$v$. Its spherical link $C=T\cap\mathbb S^2$ is a geodesically convex
+polygon in an open hemisphere. The direction $-v/|v|$ lies in its
+interior, since $0$ is interior to $P$. For $t>0$, the points of $C$
+with $s(d)\ge t$ form a geodesically convex set. Extend the great-circle
+arc from $-v/|v|$ through such a point until its last point in $C$.
+This operation is continuous and only increases $s$ along the arc.
+Indeed the opposite pole $v/|v|$ is outside $C$ by pointedness, and the
+link is a convex polygon in an open hemisphere, where central projection
+identifies its great-circle segments with ordinary straight segments.
+The operation fixes the boundary and maps the superlevel set onto its
+intersection with $\partial C$. Every nonempty positive boundary
+superlevel set is thus connected. At least one edge direction has
+negative slope, since the edge directions generate $T$ and $-v\in T$.
+It follows that the positive edge directions are a consecutive block
+in cyclic order, and their slopes are nondecreasing toward a chosen
+maximizing edge from either end. This last assertion follows by applying
+connectedness to a level strictly between any putative dip and the
+smaller of its two neighboring peaks. A level arc may have its maximum
+inside a sector; sampling the ordered edge directions preserves the
+assertion.
+
+For every positive edge at $v$ other than the chosen one, assign it to
+the intervening facet toward the chosen edge in this block. Write $d$
+for its direction and $d'$ for the next edge of that facet. Then
+$s(d')\ge s(d)>0$. The derivative into the facet perpendicular to $d$
+has the sign of
+\[
+ v\cdot\bigl(d'-(d'\cdot d)d\bigr)=s(d')-(d'\cdot d)s(d)>0 .
+\]
+Thus the perpendicular projection of the origin onto the facet plane
+lies strictly across the assigned edge's supporting line, outside the
+facet. If the adjacent facet across this edge is $g$, this says
+$r_g\cdot r_f>|r_f|^2$, the desired polar shadow step. The nearest point
+of the closed facet to the origin is $v$, because the two generating
+edge directions in the facet at $v$ have positive slopes.
+
+An edge without positive slope at either endpoint has its perpendicular
+foot $z$ in its relative interior. Consider the derivatives of half the
+squared radius in the two incident facets, measured at $z$ in the
+inward directions perpendicular to the edge. At least one derivative is
+negative, since the solid tangent cone there contains the direction
+$-z$, along which the derivative is negative. Neither is zero by the
+polar genericity assumption. When both are negative the edge is a
+saddle. Otherwise assign the edge to the facet with positive derivative.
+Its nearest point is $z$ and its perpendicular projection again lies
+strictly across this edge, giving the polar shadow step.
+
+Every facet that receives an edge has a unique nearest point. When this
+point is in an edge interior, only this edge can be assigned to the facet.
+When it is a vertex $v$, only an incident edge can be assigned, and at
+most one of the two incident boundary directions selects their common
+sector on its way toward the maximizing edge. Conversely every nonstable
+facet has its nearest point in an open edge or at a vertex. In the former
+case the positive inward derivative assigns the edge to it. In the latter
+case both incident directions have positive slope and lie consecutively
+in the block, so exactly one of them selects their common sector. A stable
+facet receives none. The resulting dual arrows are a forest, since polar
+vertex norms strictly increase along every arrow. This gives the
+partition and the tree assertion.
+\end{proof}
+
+For a polyhedron with only nondegenerate equilibria the qualitative
+two-tree restriction on its combinatorial type continues to hold if some
+incidental derivatives vanish. Apply an arbitrarily small invertible
+linear transformation about the origin. It preserves the face lattice
+and, when the reference point is the volume centroid, carries that
+centroid to the new one. The strict equilibria persist. No additional
+type of supporting contact can appear arbitrarily nearby: any sequence
+of new equilibria has a limiting supporting contact, and near each of
+the two strict contacts the strict normal-cone or facet-interior condition
+excludes new contacts of a different feature. There are finitely many
+features. A generic transformation removes all the derivative equalities.
+Indeed for a primal edge $v w$ the expression is $v^T M(w-v)$ for
+positive definite $M$, a nonzero linear polynomial in its entries. The
+polar edge uses $M^{-1}$ instead. Thus a necessary combinatorial test
+may use the trees of this perturbed realization. The test is useful
+alongside centroid conditions on their rooted shapes.
+
+\paragraph{Reproducibility.}
+The program \texttt{verify\_shadow\_pair.py} implements the primal
+maximum-slope selection and checks the dual assignments using exact
+arithmetic at the solid centroid. On the published 417-edge example the
+forest sizes are $277$ and $140$. The symmetric octahedron instead has
+six unstable vertices, eight stable faces and twelve saddle edges.
+These checks illustrate the proof. External mathematical review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{morse} B. Ludm\'any, Z. L\'angi and G. Domokos,
+Morse--Smale complexes on convex polyhedra,
+\href{https://doi.org/10.1007/s10998-024-00583-4}{DOI 10.1007/s10998-024-00583-4}.
+\bibitem{shadow} S. Boz\'oki, G. Domokos, D. Papp and K. Reg\H{o}s,
+The smallest mono-unstable, homogeneous convex polyhedron has at least
+7 vertices, \href{https://arxiv.org/abs/2401.17906}{arXiv:2401.17906}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sone}{\mathbb S^1}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Two stable faces and two unstable vertices in every convex prism}
+\author{Research directed by \texttt{@taylorbereiter}\\
+\small AI-assisted preprint prepared with OpenAI Codex}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every three-dimensional homogeneous convex prism with congruent translated
+bases, including an oblique prism, has at least two strictly stable facets
+and at least two strictly unstable vertices. The proof applies the planar
+centroid identity twice, first to the squared distances of the paired
+vertices and then to a projection of the polar polytope.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let $B$ be a convex polygon of positive area and $v$ a vector transverse
+to its plane in $\R^3$. The homogeneous prism $P=B+[-v,v]$ has at least
+two strictly stable facets and at least two strictly unstable vertices.
+\end{theorem}
+
+A facet is strictly stable if the orthogonal projection of the solid
+centroid onto its plane belongs to its relative interior. A vertex $p$
+is strictly unstable if the plane through $p$ normal to its displacement
+from the centroid meets the solid only at $p$. Theorem~\ref{main} includes
+prisms with additional degenerate equilibria. A combinatorially prismatic
+polyhedron may have different geometry. In particular, the monostable
+19-face construction associated with the Conway--Guy problem \cite{CG}
+uses a prism cut by two nonparallel end planes \cite[\S 4, Eq.~(9)]{Regos}.
+Dawson and Finbow studied homogeneous simplices \cite{DF}.
+
+\section{Antipodal comparisons and the planar centroid}
+The planar four-equilibria theorem of Domokos, Papadopulos and Ruina
+\cite{DPR} and its extensions \cite{LW} use the incompatibility between
+a centroid and a radial function with only one maximum and one minimum.
+We give the comparison argument needed here.
+
+\begin{lemma}\label{sign}
+Let $g:\Sone\to\R$ be continuous with a finite partition into strictly
+monotone arcs. If it has only one local maximum, there is a diameter
+whose complementary open semicircles are the strict positive and strict
+negative sets of $g(u)-g(-u)$.
+\end{lemma}
+\begin{proof}
+The changes from increasing to decreasing and from decreasing to
+increasing alternate. After joining adjoining arcs with the same
+monotonicity, there is exactly one minimum, and $g$ is strictly monotone
+on each arc between the maximum and minimum. For any level $s$ strictly
+between these values, $\{g>s\}$ is an arc. Its length decreases
+continuously and strictly from $2\pi$ to $0$ as $s$ goes from the
+minimum to the maximum, by continuity and strict monotonicity of the
+two inverse branches. Thus precisely one level has antipodal
+endpoints. An antipodal pair with equal values has to be the endpoints
+of an intermediate level arc. The resulting pair constitutes the
+entire zero set of $g(u)-g(-u)$, and antipodal oddness gives opposite
+signs on the complementary semicircles.
+\end{proof}
+
+For a planar polygon $D$ with area centroid at the origin, put
+$r(u)=\max\{s\ge0:su\in D\}$. Its first moment gives, for every vector $e$,
+\begin{equation}\label{moment}
+ 0=6e\cdot\int_D x\,dx
+   =\int_{\Sone}(e\cdot u)\bigl(r(u)^3-r(-u)^3\bigr)\,du.
+\end{equation}
+Consequently $r(u)-r(-u)$ cannot be strictly positive throughout one
+open semicircle and strictly negative throughout the opposite one.
+Take $e$ directed toward the midpoint of the positive semicircle
+to see the contradiction with \eqref{moment}.
+
+\section{Unstable vertices}
+Translate coordinates so that the area centroid of the central polygon
+$B$ is the origin. The map $(b,t)\mapsto b+tv$ from $B\times[-1,1]$
+has constant volume Jacobian, so the solid centroid of $P$ is also
+the origin. On the plane of $B$ define
+\[
+ G(b)=\max\{|b+v|^2,|b-v|^2\}
+     =|b|^2+|v|^2+2|b\cdot v|.
+\]
+This is even and strictly increasing on every positive ray. On each
+edge of $B$ it is a strictly convex quadratic plus the absolute value
+of an affine function. It has finitely many strictly monotone pieces
+and cannot have a local maximum in the interior of an edge.
+Parametrize the boundary by $b=r(u)u$. The signs of
+$G(r(u)u)-G(r(-u)(-u))$ and $r(u)-r(-u)$ agree. Therefore
+Lemma~\ref{sign} and \eqref{moment} imply that $G$ on the boundary
+has at least two distinct locally maximizing vertices.
+
+For either such vertex $b$, choose $\sigma\in\{-1,1\}$ with
+$\sigma b\cdot v\ge0$, and set $p=b+\sigma v$. Either choice works
+in a tie. On each of the two incident base edges let $d$ be the
+direction from $b$ into the edge. For all small $s>0$,
+\[
+ |p+sd|^2\le G(b+sd)\le G(b)=|p|^2.
+\]
+The positive quadratic term implies $p\cdot d<0$. On the third
+prism edge at $p$, the direction $-2\sigma v$ satisfies
+$p\cdot(-2\sigma v)=-2(|v|^2+|b\cdot v|)<0$.
+These edges generate the cone of directions into $P$. The plane with
+normal $p$ therefore meets $P$ at $p$ alone. The two choices of $b$
+give distinct strictly unstable vertices.
+
+\section{Stable facets}
+Let $W=v^\perp$, write $\pi$ for orthogonal projection onto $W$, and
+put $D=\pi B$. The map $\pi$ is an invertible linear map between the
+base plane and $W$, so $D$ is a polygon with area centroid at $0$.
+Write $Q=D^\circ\subset W$ for its planar polar. The side planes of
+$P$ have normals in $W$ and arise from the inequalities
+$q\cdot x\le1$ for vertices $q$ of $Q$. The two cap inequalities
+are $\pm a\cdot x\le1$, where $a$ is orthogonal to the base plane and
+satisfies $a\cdot v=1$. Consequently
+\[
+ P^\circ=\operatorname{conv}(Q\cup\{a,-a\}),\qquad
+ C=\pi P^\circ=\operatorname{conv}(Q\cup\{a_W,-a_W\}),\qquad
+ a_W=\pi a.
+\]
+The support function of $C$ in a unit direction $u\in W$ is
+\[
+ g(u)=\max\{1/r_D(u),\,|u\cdot a_W|\}.
+\]
+It is the support function of a polygon containing the origin in its
+interior. On the normal cone of each vertex $p$ it is $p\cdot u$.
+Hence it has a finite partition into strictly monotone arcs. In
+particular, polygonal edges and ties introduce no interval of constant
+support. A strict inequality $g(u)>g(-u)$ forces
+$1/r_D(u)>1/r_D(-u)$, since the other term in the maximum is identical
+at $u$ and $-u$. The reversed strict implication holds for $<$.
+If $g$ had a unique local maximum, Lemma~\ref{sign} would give a strict
+semicircle sign pattern for $r_D(u)-r_D(-u)$ in violation of
+\eqref{moment}. Thus $g$ has at least two local maxima.
+
+Each such maximum at $u$ exposes one vertex $p$ of $C$ with
+$p=g(u)u$. Indeed, for any exposed point $p$, the function $p\cdot w$
+is bounded above by $g(w)$ and equals it at $u$. It too has a local
+maximum there, which forces $p=g(u)u$ since $g(u)>0$. This proves
+uniqueness of the exposed point and shows $p\cdot(p'-p)<0$ for every
+other vertex $p'$ of $C$. Distinct maximizing directions give distinct
+vertices.
+
+Each strictly unstable projected vertex $p$ lifts to a strictly
+unstable vertex of $P^\circ$. If $p$ is neither projected apex, its
+only lift among the vertices is $p\in Q\subset W$. The exposed
+point property gives $p\cdot(\pi x-p)<0$ at the projection of every
+other vertex $x$ of $P^\circ$, hence $p\cdot(x-p)<0$.
+If $p$ equals a projected apex, choose the actual apex $b\in\{a,-a\}$
+above $p$, including when $p$ is also a vertex of $Q$. For $q\in Q$,
+\[
+ b\cdot(q-b)=p\cdot(q-p)-|b-p|^2<0.
+\]
+The first term is nonpositive and $b-p\ne0$ since $a\cdot v=1$.
+The opposite apex gives $b\cdot(-2b)<0$. If $a_W=0$, its projection
+is interior to $C$ and only the first case is needed.
+
+Finally, when $b$ is a strictly unstable vertex of $P^\circ$, the
+point $b/|b|^2$ lies on the facet plane $b\cdot x=1$ of $P$. Every
+other vertex inequality of $P^\circ$ is strict there. This point is
+the perpendicular projection of $0$ and belongs to the relative
+interior of the facet. The two distinct lifted vertices give two
+strictly stable facets, completing the proof of Theorem~\ref{main}.
+
+\paragraph{Status.} This AI-assisted preprint awaits external
+mathematical review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CG} M. Goldberg and R. K. Guy, solutions to the
+J. H. Conway--R. K. Guy problem \emph{Stability of polyhedra},
+SIAM Rev. \textbf{11} (1969), 78--82.
+\href{https://doi.org/10.1137/1011014}{doi:10.1137/1011014}.
+\bibitem{DF} R. J. MacG. Dawson and W. Finbow, Monostatic
+simplexes III, Geom. Dedicata \textbf{84} (2001), 101--113.
+\href{https://doi.org/10.1023/A:1010339220243}{doi:10.1023/A:1010339220243}.
+\bibitem{DPR} G. Domokos, J. Papadopulos and A. Ruina,
+Static equilibria of planar, rigid bodies: is there anything new?,
+J. Elasticity \textbf{36} (1994), 59--66.
+\href{https://doi.org/10.1007/BF00042491}{doi:10.1007/BF00042491}.
+\bibitem{LW} Z. L\'angi and S. Wang, Equilibria in non-Euclidean
+geometries, arXiv:2602.01159 (2026).
+\href{https://arxiv.org/abs/2602.01159}{arxiv.org/abs/2602.01159}.
+\bibitem{Regos} K. Reg\H{o}s, Homogeneous, monostatic lattice polyhedra,
+or the magic pyramid with 17 sides, \emph{\'Ep\'it\'es --
+\'Ep\'it\'eszettudom\'any} \textbf{53} (2025), 203--217.
+\href{https://real.mtak.hu/229740/1/096-article-p203.pdf}{Full text}.
+\end{thebibliography}
+\end{document}

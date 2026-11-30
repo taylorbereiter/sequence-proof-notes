@@ -1,6 +1,14 @@
 # Bounds on mono-monostatic polyhedra
 
-The least edge count in the prize class satisfies **16 ≤ e ≤ 420**. The lower end follows from nine required faces, nine required vertices, and Euler's formula. The [supplementary solid](F142.npz) has 142 faces, 420 edges and 280 vertices. A separate all-pairs exact replay checked it against every input plane. [420-edge replay](F142-all-pairs.json) · [420-edge diagram](F142.png). We also give rational half-space data for a 149-face, 441-edge, 294-vertex example. Its single stable face, single unstable vertex and absence of saddle edges were verified at its homogeneous volume centroid. [Nine-face proof](face-nine.pdf) · [Vertex bound](bounds.pdf) · [441-edge solid](F149.npz) · [Two views](F149.png).
+The least edge count in the uniform-density prize class satisfies **16 ≤ e ≤ 404**. The lower bound follows from nine required faces, nine required vertices and Euler's formula. The 404-edge solid has 138 faces and 268 corners. Two exact arithmetic programs locate the only stable face and the only unstable corner and exclude every saddle edge. [Exact solid](E404.json) · [All-pairs check](E404-all-pairs.json) · [Second check](E404-general.json) · [Lower-bound paper](face-nine.pdf).
+
+## A weighting for every combinatorial type except the tetrahedron
+
+Almádi, Dawson, Domokos and Regős conjectured that for every such pattern of faces, edges and vertices one can choose a geometry and an interior mass center with exactly one stable and one unstable equilibrium. The preprint proves this by constructing the patterns from pyramids and showing that each of two elementary changes preserves the balance counts. Run `python verify_wheel.py` for the exact starting example from the original paper. [Preprint](all-types.pdf) · [LaTeX](all-types.tex) · [Original conjecture](https://doi.org/10.1007/s00283-023-10294-2).
+
+## Additional geometry
+
+We give smooth and polyhedral uniform-density examples that coincide with the negative of their polar about their own centroid. Another paper proves that every geometric prism of uniform density has at least two stable faces and two unstable vertices. A third relates the vertex and face balance tests through two complementary spanning trees. A separate 14-vertex solid has two stable faces and one unstable vertex. [Self-polar bodies](selfpolar.pdf) · [Prisms](prisms.pdf) · [Complementary trees](shadow-pair.pdf) · [14-vertex data](lattice-lift14.json) · [Exact check](lattice-lift14-all-pairs.json).
 
 Research directed and released by [@taylorbereiter](https://github.com/taylorbereiter) with OpenAI Codex. The arguments, programs, and internal checks were AI-assisted. External mathematical review is pending. The exact prize minimum remains open. [Read the preprint](bounds.pdf).
 
@@ -15,11 +23,12 @@ Run these commands in this directory with assertions enabled. The two face-bound
 ~~~sh
 python replay_eight_faces.py
 python audit_polar_union.py
-python all_pairs_verify.py F149.npz
-python general_verify.py F149.npz
+python all_pairs_verify.py E404.json
+python general_verify.py E404.json
+python verify_shadow_pair.py E404.json
 ~~~
 
-The face certificate covers 115 rooted trees with two disjoint files. The input digest for the construction is `3f167970e7b8ea0851dd0c3e61426f1ccb8c6fa85644650c0cfa0ffd7a96e019`, computed over normal and offset array bytes. The polyhedral example descends from Tancredi Schettini Gherardini's published, MIT-licensed construction. [All-pairs report](F149-all-pairs.json) · [Hull-based report](F149-general.json) · [Source license](LICENSE-source.txt).
+The face certificate covers 115 rooted trees with two disjoint files. The input digest for the earlier 149-face construction is `3f167970e7b8ea0851dd0c3e61426f1ccb8c6fa85644650c0cfa0ffd7a96e019`, computed over normal and offset array bytes. The polyhedral example descends from Tancredi Schettini Gherardini's published, MIT-licensed construction. [All-pairs report](F149-all-pairs.json) · [Hull-based report](F149-general.json) · [Source license](LICENSE-source.txt).
 
 In a separate construction a homogeneous pyramid with 15 vertices has one unstable vertex, two stable faces and one saddle edge. Run `python verify_pyramid.py` to check its integer coordinates. [Pyramid example](mono15.pdf) · [Coordinates](mono15.json) · [General pyramid obstruction](pyramids.pdf).
 
