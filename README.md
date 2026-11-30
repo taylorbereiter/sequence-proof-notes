@@ -26,6 +26,7 @@ In a Lake project with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dc
 
 | Result | What was established | Evidence |
 | --- | --- | --- |
+| A055486 and A354074 | Exact divisor-sum counts at 29!, 30!, 31! and 32! extend the earlier table. A constructive check supplies odd squarefree witnesses for every factorial from 3! through 100,000!. | [Exact counts](notes/a055486-factorial-counts.md) · [Factorial witnesses and prior work](notes/a354074-squarefree-witnesses.md) |
 | Balazard's question 2 (1990), factors counted with multiplicity | Exactly 77 positive integer cutoffs have log-concave counts. The first failure is 16 and the last passing cutoff is 224. | [Proof and complete classification](primes/balazard-log-concavity.md) · [Lean check at 16](lean/BalazardLogConcavity.lean) |
 | A346979 | Lu's density conjecture holds. Almost all positive integers have no prime decimal descendant. Bounds for any fixed number of descendants follow from the upper-bound sieve. | [Proof and separate conditional predictions](primes/decimal-prime-descendants.md) |
 | A125149 and A180126 | The first and last positive ties between adjacent almost-prime counts have an explicit additive correction on the double-logarithmic scale, by classical distribution theorems. | [Derivation for both sequences](primes/almost-prime-race.md) |
