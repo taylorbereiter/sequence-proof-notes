@@ -1,8 +1,16 @@
 # Bounds on mono-monostatic polyhedra
 
-The verified interval for the least edge count is **17 ≤ e ≤ 292**. Every homogeneous convex three-dimensional polyhedron with nine vertices and nine faces has at least two strictly unstable vertices. This excludes the last possibility for a sixteen-edge solid in the prize class. The computer-assisted proof regenerated all 296 possible patterns and checked the certificate for every one. External mathematical review is pending. [Lower-bound paper](seventeen-edges.pdf) · [Complete proof archive](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-seventeen-edge-lower-bound.zip) · [Verified counts](sixteen-edge-exhaustion.json).
+The verified interval for the least edge count is **17 ≤ e ≤ 291**. Every homogeneous convex three-dimensional polyhedron with nine vertices and nine faces has at least two strictly unstable vertices. This excludes the last possibility for a sixteen-edge solid in the prize class. The computer-assisted proof regenerated all 296 possible patterns and checked the certificate for every one. External mathematical review is pending. [Lower-bound paper](seventeen-edges.pdf) · [Complete proof archive](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-seventeen-edge-lower-bound.zip) · [Verified counts](sixteen-edge-exhaustion.json).
 
-The 292-edge solid has 130 faces and 164 vertices. At its uniform-density centroid it has one stable resting face, one unstable vertex and zero saddle edges. It descends from the construction of Tancredi Schettini Gherardini. [Two views](E292.png) · [Exact data](E292.json) · [All-pairs check](E292-all-pairs.json) · [Second check](E292-general.json) · [Full reproducible upper bound](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.1/gomboc-292-edge-certificate.zip).
+The **291-edge solid** has 130 faces and 163 vertices. Two corners of the earlier 292-edge design merge into one. Two exact programs check the volume centroid and find one stable resting face, one unstable vertex and zero saddle edges. The construction descends from Tancredi Schettini Gherardini's homogeneous polyhedron. [Two views](E291.png) · [Exact data](E291.json) · [All-pairs check](E291-all-pairs.json) · [Second check](E291-general.json) · [Reproducible upper bound](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-291-edge-certificate.zip) · [Original construction](https://arxiv.org/abs/2609.07827).
+
+## Which seventeen-edge shapes remain possible?
+
+A seventeen-edge candidate must have either nine vertices and ten faces or ten vertices and nine faces. On the nine-vertex side a frozen exact computation excludes **347 of 633** patterns. Four triangulated surfaces account for 327 distinct patterns. Seven hundred certificates settle 3,743 assignments on another twenty patterns. The other 286 nine-vertex patterns and the separate ten-vertex branch remain outside this result. [Proof and standalone checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-17-edge-nine-vertex-347.zip).
+
+## A sharp limit on one method of balancing faces
+
+Normalize each outward face normal so its supporting plane has equation `r · x = 1`, with the volume centroid at the origin. For any chosen normal, its negative can be represented by nonnegative weights on the other normals summing to three. The least universal cap on each weight is approximately **1.1097905767**. A truncated tetrahedron forces this value even when all the weights can be chosen freely. Further improvements for the prize class would have to use some additional property of those solids. [Proof](sharp-polar-coefficients.pdf) · [Exact algebra checks](sharp_polar_coefficients.py) · [Proof package](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-sharp-polar-coefficients.zip).
 
 ## The sixteen-edge proof
 
@@ -59,9 +67,9 @@ Run these commands in this directory with assertions enabled. The two face-bound
 ~~~sh
 python replay_eight_faces.py
 python audit_polar_union.py
-python all_pairs_verify.py E293.json
-python general_verify.py E293.json
-python verify_shadow_pair.py E293.json
+python all_pairs_verify.py E291.json
+python general_verify.py E291.json
+python verify_shadow_pair.py E291.json
 ~~~
 
 The face certificate covers 115 rooted trees with two disjoint files. The input digest for the earlier 149-face construction is `3f167970e7b8ea0851dd0c3e61426f1ccb8c6fa85644650c0cfa0ffd7a96e019`, computed over normal and offset array bytes. The polyhedral example descends from Tancredi Schettini Gherardini's published, MIT-licensed construction. [All-pairs report](F149-all-pairs.json) · [Hull-based report](F149-general.json) · [Source license](LICENSE-source.txt).

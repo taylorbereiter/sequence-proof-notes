@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The sharp opposition coefficient for the polar\\of a centered three-dimensional polytope}
+\author{Research directed by Taylor Bereiter (\texttt{@taylorbereiter})\\
+\small Proof development and computation with OpenAI Codex}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P=\{x:r_i\cdot x\le1\}$ be a three-dimensional polytope whose
+volume centroid is the origin. For each facet $h$, express $-r_h$ as
+$\sum_{i\ne h}w_i r_i$, where $w_i\ge0$ and $\sum w_i=3$. The smallest
+uniform upper bound that can always be imposed on the individual $w_i$
+is an algebraic constant $C_*=1.1097905767\ldots$. A triangular
+frustum attains the bound for every choice of representing coefficients.
+A separate example forces a coefficient larger than one even if $r_h$
+is the unique farthest polar vertex.
+\end{abstract}
+
+\section*{The constant and the geometric weights}
+Set
+\[
+H(a)=\frac{3(3a^2+2a+1)}{(a^2+a+1)(a^2+2a+3)},\qquad
+C_* = H(a_*),
+\]
+where $a_*$ is the root in $(0,1)$ of
+$6a^5+15a^4+16a^3+6a^2-6a-1=0$.
+This polynomial has one sign change, is negative at zero and positive
+at one. Direct differentiation gives $H'$ as $-3$ times this polynomial
+divided by $(a^2+a+1)^2(a^2+2a+3)^2$. Thus $C_*=\max_{[0,1]}H$.
+
+Write $A_i,H_i,c_i$ for the area, distance from the origin, and area
+centroid of facet $i$. Let $V$ denote the volume and put
+$b_i=A_iH_i/(3V)$ and $f_i(x)=1-r_i\cdot x$. The facet pyramids
+partition the body. Their centroids are $3c_i/4$. Along with the
+divergence theorem this gives
+\[
+\sum b_i=1,\quad \sum b_i c_i=\sum b_i r_i=0,\quad
+\sum b_i r_i c_i^T=I/3 .
+\]
+Hence $w_i=3b_i f_h(c_i)$ are nonnegative, vanish at $h$, sum to three
+and satisfy $\sum w_i r_i=-r_h$. These were the weights used in the
+earlier nine-face lower bound [1].
+
+For the uniform distribution on any full-dimensional convex body in
+$\mathbb R^3$, any two nonnegative affine functions $u,v$ and any $e>0$,
+we will prove
+\[
+       \E u\,\E\!\left[v\,\mathbf1_{\{u\le e\}}\right]
+             \ \le\ C_* e\,\E v.                                   \tag{1}
+\]
+Apply (1) with $u=f_i$ and $v=f_h$, each of mean one. The slab at facet
+$i$ has normal thickness $eH_i$. Its parallel sections converge to that
+facet, and the integrals of $f_h$ on them converge to $A_i f_h(c_i)$.
+Taking the limit of the slab integral divided by $e$ gives $w_i\le C_*$.
+
+\newpage
+\section*{A sharp estimate on a segment}
+Corollary 2.2 of Kannan, Lov\'asz and Simonovits [2] reduces the
+product-of-integrals form of (1) to each segment in the body with
+measure $\ell(t)^2dt$, where $\ell$ is nonnegative affine and $0\le t\le1$.
+One may first approximate the open slab indicator by continuous cutoffs
+from below. For nonconstant $u$ its boundary has zero volume in the
+full body. For constant $u$ the result follows directly.
+
+Orient the segment so that $u=m+Lt$ with $m,L\ge0$. A full or empty
+slab is immediate. In the remaining case $L>0$ and $r=(e-m)/L$ lies
+in $(0,1)$. Write $I(g)=\int_0^1g(t)\ell(t)^2dt$ and let $I_r$ denote
+the same integral up to $r$. The ratio $\E u/e$ is at most
+$\max(1,I(t)/(r I(1)))$. For nonnegative affine $v$, the largest
+fraction $I_r(v)/I(v)$ occurs at $v=1-t$. Indeed $v$ is a nonnegative
+combination of $t$ and $1-t$, and conditioning on $t\le r$ lowers the
+mean of $t$. Since the fraction is at most one and $C_*\ge1$, it remains
+to bound
+\[
+             \frac{I(t)}{I(1)I(1-t)}\,\frac{I_r(1-t)}{r}.            \tag{2}
+\]
+
+If $\ell$ is decreasing, scale its left endpoint value to one and let
+$a\in[0,1]$ be its right endpoint value. The function $(1-t)\ell(t)^2$
+is decreasing, so its average on $[0,r]$ is at most its value at zero,
+namely one. Integrating the three fixed polynomials gives
+$I(t)/(I(1)I(1-t))=H(a)$. This proves the desired bound in this case.
+
+If $\ell=L_0+Mt$ with $L_0,M\ge0$, expression (2) is at most one.
+To check this, expand $720[I(1)I(1-t)-I(t)I_r(1-t)/r]$ in
+$L_0^{4-k}M^k$. The four entries in row $k$ are the coefficients of
+the resulting polynomial in the cubic Bernstein basis
+$\binom{3}{j}r^j(1-r)^{3-j}$.
+\begin{center}
+\begin{tabular}{r rrrr}\toprule
+$k$ & 0 & 1 & 2 & 3\\\midrule
+0 & 0 & 60 & 120 & 180\\
+1 & 120 & 80 & 120 & 240\\
+2 & 240 & 110 & $140/3$ & 140\\
+3 & 140 & 80 & $20/3$ & 40\\
+4 & 20 & 20 & 0 & 5\\\bottomrule
+\end{tabular}
+\end{center}
+All entries are nonnegative. This completes (1).
+
+\newpage
+\section*{Why changing the coefficients cannot lower the constant}
+Intersect the positive octant with $a\le s=x_1+x_2+x_3\le1$,
+where $0<a<1$. The coordinate sum of its centroid $z$ equals
+$m=3(1-a^4)/(4(1-a^3))$, by integrating sections of area proportional
+to $s^2$. Translate the polytope by $-z$. Evaluate each normalized
+facet normal $r_i$ on the vector $z$. On each of the three side facets
+this gives $-1$, on the upper facet it gives $m/(1-m)$, and on the
+lower facet it gives $-m/(m-a)$. Choose the lower facet as $h$.
+For \emph{any} admissible representation with weight $w$ on the
+upper facet, the dot product of the equation with $z$ forces
+\[
+  -\frac m{m-a}+w\,\frac m{1-m}-(3-w)=0,\qquad
+  w=(1-m)\left(3+\frac m{m-a}\right)=H(a).
+\]
+Choosing $a=a_*$ proves sharpness. The associated facet slab also
+forces the constant in (1), by the same boundary limit used on page one.
+
+\paragraph{A farthest polar vertex.}
+An oblique truncation gives a counterexample to a unit cap even when
+$h$ must be the unique farthest vertex. In the standard simplex remove
+the corner at the origin by imposing $\sum x_j/a_j\ge1$, with
+$a=(1/3,1/3,2/3)$. Put $k=\prod a_j$. Subtraction of the small simplex
+gives $z_j=(1-ka_j)/(4(1-k))$ for the centroid. Write $S=\sum z_j$ and
+$B=\sum z_j/a_j$. For the new lower facet $h$, evaluation on $z$
+forces the upper weight to be $(1-S)(3+B/(B-1))=1053/965$.
+The centered polar normals are $-e_j/z_j$ on the sides,
+$(1,1,1)/(1-S)$ on top and $(-1/a_j)_{j=1}^3/(B-1)$ at $h$.
+In the positive definite metric $\|r\|^2+100(r\cdot(-1,-1,1))^2$
+the last normal is uniquely farthest. This is realized in Euclidean
+space by an invertible linear change of the polar and the inverse
+transpose on the primal. Such a change preserves the centered mass
+condition and all coefficient equations. The example makes no
+assumption about the number of other unstable equilibria.
+
+\paragraph{Reproduction.} Run \texttt{python -B -S sharp\_polar\_coefficients.py}
+with assertions enabled. The program uses rational arithmetic to check
+the Bernstein table, derivative, isolating interval, and the
+farthest-vertex example. This is a computationally checked preprint
+awaiting external mathematical review.
+
+\small
+\begin{enumerate}
+\item T.~Bereiter with OpenAI Codex, \emph{A homogeneous mono-stable convex polyhedron
+has at least nine faces}. \href{https://github.com/taylorbereiter/sequence-proof-notes/blob/main/geometry/gomboc/face-nine.pdf}{Preprint and accompanying verification files}.
+\item R.~Kannan, L.~Lov\'asz and M.~Simonovits, \emph{Isoperimetric problems
+for convex bodies and a localization lemma}, Discrete Comput. Geom.
+\textbf{13} (1995), 541--559. \href{https://www.renyi.hu/~miki/KannanLovSimIso.pdf}{Authors' manuscript}.
+\end{enumerate}
+\end{document}
