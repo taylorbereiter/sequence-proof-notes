@@ -43,3 +43,11 @@ For layout 562 the checker enumerates all 5,111 spanning trees. After preliminar
 The checker enumerates all 5,901 spanning trees of layout 522. The earlier tests leave 1,918 rooted placements with 6,088 choices when the stable face is specified. All are excluded by 798 local certificates with 40,655 positive definite integer matrices, in addition to the shared prerequisites. The final four marked choices use two or three partitions of the same polyhedron into tetrahedra. Each partition must give the same mass and the same center of mass.
 
 Extract the 41,619,632-byte archive and run `python -B -S check_filtered_map.py`. Its SHA-256 is `122ce3275483ab44e5513fae6dbda99c759877aef84a3d2124bcd2226aaf44fb`. [Layout 522 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-522-exclusion.zip)
+
+## Each triangle has both kinds of corner
+
+**In each triangular face of a qualifying solid with two triangles and seven quadrilaterals, some corner has exactly three incident edges and another has at least four. If the two triangles share an edge, only layout 406 remains possible.** In the fourteen-layout atlas, only 530 has a triangle with four or more edges at every corner. Its geometric exclusion supplies the degree-three requirement. The exclusion of 562 supplies the other requirement. Of the three layouts whose triangles share an edge, 522 and 530 are now excluded. [Triangle degrees and edge-sharing census](check_prism_cube_layout.py)
+
+The layout 530 checker enumerates 6,216 spanning trees. After the earlier exclusions, it resolves all 2,164 rooted placements and 6,632 choices including the stable face. Its 923 local certificates check 40,459 positive definite integer matrices before the shared prerequisites. One of the final certificates partitions the same solid twice from the same corner, changing the diagonals drawn on five quadrilateral faces. Both partitions must give precisely the same uniform mass and centroid.
+
+Extract the 42,005,067-byte archive and run `python -B -S check_filtered_map.py`. Its SHA-256 is `bfb98bd604c1886ebd6b2dc1b694331629c0c76377aea51b849b0b39574cf6ad`. [Layout 530 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-530-exclusion.zip)
