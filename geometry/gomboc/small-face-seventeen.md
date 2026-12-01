@@ -4,13 +4,13 @@ Research directed by Taylor Bereiter. Proof development and computation with Ope
 
 Any candidate also has a path along actual edges through at least eight of its ten corners. An exhaustive calculation proves this for every convex polyhedron of uniform density with ten vertices and a unique unstable corner. [Eight-corner path and four-leaf theorem](primal-coupled-673.md)
 
-A candidate also has a path of five consecutive edges along which the distance from the center of mass grows at every step, ending at the unique unstable corner. This directed bound uses both complementary trees and all 633 layouts. [Five-edge climb and exact replay](five-corner-shadow-steps.md)
+A candidate also has a six-edge path ending at the unstable corner on which distances from the center of mass never decrease and at least five steps increase strictly. If adjacent corners have unequal radii, all six increases can be strict. [Six-edge climb and exact replay](six-rising-edges.md)
 
-Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Twenty-two further excluded patterns have smaller faces. These include all nine layouts with two hexagons and seven with one hexagon and two pentagons. The **578 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Seven layouts with a hexagon and two pentagons](seven-belt-layouts.md) · [Map 306 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-306-exclusion.zip) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
+Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Twenty-four further excluded patterns have smaller faces. These include all nine layouts with two hexagons and nine with one hexagon and two pentagons. The **576 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Seven layouts with a hexagon and two pentagons](seven-belt-layouts.md) · [The four-and-six corner split](four-six-corner-caps.md) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
 
 | Triangles | Quadrilaterals | Pentagons | Hexagons | Remaining patterns |
 |---:|---:|---:|---:|---:|
-| 6 | 0 | 2 | 1 | 7 |
+| 6 | 0 | 2 | 1 | 5 |
 | 2 | 7 | 0 | 0 | 14 |
 | 5 | 1 | 3 | 0 | 64 |
 | 4 | 4 | 0 | 1 | 70 |
