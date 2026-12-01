@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 1, 2026. External mathematical review is pending.
 
+**Subsequent result.** A mirror section requires at least eight sides. The heptagonal candidate described below has therefore been excluded for symmetric realizations. Every qualifying solid with a nonidentity symmetry needs at least 20 edges. [Proof](symmetry-twenty.md)
+
 If a homogeneous convex polyhedron with exactly one nondegenerate stable equilibrium, one nondegenerate unstable equilibrium and no degenerate equilibria has 17 edges and a nonidentity Euclidean symmetry, its face pattern must be **number 519** in the project's zero-based atlas. Its mirror section is a heptagon. Its outer-to-inner radius ratio about the volume centroid satisfies **4.85 < R/r < 8**. The elimination of other patterns here applies only to symmetric realizations. Existence for pattern 519 is open.
 
 ## How the geometry reduces the atlas
