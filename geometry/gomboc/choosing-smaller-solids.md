@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 1, 2026. External mathematical review is pending.
 
+The [multi-path and transport bounds](routing-spherical-directions.md) improve the floor for faithful approximations of the two Fourier-phase examples below to 620 edges.
+
 Let K be the greatest distance from the volume centroid to a corner divided by the least distance from that centroid to a supporting face plane. For a uniform-density convex polyhedron with one nondegenerate stable and one nondegenerate unstable equilibrium, both excessive roundness and excessive elongation rule out constructions. The project’s universal upper limit is K ≤ 27. The following lower bounds on edges hold whenever K is at most the value in the left column. [Universal upper limit](fan-volume.tex) · [Sphere-coverage proof](sky-coverage.md)
 
 | Upper limit on K | Required edges |
