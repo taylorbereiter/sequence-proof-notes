@@ -6,11 +6,10 @@ Any candidate also has a path along actual edges through at least eight of its t
 
 A candidate also has a six-edge path ending at the unstable corner on which distances from the center of mass never decrease and at least five steps increase strictly. If adjacent corners have unequal radii, all six increases can be strict. [Six-edge climb and exact replay](six-rising-edges.md)
 
-Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Twenty-six further excluded patterns have smaller faces. These include all nine layouts with two hexagons and eleven of the fourteen with one hexagon and two pentagons. The **574 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Seven layouts with a hexagon and two pentagons](seven-belt-layouts.md) · [The four-and-six corner split](four-six-corner-caps.md) · [The two five-corner caps](five-corner-caps.md) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
+Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Twenty-nine further excluded patterns have smaller faces. These include all nine layouts with two hexagons and all fourteen with one hexagon and two pentagons. The **571 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Complete hexagon and two-pentagon proof](complete-hexagon-two-pentagons.md) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
 
 | Triangles | Quadrilaterals | Pentagons | Hexagons | Remaining patterns |
 |---:|---:|---:|---:|---:|
-| 6 | 0 | 2 | 1 | 3 |
 | 2 | 7 | 0 | 0 | 14 |
 | 5 | 1 | 3 | 0 | 64 |
 | 4 | 4 | 0 | 1 | 70 |
