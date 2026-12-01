@@ -17,6 +17,7 @@ def check(maps):
     assert len(maps)==633
     cross_counts=Counter();selected=[];separated=[];five=Counter();double=[]
     triangles_with_three_simple_corners=[]
+    shared_edge_degrees={}
     for m,faces in enumerate(maps):
         if sorted(map(len,faces))!=[3,3,4,4,4,4,4,4,4]:continue
         degree=Counter(v for e in edges(faces) for v in e)
@@ -27,6 +28,10 @@ def check(maps):
         for face in tri:
             if all(degree[v]==3 for v in face):
                 triangles_with_three_simple_corners.append((m,tuple(sorted(face))))
+        if len(a&b)==2:
+            assert tuple(sorted(a&b)) in edges(faces)
+            shared_edge_degrees[m]=(tuple(sorted(degree[v] for v in a&b)),
+                                   tuple(sorted(degree[v] for v in a^b)))
         if a&b:cross_counts['touch']+=1;continue
         count=sum((v in a and w in b) or (v in b and w in a) for v,w in edges(faces))
         cross_counts[count]+=1
@@ -35,6 +40,7 @@ def check(maps):
     assert cross_counts=={'touch':5,0:1,1:4,2:3,3:1} and selected==[620] and separated==[593]
     assert five=={0:8,1:5,2:1} and double==[567]
     assert triangles_with_three_simple_corners==[(562,(4,5,6))]
+    assert shared_edge_degrees=={406:((3,5),(3,4)),522:((4,5),(3,3)),530:((4,4),(3,4))}
     faces=maps[620]
     prism=[(0,1,2),(3,4,5),(0,1,4,3),(2,0,3,5),(1,2,5,4)]
     seam=prism.pop();new=(6,7,8,9)
@@ -48,6 +54,7 @@ def check(maps):
     print('Layouts with zero, one, and two degree-five corners:',*[five[k] for k in range(3)])
     print('Only layout 567 has two degree-five corners.')
     print('Only layout 562 has a triangular face with all three corners of degree three.')
+    print('Three layouts have triangles sharing an edge. Only 522 has degree three at both unshared corners.')
 
 
 if __name__=='__main__':
