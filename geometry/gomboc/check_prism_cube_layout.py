@@ -77,7 +77,12 @@ def check(maps):
         assert Counter(d.values())=={3:6,4:4}
         a,b=[face for face in f if len(face)==3]
         assert any(d[u]==d[v]==4 and tuple(sorted((u,v))) in es for u in a for v in b)
-    print('Two layouts remain: 592 has two joining edges and 622 has one. Each has six three-edge corners and four four-edge corners, with a joining edge between two four-edge corners.')
+    print('At the penultimate stage, two layouts remained: 592 has two joining edges and 622 has one. Each has six three-edge corners and four four-edge corners, with a joining edge between two four-edge corners.')
+
+    atlas_class={m for m,f in enumerate(maps) if Counter(map(len,f))=={3:2,4:7}}
+    excluded={406,522,530,557,558,562,565,567,592,593,620,622,623,626}
+    assert atlas_class==excluded
+    print('The fourteen verified exclusions exhaust the atlas class with two triangular faces and seven quadrilateral faces.')
 
 
 if __name__=='__main__':

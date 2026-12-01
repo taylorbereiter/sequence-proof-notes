@@ -81,7 +81,7 @@ Extract the 74,379,356-byte proof and run `python -B -S check_filtered_map.py`. 
 
 ## Every corner has degree three or four
 
-**If a uniform convex polyhedron with seventeen edges, nondegenerate equilibria, one stable face and one unstable corner has exactly two triangular faces, then exactly six corners have three incident edges and the other four corners have four. A four-edge corner on one triangle is joined by a true edge to a four-edge corner on the other.** Of the fourteen possible face layouts, only 592 and 622 remain. In 592 two edges join the triangles. In 622 there is just one. These counts follow from inspecting their actual face cycles. [Face-connection checker](check_prism_cube_layout.py)
+**If a uniform convex polyhedron with seventeen edges, nondegenerate equilibria, one stable face and one unstable corner has exactly two triangular faces, then exactly six corners have three incident edges and the other four corners have four. A four-edge corner on one triangle is joined by a true edge to a four-edge corner on the other.** At this stage of the proof, 592 and 622 were the last two of the fourteen possible face layouts. In 592 two edges join the triangles. In 622 there is just one. These counts follow from inspecting their actual face cycles. [Face-connection checker](check_prism_cube_layout.py)
 
 | Newly excluded layout | Rooted placements | Choices including the stable face | Local certificates | Positive definite integer matrices before shared prerequisites |
 |---:|---:|---:|---:|---:|
@@ -91,3 +91,16 @@ Extract the 74,379,356-byte proof and run `python -B -S check_filtered_map.py`. 
 Extract each archive separately and run `python -B -S check_filtered_map.py`. The layout 558 archive has 119,827,854 bytes and SHA-256 `f960d5dd01345c1aa35d5bf48cfa793c65ef475a67d2e6eecc996dc031600a04`. The layout 623 archive has 77,252,983 bytes and SHA-256 `26350dbfbf0de24a0cae647e8a2c9586c00ca6b6f35d2e15cbde230fe7fbe5f7`. [Layout 558 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-558-exclusion.zip) · [Layout 623 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-623-exclusion.zip)
 
 Independently of equilibrium, a convex polyhedron with these nine face sizes can have at most five parallelogram faces, and an integer-coordinate example attains five. A qualifying solid with one stable face and one unstable corner has at most four. [Parallelogram theorem, illustration and exact replay](two-triangle-parallelograms.md)
+
+## Seventeen edges require at least three triangles
+
+**A convex polyhedron of uniform density with a single stable face, a single unstable corner, nondegenerate equilibria and seventeen edges has at least three triangular faces and at least one face with five or more sides.** Equivalently, a qualifying solid with at most two triangular faces needs at least eighteen edges. The same lower bound holds when every face is a triangle or quadrilateral.
+
+The final two proofs exclude 592 and 622 for every convex realization of their face connections. This exhausts all fourteen layouts with two triangles and seven quadrilaterals. The previously established edge and vertex lower bounds imply that a qualifying solid with at most seventeen edges must have exactly seventeen, with ten corners and nine faces. Write $t$ for the number of triangles. Counting both incidences of each edge gives $t=2+\sum_{F:\,|F|\ge5}(|F|-4)$. Thus $t=2$ would force the excluded face list, and $t\ge3$ forces a face of five or more sides. [Atlas classification checker](check_prism_cube_layout.py) · [Earlier edge and vertex bounds](seventeen-edges.pdf)
+
+| Final layout | Rooted placements | Choices including the stable face | Local certificates | Positive definite integer matrices before shared prerequisites |
+|---:|---:|---:|---:|---:|
+| 592 | 1,955 | 5,583 | 1,716 | 93,093 |
+| 622 | 2,124 | 6,364 | 932 | 47,671 |
+
+Extract either archive and run `python -B -S check_filtered_map.py`. The layout 592 archive has 167,025,469 bytes and SHA-256 `f0003fc7258b713db29bc01fde1be7727dfdc3c7b249307d956c98d9b7cd6eb9`. The layout 622 archive has 88,099,265 bytes and SHA-256 `2413e683f8eeb6015be42b85f96f77b7d4323c19df2813897a85196c3ad3fe35`. [Layout 592 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-592-exclusion.zip) · [Layout 622 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-622-exclusion.zip)
