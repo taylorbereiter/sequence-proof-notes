@@ -89,3 +89,5 @@ Extract the 74,379,356-byte proof and run `python -B -S check_filtered_map.py`. 
 | 623 | 2,086 | 6,156 | 909 | 45,675 |
 
 Extract each archive separately and run `python -B -S check_filtered_map.py`. The layout 558 archive has 119,827,854 bytes and SHA-256 `f960d5dd01345c1aa35d5bf48cfa793c65ef475a67d2e6eecc996dc031600a04`. The layout 623 archive has 77,252,983 bytes and SHA-256 `26350dbfbf0de24a0cae647e8a2c9586c00ca6b6f35d2e15cbde230fe7fbe5f7`. [Layout 558 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-558-exclusion.zip) · [Layout 623 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-623-exclusion.zip)
+
+Independently of equilibrium, a convex polyhedron with these nine face sizes can have at most five parallelogram faces, and an integer-coordinate example attains five. A qualifying solid with one stable face and one unstable corner has at most four. [Parallelogram theorem, illustration and exact replay](two-triangle-parallelograms.md)

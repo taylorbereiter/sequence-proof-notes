@@ -1,0 +1,29 @@
+# How many parallelograms can accompany two triangular faces?
+
+Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 2, 2026. Computational research note awaiting external mathematical review.
+
+**A convex three-dimensional polyhedron whose nine faces consist of two triangles and seven quadrilaterals has at most five parallelogram faces. Five is attainable.** If the polyhedron also has uniform density, exactly one stable face, exactly one unstable corner and nondegenerate equilibria, then **at most four** of its seven quadrilaterals are parallelograms. Both assertions concern the actual faces of the convex hull.
+
+![Two views of a ten-vertex integer-coordinate polyhedron. Five quadrilateral faces are parallelograms in teal, two are other quadrilaterals in amber, and the two triangles are gray.](five-parallelograms.png)
+
+The pictured solid attains the first bound. Its two sets of three corners are $(-2,1,0),(0,0,0),(0,2,0)$ and $(-2,1,1),(0,0,2),(0,2,2)$. Four more corners are obtained by adding $(4,0,1)$ to each of the four listed points with first coordinate zero. The checker enumerates every supporting plane through a noncollinear triple, recovers all nine faces and verifies exactly five parallelograms.
+
+## Why six are impossible
+
+Counting sides and applying Euler's formula gives seventeen edges and ten vertices. The complete atlas contains fourteen face layouts with these face sizes. For a cyclic quadrilateral $abcd$, being a parallelogram is equivalent to $x_a-x_b+x_c-x_d=0$. Its two diagonals then have the same midpoint.
+
+Fix a proposed set of six parallelograms. For any true face $F$, take an affine support function $h$ which vanishes on $F$ and is strictly positive at every other vertex. The proposed parallelogram identities hold for its ten values $h_v$. If an integer sum of the identities has nonnegative coefficients off $F$, at least one strictly positive, its value is positive. The identities make its value zero. This gives a contradiction using only integer addition. The checker exhibits one for all seven choices on each of thirteen layouts.
+
+The remaining layout, 620, consists combinatorially of a triangular prism and a cube glued along a quadrilateral side. Call the glued cycle the seam. Three of the four lateral cube faces are parallelograms whenever six of the seven actual quadrilaterals are. Each such face equates two consecutive vectors from the seam to the far face, so all four vectors equal a single vector $u$.
+
+If the two exposed prism sides are parallelograms, they equate the three vectors joining the triangular ends. If either exposed prism side is exceptional, the far cube face is a parallelogram. The seam is its translate and is itself a parallelogram. Together with the other exposed prism side it again equates the three vectors. Thus the triangular ends are translates in distinct supporting planes. Normalize an affine functional to equal zero on one end and one on the other. Translating a seam vertex on the lower end by $u$ lands strictly between the two planes, so the linear part of the functional is positive on $u$. Translating a seam vertex on the upper end by the same $u$ makes that value negative. This excludes six parallelograms on the final layout.
+
+## Why a single stable face and unstable corner require a third exception
+
+We tested all $\binom{7}{5}=21$ selections of five quadrilaterals on each of the fourteen layouts. The parallelogram equations and the supporting orientations of the faces give contradictions on 289 of the 294 selections. The five selections left by this test belong to just two layouts, 406 and 620. Existing, separately checkable equilibrium proofs exclude both for a uniform solid with the stated equilibrium counts. Thus at least three of its quadrilateral faces must lack one of the two opposite-side parallelisms. [Layout 406 proof](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-406-exclusion.zip) · [Layout 620 proof and illustration](prism-cube-seventeen.md)
+
+Here is the signed-volume check. Translate vertex zero to the origin. Integer row reduction gives a basis of the scalar coordinate solutions to the five parallelogram equations. If $p_v$ is the list of basis coordinates at vertex $v$, then every spatial realization is $x_v=L p_v$ for a linear map $L$ to three dimensions. A determinant of three spatial differences is a linear combination of the three-coordinate minors of the corresponding basis differences. Its coefficients are the three-column minors of $L$, shared by all determinants.
+
+For a face with consecutive vertices $a,b,c$, the determinant of $x_b-x_a,x_c-x_a,x_v-x_a$ vanishes for another vertex on that face. For every vertex off the face these determinants have the same strict sign, since the atlas lists all face cycles with consistent orientation. A global change of sign makes that sign positive. Each certificate adds an integer combination of zero determinants to a nonempty positive combination of strict determinants. Every coefficient of every unknown minor then cancels, giving the contradiction $0>0$.
+
+Extract the proof archive and run both standard-Python programs, first **e17dual_parallelogram_proof.py** and then **e17dual_parallelogram_orientation.py**, with the options **-B -S** before the filename. The first program independently generates the 633-type atlas, matches its face cycles, checks the supporting-plane contradictions and verifies the example. The second checks the signed-volume certificates. The equilibrium corollary additionally uses the two linked whole-layout proofs. [Download the checkers, atlas, exact certificates and example](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/two-triangle-parallelogram-faces.zip)
