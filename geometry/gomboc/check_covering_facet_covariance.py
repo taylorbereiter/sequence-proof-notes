@@ -45,7 +45,7 @@ def moment_ratio(points, faces, i, j, apex):
     u = slack(points, faces[i])
     v = slack(points, faces[j])
     assert all(a*b == 0 for a, b in zip(u, v))
-    mass = first_u = first_v = mixed = 0
+    mass = first_u = first_v = mixed = square_u = square_v = 0
     for face in faces:
         if apex in face:
             continue
@@ -59,7 +59,15 @@ def moment_ratio(points, faces, i, j, apex):
             first_u += w*su
             first_v += w*sv
             mixed += w*(su*sv + sum(u[h]*v[h] for h in ids))
+            square_u += w*(su*su + sum(u[h]**2 for h in ids))
+            square_v += w*(sv*sv + sum(v[h]**2 for h in ids))
     # E[U]=first_u/(4*mass), E[UV]=mixed/(20*mass).
+    # Multiply every covariance by 80*mass^2 to compare correlations exactly.
+    cu = 4*mass*square_u - 5*first_u**2
+    cv = 4*mass*square_v - 5*first_v**2
+    cuv = 4*mass*mixed - 5*first_u*first_v
+    assert cu > 0 and cv > 0 and cuv < 0 and 9*cuv**2 >= cu*cv
+    assert cu <= 3*first_u**2 and cv <= 3*first_v**2
     return Fraction(4*mass*mixed, 5*first_u*first_v)
 
 

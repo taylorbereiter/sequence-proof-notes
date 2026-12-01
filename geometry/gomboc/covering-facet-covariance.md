@@ -86,6 +86,25 @@ $$
 
 In a tetrahedron each face slack is a multiple of a barycentric coordinate. Distinct barycentric coordinates have means $1/4$ and joint mean $1/20$, which proves sharpness.
 
+### The angle between the two supporting planes
+
+The Pearson correlation between the two heights is at most $-1/3$. Indeed, for either nonnegative height function $U$ on a three-dimensional convex body, Berwald's inequality with exponents one and two gives $\sqrt{10\,\mathbb E U^2}\le4\,\mathbb EU$. Hence $\mathrm{Var}(U)\le3(\mathbb EU)^2/5$. Apply this separately to the two heights and use their negative covariance bound above. After an affine change of coordinates that makes the volume covariance the identity, the outward normals thus form an angle of at least $\arccos(-1/3)$, about $109.47^\circ$. A regular tetrahedron attains equality. [Berwald's inequality, theorem 2.3](https://doi.org/10.4153/s0008414x25101624)
+
+For a uniform solid with one stable and one unstable equilibrium, the ratio of the largest and smallest standard deviations along its principal axes is at most nine. Under an invertible linear map of condition number $k$, a pair of directions making angle $\theta$ can make angle at most $2\arctan(k\tan(\theta/2))$ in the image. To see this, restrict the map to their span and use its two singular directions. The angular derivative on the unit circle is $\alpha\beta/(\alpha^2\cos^2 t+\beta^2\sin^2 t)$, with $\alpha\ge\beta>0$. Its integral over an interval of length $\theta$ is largest when the interval is centered on the minor axis. The resulting integral is $2\arctan((\alpha/\beta)\tan(\theta/2))$, and $\alpha/\beta\le k$. [Principal-axis ratio bound](affine-spectral-covariance.md)
+
+Apply this to the physical normals with the map $\Sigma^{1/2}$. Their transformed half-angle has tangent at least $\sqrt2$. The actual angle between the outward normals therefore satisfies
+
+$$
+\theta\ \ge\ 2\arctan(\sqrt2/9),\qquad
+\frac{q_F\cdot q_G}{|q_F|\,|q_G|}\ \le\ \frac{79}{83}.
+$$
+
+There is an absolute separation as well. Normalize the physical inradius at the centroid to one, and let $q_0$ be the polar vector of a nearest face, so $|q_0|=1$. The variance bound gives $\lambda_{\min}(\Sigma)\le q_0^\mathsf T\Sigma q_0\le3/5$, hence $\lambda_{\max}(\Sigma)\le243/5$. For any $a,b\ge0$, positive semidefiniteness bounds the sum of the two variance terms $a^2 q_F^\mathsf T\Sigma q_F+b^2 q_G^\mathsf T\Sigma q_G$ below by $2ab/5$. Expanding the squared covariance norm of $a q_F-b q_G$ gives
+
+$$
+|a q_F-b q_G|^2\ \ge\ \frac{4ab}{243}.
+$$
+
 ### Seventeen-edge application
 
 In the seventeen-edge catalog, fourteen layouts under consideration have a pentagon and a hexagon meeting at one vertex and containing all ten corners between them. The same covariance inequality applies to every uniform realization of each of those layouts, irrespective of where its stable face and unstable vertex lie. It supplies one linear inequality on the physical covariance pair in each layout. A complete layout exclusion requires a further contradiction.
