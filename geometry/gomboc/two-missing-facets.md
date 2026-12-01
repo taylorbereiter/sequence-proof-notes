@@ -30,6 +30,24 @@ $$
 $$
 The coefficients $1-p,1-q$ are strictly positive.
 
+## Sharpness within each fixed type
+
+For either ordered choice $h,g$, the supremum of $w_{hg}$ over the original combinatorial type equals one. To see this, choose affine coordinates $(x,y,z)$ putting $g$ at $z=0$ and $P$ in $z\ge0$. Apply the invertible projective map
+$$
+ (x,y,z)\longmapsto
+ \left(\frac{x}{1+nz},\,\frac{y}{1+nz},\,\frac{nz}{1+nz}\right),\qquad n>0 .
+$$
+Its denominator is positive on $P$, so the transformed polyhedron has the same face lattice. All vertices of $g$ stay in place, while every vertex off $g$ tends to $e=(0,0,1)$. The transformed polytopes converge to the nondegenerate pyramid on $g$ with apex $e$. Their volume centroids converge to its centroid at height $1/4$, while the image of $A$ has height tending to 1. Thus the normalized facet slack $a$ of $g$ at $A$ tends to 4.
+
+The other facet $h$ has at least one vertex $v$ off $g$. The image of $v$ tends to $e$ too. After centering, the polytopes contain a common positive-radius ball for all sufficiently large $n$, since their support functions converge uniformly to those of a full-dimensional pyramid whose centroid is interior. Their normalized facet normals are consequently uniformly bounded. The slack $b$ equals the dot product of the normalized normal of $h$ with the vector from the image of $A$ to that of $v$, so $b\to0$. Hence $w_{hg}=(4-b)/a\to1$. Interchanging $g$ and $h$ proves sharpness for $w_{gh}$ on the same combinatorial type. The unmodified, strict inequalities hold at every finite $n$.
+
+**Simultaneous sharpness when the facets share an edge.** All three atlas types below have this property. Choose affine coordinates $(x,y,z)$ in which $y,z$ are nonnegative inward slacks of $g,h$ and $x$ varies along their common edge $E$. Use instead
+$$
+ (x,y,z)\ \longmapsto
+ \frac{(x,ny,nz)}{1+n(y+z)} .
+$$
+The endpoints of $E$ stay fixed on the $x$-axis. Every vertex off $E$ tends to $(0,p,1-p)$, where $p=y/(y+z)$. Vertices belonging to $g$ alone or $h$ alone give the two endpoints of this second segment. Thus the limiting body is a nondegenerate tetrahedron with these four vertices. Its centroid has $y=z=1/4$. At $A$ the ratio $p$ lies strictly between zero and one because $A$ misses both facets. The two normalized slacks at the transformed $A$ therefore tend to $4p$ and $4(1-p)$. Substitution into $w_{gh}=(4-a)/b,\ w_{hg}=(4-b)/a$ shows that **both** coefficients approach one along this single sequence. In particular, their sum and product have sharp suprema two and one, respectively, on each of the three types.
+
 ## Complete seventeen-edge census
 
 The exact atlas of all 633 ten-vertex, nine-face, seventeen-edge types has three such apexes, with one apex in each listed type. All facet numbers are zero-based in the ten-vertex atlas.
