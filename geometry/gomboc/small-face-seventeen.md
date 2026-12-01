@@ -4,17 +4,19 @@ Research directed by Taylor Bereiter. Proof development and computation with Ope
 
 Any candidate also has a path along actual edges through at least eight of its ten corners. An exhaustive calculation proves this for every convex polyhedron of uniform density with ten vertices and a unique unstable corner. [Eight-corner path and four-leaf theorem](primal-coupled-673.md)
 
-Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Fifteen further excluded patterns have smaller faces. These include all nine layouts with two hexagons. The **585 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Map 101 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-101-exclusion.zip) · [Map 306 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-306-exclusion.zip) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
+Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Eighteen further excluded patterns have smaller faces. These include all nine layouts with two hexagons. The **582 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Map 101 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-101-exclusion.zip) · [Map 306 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-306-exclusion.zip) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
 
 | Triangles | Quadrilaterals | Pentagons | Hexagons | Remaining patterns |
 |---:|---:|---:|---:|---:|
-| 6 | 0 | 2 | 1 | 13 |
+| 6 | 0 | 2 | 1 | 11 |
 | 2 | 7 | 0 | 0 | 14 |
 | 5 | 1 | 3 | 0 | 64 |
-| 4 | 4 | 0 | 1 | 71 |
+| 4 | 4 | 0 | 1 | 70 |
 | 3 | 5 | 1 | 0 | 103 |
 | 5 | 2 | 1 | 1 | 122 |
 | 4 | 3 | 2 | 0 | 198 |
+
+Map 304 has four triangles, four quadrilaterals and a hexagon. Its proof checks all 5,360 spanning trees, then resolves the remaining 4,182 combinations of vertex tree and stable face with 702 local certificates. Maps 225 and 485 each have six triangles, two pentagons and one hexagon. A second archive proves the exclusion of both layouts across 3,048 rooted vertex placements and 8,094 remaining stable-face choices. [Map 304 proof and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-304-exclusion.zip) · [Maps 225 and 485 proof and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-symmetric-four-six-caps.zip)
 
 Map 327 has one hexagon, four quadrilaterals and four triangles. Its separate certificate covers all 4,896 spanning trees, discharges all 24,758 residual choices of stable face and checks 147,246 positive definite integer matrix blocks before shared prerequisites. [Map 327 proof and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-327-exclusion.zip)
 
