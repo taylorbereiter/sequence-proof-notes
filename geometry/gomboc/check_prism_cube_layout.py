@@ -68,7 +68,9 @@ def check(maps):
     print('Only layout 530 has a triangular face with all three corners of degree four or more.')
     print('Three layouts have triangles sharing an edge. Only 522 has degree three at both unshared corners.')
     print('Triangles share an edge on precisely 406, 522 and 530; they meet in just one corner on 565 and 626.')
-    print('After the nine complete exclusions, one joining edge occurs on 557, 558 and 622; two occur on 592 and 623.')
+    remaining=set(disjoint_by_count[1]+disjoint_by_count[2])-{557,562,567}
+    assert remaining=={558,592,622,623}
+    print('After the ten complete exclusions, one joining edge occurs on 558 and 622; two occur on 592 and 623.')
 
 
 if __name__=='__main__':
