@@ -15,7 +15,7 @@ def cycle(f):
 
 def check(maps):
     assert len(maps)==633
-    cross_counts=Counter();selected=[]
+    cross_counts=Counter();selected=[];separated=[]
     for m,faces in enumerate(maps):
         if sorted(map(len,faces))!=[3,3,4,4,4,4,4,4,4]:continue
         tri=[set(f) for f in faces if len(f)==3];a,b=tri
@@ -23,7 +23,8 @@ def check(maps):
         count=sum((v in a and w in b) or (v in b and w in a) for v,w in edges(faces))
         cross_counts[count]+=1
         if count>=3:selected.append(m)
-    assert cross_counts=={'touch':5,0:1,1:4,2:3,3:1} and selected==[620]
+        if count==0:separated.append(m)
+    assert cross_counts=={'touch':5,0:1,1:4,2:3,3:1} and selected==[620] and separated==[593]
     faces=maps[620]
     prism=[(0,1,2),(3,4,5),(0,1,4,3),(2,0,3,5),(1,2,5,4)]
     seam=prism.pop();new=(6,7,8,9)
@@ -32,6 +33,7 @@ def check(maps):
     assert {cycle(order[i] for i in f) for f in prism+cube}=={cycle(f) for f in faces}
     print('14 layouts with two triangular and seven quadrilateral faces. Five have meeting triangles.')
     print('Disjoint triangle pairs joined by 0, 1, 2, 3 edges:',*[cross_counts[k] for k in range(4)])
+    print('Only layout 593 has no edge joining the disjoint triangles.')
     print('Only layout 620 has three joining edges. Its face cycles equal the glued prism and cube.')
 
 
