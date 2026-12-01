@@ -10,7 +10,7 @@ Assess equilibrium of a homogeneous convex three-polyhedron relative to its volu
 | 2 | More than 30.25% | More than 28.3% | More than 14.4% |
 | 3 | More than 16.35% | More than 12.2% | More than 6% |
 
-The first column incorporates the published certificate excluding 673 of the 719 ten-vertex rooted tree shapes. The other columns use elementary geometry and rational arithmetic. These bounds hold for every choice of uphill neighbors and every number of stable resting faces. [Previous shallow-hull bounds and definitions](shallow-hull-volume.md) · [46-shape prerequisite](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/ten-vertex-673-shadow-trees.zip) · [Exact proof and verifier](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-shallow-hull-tetrahedra.zip)
+The first column incorporates the published certificate excluding 673 of the 719 ten-vertex rooted tree shapes. The other columns use elementary geometry and rational arithmetic. These bounds hold for every choice of uphill neighbors and every number of stable resting faces. [Previous shallow-hull bounds and definitions](shallow-hull-volume.md) · [46-shape prerequisite](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/ten-vertex-673-shadow-trees.zip) · [Exact proof and corrected verifier](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-shallow-hull-tetrahedra-v2.zip)
 
 ## Projection inside a tetrahedron
 
@@ -33,3 +33,5 @@ $$J_*\ge J\ge Mt-\int_{P\setminus K}L=Mt+\int_KL\ge Mt+(1-M)A/4.$$
 For every $t<A/4$ this yields $M\ge (A/4-J_*)/(A/4-t)$. The verifier tries a finite rational grid of $t$ values and proves a strictly larger lower bound than each percentage in the table. The grid supplies concrete witnesses; optimality of its cutoffs is unnecessary.
 
 At ten corners the calculation checks all $2^8=256$ compositions of nine nonroot vertices into nonempty depth levels, then repeats with the 46 shape signatures in the cited prerequisite. For any number of corners, $A$ may be set to $1,5/8,1/4$ at depths one, two, three respectively. Run `python -B -S e17dual_502_volume_tail.py` after extracting the archive. The verifier uses the Python standard library.
+
+The first verifier could represent a zero divided difference as a Python floating-point zero. That allowed subsequent nonzero mixture values to inherit floating-point arithmetic. Version 2 retains rational zero throughout and checks the type of every computed upper bound. A new extraction reproduced all bounds and cutoff values in the table.
