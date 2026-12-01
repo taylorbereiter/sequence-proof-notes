@@ -1,0 +1,34 @@
+# How much must a near miss change shape?
+
+Research directed by Taylor Bereiter. Proof and computation with OpenAI Codex. December 1, 2026. External mathematical review is pending.
+
+**The 60-edge roof must change substantially to lose its second resting face.** Place the original and proposed solids at their respective volume centroids and allow any relative rotation and common comparison scale. If every radius of the redesign stays within 45.2876% of the corresponding original radius, the redesign still has at least two strictly stable faces. This applies even if every face and vertex is replaced. On three high-edge near misses, the same two-peak calculation gives much smaller barriers. These lower bounds measure the necessary size of a redesign. They do not show that any change of the tabulated size will succeed. [Compact roof coordinates](compact-35-to-60-edge-near-misses.md) · [Larger examples](descending-removals.md)
+
+| Starting solid | Equilibrium to remove | Enclosed peak-to-pass ratio | Necessary radial change, rounded down |
+| --- | --- | ---: | ---: |
+| 35-edge extra resting face | Stable | 49.930804–49.930805 | 96.0731% |
+| 35-edge extra corner | Unstable | 31.004301–31.004302 | 93.7508% |
+| 60-edge roof | Stable | 2.655484–2.655485 | 45.2876% |
+| 272-edge descending-removal solid | Unstable | 1.002587–1.002588 | 0.1291% |
+| 274-edge reverse 24/67 | Stable | 1.001303–1.001304 | 0.0651% |
+| 276-edge face-24 removal | Unstable | 1.001149–1.001150 | 0.0574% |
+
+## Radial distance and the edge graph
+
+Let $K$ be a convex polyhedron containing zero in its interior. Choose two vertices. Let $m$ be the smaller of their radii. Give each true edge the minimum Euclidean norm along its segment. Define $s$ as the maximum, over all edge paths between the chosen vertices, of the smallest edge value on that path. It is the highest radius at which the two marked points can still be connected without going closer to the center.
+
+The same threshold holds on the entire boundary. Fix a level $h>0$ and retain the portion at radius at least $h$. If the relative interior of a facet meets the open ball of radius $h$, choose a point of their intersection. Project the retained part of that facet away from that point onto its edges. This projection fixes the retained edges and is a deformation retraction there, since a ray leaving the ball cannot reenter it. If a facet interior misses the open ball, its whole polygon is retained and its boundary is connected. Retracting the cut facets and attaching whole facets along their connected perimeters leaves precisely the connectivity of the retained edge graph. In particular, two original vertices are connected at level $h$ precisely when an edge path between them has every edge value at least $h$.
+
+Suppose a centered redesign $L$ satisfies $aK\subseteq L\subseteq bK$ for $0<a\le b$. If $L$ has only one strictly unstable corner, any two points on its boundary of radii at least $am$ can be connected through its body at radii at least $am$. Indeed, from any nonvertex take a segment of increasing radius to a vertex, using its convex combination of vertices. From each vertex other than the unique maximum, some incident edge direction has nonnegative radial derivative. Strict convexity along that edge gives a path of strictly increasing radius to a new vertex. Iteration reaches the unique maximum. Applying this construction to the two directions of the marked vertices gives a path of directions on the sphere. Lifting those directions to the boundary of $K$ gives radii at least $am/b$, by the outer inclusion. Hence $m/s\le b/a$. For stable faces apply the same proof to the polar bodies, for which the sandwich bounds are $1/b,1/a$. A strictly unstable polar vertex corresponds to the perpendicular foot in the interior of a strictly stable primal face. [Polarity and monotone ascent](affine-spectral-covariance.md)
+
+If all centered radii agree with those of a rescaled reference within fractional error $\epsilon$, then $b/a\le(1+\epsilon)/(1-\epsilon)$. Thus removing the extra equilibrium requires $\epsilon\ge(m/s-1)/(m/s+1)$. The same marked pair requires an affine repair to have condition number at least $m/s$. For affine maps, directions correspond by $u\mapsto Tu/|Tu|$, and every intervening length is scaled between the extreme singular values. The polar uses $T^{-\mathsf T}$ with the same condition number. Neither conclusion prescribes a successful change.
+
+## A stronger use of the covariance test
+
+For a second check let $C$ be the uniform volume covariance matrix and $J=C^{-1/2}K$ for the centered seed $K$. The ratio $b_J=R(J)/r(J)$ is invariant under any invertible affine change of $K$, since the two whitened bodies differ by an orthogonal map. For one stable face it is necessary that $d_2/d_3\le b_J$, where $d_1\ge d_2\ge d_3$ are the principal standard deviations. For one unstable vertex the analogous condition is $d_1/d_2\le b_J$. For an affine redesign with linear part $T$, each singular value of $TC^{1/2}$ lies between the corresponding $d_i$ times the least and the greatest singular value of $T$. [Plane-section proof](affine-spectral-covariance.md)
+
+The 60-edge roof has $2.997145\le d_2/d_3<2.997146$, but its own whitened ratio satisfies $2.651049\le b_J<2.651050$. This explains how it passed the earlier threshold of three while failing the shape-specific necessary test. The two-peak calculation above imposes a stronger barrier and includes non-affine changes.
+
+Both checkers rebuild all true edges from the input halfspaces and integrate the actual volume centroid. The two-peak checker rounds centered coordinates down on a grid of spacing $2^{-88}$. In these grid units every interpolated edge point is within two of its endpoint-interpolated proxy. Taking a minimum on an edge and then a maximum of path minima each preserves that error bound. Process the proxy edges in descending order of their minimum norms. At each component merge the two representative peaks have a connecting path at that level, and there was none above it. The smaller peak and the merge level determine the marked ratio. Integer square-root enclosures and the two-unit error give the numerical intervals. The covariance checker evaluates $b_J^2=\max_v v^\mathsf TC^{-1}v\,\max_q q^\mathsf TCq$ on centered primal and polar vertices. [Barrier checker](check_radial_barrier.py) · [Whitening checker](check_whitened_screen.py) · [Inputs and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-radial-repair-barriers.zip)
+
+After extracting the archive run `python -B replay.py` with Python 3 and NumPy installed. The 272-, 274- and 276-edge examples descend from Tancredi Schettini Gherardini’s original solid. [Construction history](construction-history.md)
