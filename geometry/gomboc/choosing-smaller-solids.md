@@ -1,0 +1,38 @@
+# Choosing smaller self-righting solids by their proportions
+
+Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 1, 2026. External mathematical review is pending.
+
+Let K be the greatest distance from the volume centroid to a corner divided by the least distance from that centroid to a supporting face plane. For a uniform-density convex polyhedron with one nondegenerate stable and one nondegenerate unstable equilibrium, both excessive roundness and excessive elongation rule out constructions. The project’s universal upper limit is K ≤ 27. The following lower bounds on edges hold whenever K is at most the value in the left column. [Universal upper limit](fan-volume.tex) · [Sphere-coverage proof](sky-coverage.md)
+
+| Upper limit on K | Required edges |
+| ---: | ---: |
+| 1.048 | at least 626 |
+| 1.052 | at least 576 |
+| 1.075 | at least 396 |
+| 1.10 | at least 292 |
+| 1.105 | at least 278 |
+| 1.20 | at least 144 |
+| 1.25 | at least 114 |
+| 1.50 | at least 54 |
+| 1.75 | at least 34 |
+| 2.00 | at least 26 |
+
+The antipodal shadow path in the sphere-coverage proof needs at least π²/(2 log K) vertex endpoints. If it uses n endpoints and the solid has V vertices, its entire sphere coverage in units of 2π is at most
+
+    1 − 1/K + (log K) sqrt(2n)/π + (V−n) I(K).
+
+Here I(K) is the earlier upper bound on the area added by a single child cap. If this expression is below two for every permissible n at a particular V, then the solid has more than V vertices. Apply the same argument to the polar, which has the same ratio K and a single unstable vertex. This also gives more than V faces. Euler’s formula now gives at least 2V edges. The checker uses rational upper bounds for each term. Its logarithm enclosure sums a positive series for twice the inverse hyperbolic tangent with a geometric upper bound on the tail. [Run the table calculation](compact_radius_floor.py) · [Sharp cap-increment checker](check_sharp_cap_increment.py)
+
+## Applying the bound to a recent smooth family
+
+Two examples in Table 5 of Vincent Wesley Couey’s revised Sloan-phase preprint have β=1/40 and phase frequencies k=2 and k=3. Write z=cos θ, η=(3π/2)(z−z³/3), and P=η+a sin(kη). Their fourth-power radial function is 1+4β sin θ cos(φ−P). Their uniform centroid is the stated origin. Indeed the vertical first moment vanishes by azimuthal integration. The complex horizontal first moment is (2β/3) times the integral of exp(i(s+a sin(ks))) over a complete period, by performing the φ integral and substituting s=η. Shifting s by 2π/k multiplies this integral by exp(2πi/k), so it is zero for k=2 and 3. The minimum and maximum radial distances are attained at opposite equatorial directions, hence K⁴=11/9 and K<1.052. [Couey, Table 5 and the radial formula](https://arxiv.org/html/2604.17120v3#S6.SS2)
+
+Consequently every homogeneous prize-class polyhedron that retains K≤1.052 needs at least 576 edges. In particular, this holds for all sufficiently close convex polyhedral approximations of either example that have the required equilibria, since the volume centroid and centered radii converge. A successful shape substantially altered during simplification can leave this range. The result does not presume that a particular meshing procedure preserves the equilibrium counts.
+
+## Which constructions merit a closer look?
+
+Five exact uniform-density constructions have two stable faces, one saddle edge and one unstable corner. Their edge counts are 27, 28, 36, 37 and 132. The first three have K above 500, so they need a large change of proportions even to enter the admissible range. The 37-edge and 132-edge solids have K approximately 9.80 and 6.55, respectively. They are starting geometries for changing the unwanted second stable face while retaining the unstable corner. These observations place no upper bound on the prize minimum below the certified 278-edge example. [27-edge exact check](binary14-allpairs.json) · [Uniform-centroid radius calculation](measure_centered_radii.py) · [Current prize bounds](README.md)
+
+No invertible affine transformation of the 27-edge or 28-edge specimen can give the required equilibria. The two certificates cover all 14 possible unstable corners in each specimen. Their verifiers replay 5,055 and 7,508 branches ending in contradictions. Changing the face layout or moving the corners independently remains possible. [Affine exclusions and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-27-28-affine-orbit-exclusions.zip)
+
+Domokos and coauthors also described a 34-edge pyramid with two stable faces and one unstable corner. A shape in that family must cease to be a pyramid to meet the prize conditions, by the project’s theorem on homogeneous pyramids. [Published 34-edge example, Figure 11](https://arxiv.org/pdf/1810.05382#page=23) · [Pyramid obstruction](pyramids.pdf)
