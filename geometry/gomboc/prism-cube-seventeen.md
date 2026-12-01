@@ -62,6 +62,8 @@ Extract the 102,900,010-byte archive and run `python -B -S check_filtered_map.py
 
 ## The only two triangles must have disjoint vertex sets
 
+![Four atlas diagrams with the two triangular faces in amber. The two ruled-out layouts illustrate triangles that share an edge or just one corner. The lower examples have disjoint triangles joined by one or two edges, highlighted in teal.](seventeen-edge-triangle-contacts.png)
+
 **Suppose a uniform-density convex polyhedron with seventeen edges has exactly one stable face, one unstable corner and only nondegenerate equilibria. If exactly two of its faces are triangular, the triangles have six distinct corners, and exactly one or two edges join one triangle to the other.** Of the fourteen layouts with the required face sizes, three have triangles that share an edge and two have triangles that meet only at a vertex. The preceding theorem eliminated the first three. The two new full exclusions eliminate the second pair, layouts 565 and 626. The earlier connecting-edge result now applies to every possible case. Of the five layouts still under consideration, three have a single joining edge and two have a pair. [Face incidence and joining-edge enumeration](check_prism_cube_layout.py)
 
 | Layout | Spanning trees | Rooted placements after the initial tests | Choices including the stable face | Local certificates | Positive definite matrices before shared prerequisites |
