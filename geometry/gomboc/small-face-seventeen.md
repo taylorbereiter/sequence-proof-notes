@@ -6,6 +6,8 @@ Any candidate also has a path along actual edges through at least eight of its t
 
 A candidate also has a six-edge path ending at the unstable corner on which distances from the center of mass never decrease and at least five steps increase strictly. If adjacent corners have unequal radii, all six increases can be strict. [Six-edge climb and exact replay](six-rising-edges.md)
 
+At least one nontriangular face must lack 180-degree rotational symmetry in its own plane. With at most one such face, at most 22 layouts remain for a qualifying solid. [Complete face-symmetry classification and exact examples](seventeen-edge-central-faces.md)
+
 Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Forty-two further excluded patterns have smaller faces. These include all nine layouts with two hexagons and all fourteen with one hexagon and two pentagons. The **558 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Complete hexagon and two-pentagon proof](complete-hexagon-two-pentagons.md) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
 
 | Triangles | Quadrilaterals | Pentagons | Hexagons | Remaining patterns |
