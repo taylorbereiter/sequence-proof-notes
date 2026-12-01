@@ -75,6 +75,17 @@ Extract each archive separately and run `python -B -S check_filtered_map.py` ins
 
 ## Four remaining two-triangle layouts
 
-Layout 557, in which a single edge joins the two triangles, is also excluded. The full checker resolves 1,784 rooted placements and 4,846 choices including the stable face. It verifies 783 local certificates with 45,179 positive definite integer matrices before the shared prerequisites. Two remaining layouts have a single joining edge (558 and 622) and two have a pair (592 and 623). [Classification checker](check_prism_cube_layout.py)
+Layout 557, in which a single edge joins the two triangles, is also excluded. The full checker resolves 1,784 rooted placements and 4,846 choices including the stable face. It verifies 783 local certificates with 45,179 positive definite integer matrices before the shared prerequisites. At this stage, two remaining layouts had a single joining edge (558 and 622) and two had a pair (592 and 623). [Classification checker](check_prism_cube_layout.py)
 
 Extract the 74,379,356-byte proof and run `python -B -S check_filtered_map.py`. Its SHA-256 is `b45da4521e69ecc04e28a325ad870354aec53918bded8d7cf16ad91022e8d4a3`. [Layout 557 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-557-exclusion.zip)
+
+## Every corner has degree three or four
+
+**If a uniform convex polyhedron with seventeen edges, nondegenerate equilibria, one stable face and one unstable corner has exactly two triangular faces, then exactly six corners have three incident edges and the other four corners have four. A four-edge corner on one triangle is joined by a true edge to a four-edge corner on the other.** Of the fourteen possible face layouts, only 592 and 622 remain. In 592 two edges join the triangles. In 622 there is just one. These counts follow from inspecting their actual face cycles. [Face-connection checker](check_prism_cube_layout.py)
+
+| Newly excluded layout | Rooted placements | Choices including the stable face | Local certificates | Positive definite integer matrices before shared prerequisites |
+|---:|---:|---:|---:|---:|
+| 558 | 1,547 | 4,307 | 1,364 | 72,512 |
+| 623 | 2,086 | 6,156 | 909 | 45,675 |
+
+Extract each archive separately and run `python -B -S check_filtered_map.py`. The layout 558 archive has 119,827,854 bytes and SHA-256 `f960d5dd01345c1aa35d5bf48cfa793c65ef475a67d2e6eecc996dc031600a04`. The layout 623 archive has 77,252,983 bytes and SHA-256 `26350dbfbf0de24a0cae647e8a2c9586c00ca6b6f35d2e15cbde230fe7fbe5f7`. [Layout 558 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-558-exclusion.zip) · [Layout 623 proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-layout-623-exclusion.zip)
