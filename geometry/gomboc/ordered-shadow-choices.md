@@ -41,10 +41,19 @@ On the polar side use one vector $q_f$ per supporting plane $q_f\cdot x=1$. A di
 
 Reading the seven surviving diagrams gives a further restriction. If ten comparisons occur, **all branching belongs to the two faces whose supporting planes are farthest from the centroid**. In four diagrams only the last face has a choice, among three parents. In the other three, each of the last two faces has two choices. Each of the other six nonroot faces has a unique parent. Here ties may be ordered arbitrarily, since no comparison joins equal-length vectors. The seven full diagrams are in `remaining-ten.json` in the weighted proof archive. For a seventeen-edge candidate the polar bound also leaves at least seven true polar edges with strictly interior feet.
 
+## Eight further obstructions with fourteen corner arrows
+
+Even after restricting to fourteen outward moves, some collections are impossible for **every** homogeneous ten-corner polyhedron with a unique unstable corner. The supplement gives eight such collections, with no requirements on the edge count, the number of stable faces, or the radii order of unrelated corners. The specified comparisons may use nonadjacent corners. Each file lists ten bit masks: bit $j$ of mask $i$ requires $x_j$ to be an available parent of $x_i$. Unspecified arrows may be present.
+
+Here is the centroid argument used in the supplement. Cone the triangulated boundary to any chosen corner $x_h$. Summing the tetrahedral centroids gives $x_h+\sum_{i\ne h}w_{hi}x_i=0$. The $w_{hi}$ sum to three and each lies in $[0,1]$, since it is a sum of fractions of total volume over triangles containing $i$. The three tested choices of $h$ must use the same matrix of scalar products $G$. Order the labels so the designated root is zero and scale its squared radius to one. For each coefficient the two matrices $w_{hi}G$ and $(1-w_{hi})G$ are positive semidefinite and sum to $G$. This gives 55 matrix blocks, and the vector centroid identity can be tested against all ten corners.
+
+The checker imposes the required arrows, the angular inequalities for every tree selected from them, and the opposite weak inequality whenever a proposed additional arrow permits a directed cycle or an excluded tree. Integer certificates contradict the normalized root radius in all eight cases. For each positive matrix multiplier the checker verifies the pivots by exact reverse elimination. It charges padding and rounding using $|G_{ij}|\le1$ and the fact that each weight and its complement sum to one. In total 440 positive definite integer matrices pass. [Eight certificates](fourteen-arrow-obstructions.zip) · [Standalone verification script](check_fourteen_arrow_obstructions.py)
+
 ## Reproduction
 
 Download the two original tree-proof archives and run the verifier with assertions enabled. It authenticates both archives, reads their certified survivor lists and repeats the enumeration using only the Python standard library. The original archives include the independent checks of the tree exclusions on which this calculation relies. [Nine-face archive](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-280-polar-shadow-trees.zip) · [Ten-corner archive](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/ten-vertex-673-shadow-trees.zip) · [Enumeration and geometry verifier](check_ordered_shadow_choices.py)
 
 ```
 python -B -S check_ordered_shadow_choices.py gomboc-280-polar-shadow-trees.zip ten-vertex-673-shadow-trees.zip
+python -B -S check_fourteen_arrow_obstructions.py ten-vertex-673-shadow-trees.zip
 ```
