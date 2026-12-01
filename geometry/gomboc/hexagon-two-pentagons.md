@@ -1,27 +1,22 @@
-# Two seventeen-edge layouts with a hexagon and two pentagons
+# A seventeen-edge solid with a hexagon and two pentagons cannot be mono-monostatic
 
-Research directed by Taylor Bereiter. Proof development with OpenAI Codex. December 1, 2026. Computational preprint. External mathematical review is pending.
+Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 2026. Computational preprint. External mathematical review is pending.
 
-A convex polyhedron of uniform density is *mono-monostatic* if it has exactly one stable resting face and one unstable balancing corner. Throughout this result all equilibria are nondegenerate. **Two entire layouts, catalogued as 225 and 485, cannot be mono-monostatic.** Changing their edge lengths, face angles or proportions preserves this exclusion as long as the same faces and edges meet. [Complete proof for both layouts](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-symmetric-four-six-caps.zip)
+**No uniform convex polyhedron with ten corners, seventeen edges, a hexagonal face, two pentagonal faces and six triangular faces has precisely one stable resting face and one unstable balancing corner with nondegenerate equilibria.** This covers every choice of coordinates, face angles and edge lengths realizing those face sizes.
 
-## Recognizing the two layouts
+Among the 633 possible ten-corner face layouts with seventeen edges, exactly fourteen have this list of face sizes. Their three larger faces meet in a belt. Removing those three faces divides the six triangles into two groups connected by shared edges. The numbers of distinct corners in the groups give the three cases in the table.
 
-Among convex polyhedra with ten corners and seventeen edges, fourteen layouts consist of one hexagon, two pentagons and six triangles. The three polygonal faces form a belt. Removing them leaves two groups of triangles, called caps, with triangles connected through shared edges. Exactly two layouts satisfy both of the following conditions.
+| Corners in the two groups | Complete list of excluded layouts | Rooted corner choices | Choices including stable face | Integer matrix checks |
+|---|---|---:|---:|---:|
+| Three and seven | 75, 121, 159, 238 | 5,725 | 15,029 | 249,421 |
+| Four and six | 81, 102, 155, 224, 225, 485 | 8,140 | 22,351 | 326,481 |
+| Five and five | 38, 42, 47, 101 | 5,365 | 15,137 | 203,250 |
+| **Total** | **14 layouts** | **19,230** | **52,517** | **779,152** |
 
-- The two caps have four and six distinct corners.
-- Some permutation of the corners other than the identity preserves which corners, edges and faces meet.
+The checker regenerates the full graph atlas, derives the fourteen layouts and enumerates their complementary rooted vertex and face trees. It first checks the shared prerequisites classifying the possible abstract trees. Across the fourteen layouts, 19,230 rooted vertex assignments and 52,517 choices including the resting face survive the preliminary screens. The verifier checks all of them using 9,928 distinct local certificates and 779,152 integer positive-definiteness tests, in addition to the shared prerequisites.
 
-In each layout the four-corner cap consists of two triangles and the six-corner cap consists of four. The larger cap distinguishes the layouts. In 225 its four triangles make a chain, each sharing an edge with the next. In 485 one central triangle shares one edge with each of the other three. The theorem covers realizations with unequal lengths and angles, including ones with no geometric symmetry.
+The new whole-layout exclusions completing the class are 121, 159 and 238. Each realization of each of these and the eleven preceding layouts is excluded. The complete archive includes the proofs for all fourteen, so it can be checked in isolation. [Earlier four- and six-corner proof](four-six-corner-caps.md) · [Earlier two-five-corner proof](five-corner-caps.md)
 
-## What the proof checks
+Extract the archive and run `python -B -S e17dual_bound_shape_check.py` with assertions enabled. [Complete proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagon-two-pentagons-exclusion.zip)
 
-The verifier reconstructs all 633 ten-corner, seventeen-edge layouts. For each of the two selected layouts, complementary spanning trees encode necessary conditions for an unstable corner and a stable face about the volume centroid. The archive includes the exact proofs that reduce the possible tree shapes, then verifies the remaining geometric contradictions using integer arithmetic.
-
-| Layout | Spanning trees | Rooted assignments after earlier exclusions | Stable-face choices across those assignments | Integer matrix checks for the layout |
-|---|---:|---:|---:|---:|
-| 225 | 4,557 | 1,402 | 3,840 | 35,337 |
-| 485 | 4,810 | 1,646 | 4,254 | 44,722 |
-
-The two layouts use 1,322 distinct local proof files. Extract the 54,010,408-byte archive and run `python -B -S e17dual_bound_shape_check.py`. Its SHA-256 is `62525de47b835388f41d89946eb9854c9f7be204a257da50379e2ea2d3b6e25e`. [Download the proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-symmetric-four-six-caps.zip)
-
-A separate proof for layout 485 uses the earlier tree exclusions and checks a larger set of 8,290 rooted assignments and 26,958 stable-face choices. Its 3,774 proof files require 199,615 integer matrix checks in addition to shared prerequisites. Its SHA-256 is `b14d6d718c244e97e998f9625dec497d00a5c73b3bb123de98e75fa6291a18c1`. [Download the separate layout 485 proof](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-485-exclusion.zip)
+The archive contains 310,355,292 bytes and has SHA-256 `7eac3c1d45a60760c76c2fe439b86809763b91b53a6e534a3dce5592348b9292`.
