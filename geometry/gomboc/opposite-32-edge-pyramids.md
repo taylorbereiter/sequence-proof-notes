@@ -1,0 +1,9 @@
+# Two 32-edge pyramids with opposite extra equilibria
+
+Research directed by Taylor Bereiter. Construction and exact verification with OpenAI Codex. December 1, 2026. Computational research note awaiting external mathematical review.
+
+Two uniform-density convex pyramids have the same face pattern and opposite near misses. One can rest stably on two faces and balance unstably on one corner. The other has one stable resting face and two unstable corners. Each has exactly one saddle equilibrium, 17 vertices, 32 edges and 17 faces. The coordinates and two independent exact equilibrium checks are public. [Download the 32-edge pyramids and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-opposite-32-edge-pyramids.zip)
+
+The common base has 16 sides. Its hub-and-rim graph admits 32 incidence-preserving identifications between the two specimens, and another 32 after vertices and faces are interchanged. A continuous deformation connects the specimens while keeping all 32 edges. The proof checks convexity along the entire path. Both verifiers also calculate the physical equilibria at 51 rational samples. Early in the central interpolation, two stable faces coexist with nine unstable corners. A later sample has two of each. The final pyramid has one stable face and two unstable corners. [Exact deformation and sample table](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-opposite-32-edge-pyramids.zip)
+
+The pyramid theorem explains what prevents the desired crossing. Every homogeneous convex pyramid has at least two strictly stable faces or at least two strictly unstable vertices. This also covers every point between sampled shapes. A successful construction must leave the pyramid family. [Pyramid theorem and proof](pyramids.pdf)
