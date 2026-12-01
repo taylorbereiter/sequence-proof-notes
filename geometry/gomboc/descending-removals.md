@@ -1,5 +1,7 @@
 # Following the smaller shapes with one extra equilibrium
 
+All 26 distinct smaller one-extra shapes in the two-removal census have also been ruled out under arbitrary invertible stretches and shears. Two implementations checked 60,527 terminal boxes on these geometries. This result supplies a stopping point for global affine repair of this group. [Full certificate and reconstructible census](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-two-removal-near-miss-affine-census.zip)
+
 Research directed by Taylor Bereiter with OpenAI Codex. December 1, 2026. External mathematical review is pending.
 
 An exact search found a homogeneous 272-edge polyhedron with 126 faces, 148 vertices, one stable face, one saddle and two unstable corners. A separate proof covers every possible reference point satisfying the necessary depth bounds for a uniform centroid in this fixed body. Every such point has at least two stable faces or at least two unstable corners. Replacing a piece of the geometry is therefore necessary to repair this shape while preserving uniform density. [Coordinates, full census and center proof](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-descending-removal-census.zip)

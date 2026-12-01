@@ -1,5 +1,7 @@
 # Bounds on mono-monostatic polyhedra
 
+Two triangulated boundary patterns suffice to represent all 633 ten-vertex layouts at 17 edges. Two geometric certificates on triangulated patterns already apply to 871 specified rooted placements. Separately, exact polynomial tests now search whole intervals of shapes constructed by blending two solids. They detected a qualifying 384-edge positive control and excluded every mixing ratio in five smaller families. The bounds for the minimum remain 17 and 278. [Two-template theorem and replays](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-global-triangulation-cover.zip) · [Continuously varying constructions](whole-blend-search.md)
+
 Every bounded solid made by moving the 14 walls of Reshetov’s polyhedron parallel to themselves has at least two unstable corners. This remains true even if each retained wall tilts independently by up to 0.4 degrees. A successful redesign must introduce an edge more than 15 degrees from all 91 original intersection directions. [Proof, source coordinates and exact checks](reshetov-directions.md)
 
 Starting from all 26 distinct smaller shapes with one extra equilibrium in the two-removal census, we checked 8,868 further face or corner removals along paths of decreasing edge count. The 272-edge near miss has one stable face and two unstable corners. Its geometry forces an extra equilibrium for every center satisfying the necessary uniform-density bounds. [The 272-edge shape and complete continuation search](descending-removals.md)
