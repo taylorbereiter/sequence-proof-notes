@@ -37,6 +37,33 @@ def verify_matrix(W,s,X):
     assert sum(W[i][j]*W[j][i] for i,j in combinations(range(n),2))==6
 
 
+def verify_lifted_bounds(vertices, facets, tris, masses, polar, face_centers, weights):
+    volume = sum(masses)
+    cov = [[F(0) for _ in range(3)] for _ in range(3)]
+    for mass, (_, a, b, c) in zip(masses, tris):
+        points = [vertices[k] for k in (a, b, c)]
+        total = tuple(map(sum, zip(*points)))
+        for r in range(3):
+            for k in range(3):
+                moment = total[r]*total[k] + sum(p[r]*p[k] for p in points)
+                cov[r][k] += mass*moment/(20*volume)
+    def cov_product(u, v):
+        return sum(u[i]*dot(row, v) for i, row in enumerate(cov))
+    for i, q in enumerate(polar):
+        variance = cov_product(q, q)
+        assert variance <= F(3, 5)
+        assert (variance == F(3, 5)) == (len(vertices)-len(facets[i]) == 1)
+        for j, x in enumerate(polar):
+            side = (1+cov_product(q,x))*weights[j]*(1-dot(q,face_centers[j]))
+            assert side <= F(4, 5)
+            assert (side == F(4, 5)) == (i != j and len(vertices)-len(facets[j]) == 1)
+    points = [tuple(-v/3 for v in q) for q in polar] + [(F(0),)*3]
+    points.extend(tuple((a+b)/2 for a,b in zip(p,q)) for p,q in combinations(polar,2))
+    for q in points:
+        for j, x in enumerate(polar):
+            assert (1+cov_product(q,x))*weights[j]*(1-dot(q,face_centers[j])) <= F(4,5)
+
+
 def check(planes):
     vertices=set()
     for a,b,c in combinations(planes,3):
@@ -74,7 +101,8 @@ def check(planes):
         for j,w in enumerate(row):
             assert w<=4*s[j]
             if facets[i]&facets[j]:assert 3*w<=8*s[j]
-    print(nv,'vertices and',nf,'facets: both matrix identities and the weight bounds passed.')
+    verify_lifted_bounds(X,facets,tris,mc,P,C,s)
+    print(nv,'vertices and',nf,'facets: both matrix identities and lifted weight bounds passed.')
 
 
 if __name__=='__main__':
