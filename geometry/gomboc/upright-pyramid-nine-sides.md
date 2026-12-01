@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Proof development with OpenAI Codex. December 2026. Computational preprint. External mathematical review is pending.
 
+**Subsequent result.** The same planar and pyramid conclusions now hold for a base of up to ten sides. [Ten-sided proof and replay](upright-pyramid-ten-sides.md)
+
 Let a homogeneous solid be a three-dimensional pyramid over a convex polygon with at most nine true corners. Suppose the orthogonal projection of its apex onto the base plane belongs to the closed base polygon. **The pyramid has at least two strictly unstable corners about its volume centroid, whatever its height.**
 
 The proof gives a planar statement. For any point $p$ of a convex polygon $K$ with at most nine sides, write $g$ for the uniform area centroid of $K$. Relative to $c=(3g+p)/4$, the polygon has at least two strictly unstable corners. The reference point $c$ is exactly the projection of the volume centroid of a pyramid with apex over $p$.
