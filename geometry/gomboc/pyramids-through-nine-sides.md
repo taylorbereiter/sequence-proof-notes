@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Proof development with OpenAI Codex. December 2026. Computational preprint. External mathematical review is pending.
 
+A subsequent proof covers all ten-sided bases and establishes a lower bound of eleven base sides. [Ten-sided pyramid theorem](pyramids-through-ten-sides.md)
+
 Consider the convex hull of any convex polygon with three through nine true corners and any point outside its plane. Give the resulting pyramid uniform volume density. **It can balance unstably at two or more distinct corners about its own center of mass.** The proof works for an apex at any height and lateral displacement, allows other degenerate equilibria, and places no condition on the number of stable resting faces.
 
 Consequently, a pyramid with one strictly unstable corner would need a base of at least ten sides and at least twenty edges. Published homogeneous lattice examples with one unstable equilibrium have a seventeen-sided base; the exact minimum remains undecided by this proof. [*Homogeneous, Monostatic Lattice Polyhedra, or the Magic Pyramid with 17 Sides*](https://real.mtak.hu/229740/)

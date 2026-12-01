@@ -4,7 +4,7 @@ Research directed by Taylor Bereiter. Construction and exact verification with O
 
 **A homogeneous convex lattice pyramid with 15 vertices, 28 edges and 15 faces can balance unstably on precisely one corner.** It can rest stably on two faces, its fourteen-sided base and one triangular side. It has one saddle edge. These counts give upper bounds of fifteen for both the minimum number of vertices and the minimum number of faces of a homogeneous mono-unstable polyhedron. The exact minima remain open.
 
-Regős gave uniform lattice pyramids with seventeen base sides and eighteen vertices. The present example also reduces the thirty-two edges of this project's previous mono-unstable pyramid to twenty-eight. The separate project exclusion of pyramids through nine base sides places the minimum base size for a mono-unstable pyramid between ten and fourteen, inclusive. The Gömböc prize requires a unique stable face as well. [Regős, 2025](https://doi.org/10.1556/096.2025.00142) · [Earlier 32-edge construction](opposite-32-edge-pyramids.md) · [Exclusion through nine base sides](pyramids-through-nine-sides.md)
+Regős gave uniform lattice pyramids with seventeen base sides and eighteen vertices. The present example also reduces the thirty-two edges of this project's previous mono-unstable pyramid to twenty-eight. The project's exclusion of pyramids through ten base sides places the minimum base size for a mono-unstable pyramid between eleven and fourteen, inclusive. The Gömböc prize requires a unique stable face as well. [Regős, 2025](https://doi.org/10.1556/096.2025.00142) · [Earlier 32-edge construction](opposite-32-edge-pyramids.md) · [Exclusion through ten base sides](pyramids-through-ten-sides.md)
 
 ## An integer example
 

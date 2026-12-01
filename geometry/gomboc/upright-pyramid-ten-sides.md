@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 2026. Computational preprint awaiting external mathematical review.
 
+A subsequent proof uses this planar theorem to cover every apex position for a ten-sided base. [Pyramid theorem for arbitrary apex positions](pyramids-through-ten-sides.md)
+
 Let $K$ be any convex polygon with at most ten sides. Let $g$ be its uniform area centroid, choose any $p\in K$, and put $c=(3g+p)/4$. **At least two distinct corners of $K$ are strictly unstable relative to $c$.** At such a corner $x$, the line through $x$ perpendicular to $x-c$ touches $K$ only at $x$.
 
 For a uniform pyramid over $K$ whose apex projects onto $p$, this proves that at least two base corners are strictly unstable about the solid's own center of mass. It holds at every positive height, including when $p$ belongs to the boundary, and places no condition on the number of stable equilibria. It raises the previous nine-sided planar theorem to ten.
