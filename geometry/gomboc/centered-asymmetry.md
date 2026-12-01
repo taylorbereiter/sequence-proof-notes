@@ -8,14 +8,14 @@ The proof gives two tests. Measured from the mass centroid, the ratio of opposit
 
 Stronger containment gives the following necessary edge counts. The table gives lower bounds, with no claim that they can be attained.
 
-| Inner linear scale | Minimum number of faces | Minimum number of corners | Minimum number of edges |
-|---:|---:|---:|---:|
-| 5/6 | 11 | 11 | 20 |
-| 90% | 17 | 17 | 32 |
-| 95% | 34 | 34 | 66 |
-| 99% | 165 | 165 | 328 |
+| Inner linear scale | Edge floor from one path | Edge floor using the earlier two-path theorem |
+|---:|---:|---:|
+| 5/6 | 20 | 22 |
+| 90% | 32 | 42 |
+| 95% | 66 | 92 |
+| 99% | 328 | 552 |
 
-The table uses only the single-path estimate below. With the earlier two-path result one obtains at least **478 edges** at 99% scale, since the centroid comparison gives asymmetry at most $10099/9801<1.035$. [Two-path table and exact proof](affine-symmetry-edge-bounds.md)
+For the construction search, a **98.13%** inner scale already requires **at least 280 edges**. A **98.2%** inner scale requires **at least 292**. Neither family can improve the project's verified 278-edge example. These follow by inserting the rational bound $t^{-2}+t^{-1}-1$ proved below into the published two-path calculation. For example, $t=491/500$ gives $s\le254419/241081$ and requires at least 147 corners and 147 faces. [Two-path theorem](affine-symmetry-edge-bounds.md) · [Earlier exact implementation](asymmetry_edge_floor.py)
 
 ## An affine test at each proposed equilibrium
 
@@ -113,5 +113,7 @@ Such a point rules out every affine image of a 17-edge candidate. In fact, for $
 Start with the cube $[-12,12]^3$. Replace $(12,12,12)$ by the three permutations of $(9,12,12)$, and replace $(-12,-12,-12)$ by $(-12,-11,-23/2)$. The convex hull has ten vertices, seventeen edges and nine faces. It contains $[-10,10]^3$, so no invertible affine image of this example can qualify. Its odd number of faces already rules out exact central symmetry.
 
 Run **python -B -S check_centered_asymmetry.py**. The standard-library checker proves the single-path table thresholds and all crossing inequalities using rational enclosures for cosine, reconstructs the supporting planes and edges of the example and verifies both containments. The earlier size and latitude results are linked above. [Exact checker](check_centered_asymmetry.py)
+
+When running from this repository, add **--two-path** to replay the stronger edge floors with the earlier proof modules.
 
 To screen a specific realization, pass a JSON file as an additional argument. Give all corners as triples in the array named **vertices**, and all facet inequalities as rows $[a,b,c,h]$ in **planes**, meaning $ax+by+cz\le h$. Integers, decimal numbers and fraction strings are accepted. The program uses exact arithmetic and returns a certifying center whenever the test applies. A failed screening condition leaves that realization undecided by this test.

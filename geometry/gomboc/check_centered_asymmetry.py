@@ -143,7 +143,15 @@ if __name__ == "__main__":
     check_table()
     check_hull()
     check_seventeen_crossing()
-    for filename in sys.argv[1:]:
+    arguments = sys.argv[1:]
+    if "--two-path" in arguments:
+        from asymmetry_edge_floor import edge_floor
+        for t, n in [(Q(5, 6), 12), (Q(9, 10), 22), (Q(19, 20), 47),
+                     (Q(9813, 10000), 141), (Q(491, 500), 147), (Q(99, 100), 277)]:
+            assert edge_floor(t**-2 + 1/t - 1) == (n, 2*n-2)
+            print(t, "inner scale, two-path bound:", 2*n-2, "edges required")
+        arguments.remove("--two-path")
+    for filename in arguments:
         data = json.loads(Path(filename).read_text(), parse_float=Q)
         vertices = [tuple(map(Q, p)) for p in data["vertices"]]
         planes = [(tuple(map(Q, row[:3])), Q(row[3])) for row in data["planes"]]
