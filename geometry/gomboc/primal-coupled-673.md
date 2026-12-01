@@ -1,0 +1,9 @@
+# Eight of the ten corners lie on one path
+
+Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. Computational preprint, pending external review.
+
+Suppose a convex polyhedron of uniform density has ten corners and just one unstable balance point. From every other corner, choose an incident edge along which distance from the center of mass initially increases or has zero derivative. Following these edges leads to the unique unstable corner. Whatever permitted choices are made, the resulting tree has at most four leaves and contains an undirected path through at least eight of the ten corners. The unstable corner can lie inside that path. The statement applies for any number of faces or edges.
+
+There are 719 distinct ways to arrange ten vertices in a rooted tree, up to relabeling. This proof rules out 673. Every exclusion also applies when the proposed parent links run between nonadjacent corners, provided the same radial derivative inequalities hold. Of the 46 shapes left open, five have two leaves, 22 have three and 19 have four. Their longest paths have seven, eight or nine edges, in respectively 22, 19 and five shapes. These counts describe necessary conditions. Whether a solid realizes any given surviving shape remains a separate question.
+
+The earlier calculation excluded 588 shapes. The 85 new exclusions use the same center of mass expressed through tetrahedra from several different corners. The checker independently regenerates the tree shapes, replays the earlier exclusions, and checks the 85 new certificates using 5,791 positive definite integer matrices. Extract the archive and run `python -B -S check_coupled_primal_673.py`. Its SHA-256 is `3fc56299270fae99f36ef500ddb66148d2b31abd1cbf92c1fb5e3777adad75a4`. [Proof, certificates and verifier](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/ten-vertex-673-shadow-trees.zip)
