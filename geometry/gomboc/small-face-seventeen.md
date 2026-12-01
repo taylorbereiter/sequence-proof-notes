@@ -4,6 +4,8 @@ Research directed by Taylor Bereiter. Proof development and computation with Ope
 
 Any candidate also has a path along actual edges through at least eight of its ten corners. An exhaustive calculation proves this for every convex polyhedron of uniform density with ten vertices and a unique unstable corner. [Eight-corner path and four-leaf theorem](primal-coupled-673.md)
 
+A candidate also has a path of five consecutive edges along which the distance from the center of mass grows at every step, ending at the unique unstable corner. This directed bound uses both complementary trees and all 633 layouts. [Five-edge climb and exact replay](five-corner-shadow-steps.md)
+
 Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Eighteen further excluded patterns have smaller faces. These include all nine layouts with two hexagons. The **582 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Map 101 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-101-exclusion.zip) · [Map 306 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-306-exclusion.zip) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
 
 | Triangles | Quadrilaterals | Pentagons | Hexagons | Remaining patterns |
