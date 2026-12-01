@@ -1,0 +1,11 @@
+# The corner where the three triangles meet in layout 502
+
+Research directed by Taylor Bereiter. Proof development and exact computation with OpenAI Codex. December 2, 2026. Computational preprint awaiting external mathematical review.
+
+**Suppose a uniform convex solid has layout 502 and just one stable resting face. The corner shared by its three triangular faces cannot be its only unstable corner.** This conclusion applies to every realization of the layout, with no prescribed lengths, angles or symmetry. Its other nine corners remain possible locations for a unique unstable equilibrium under this theorem.
+
+The face cycles of this ten-vertex, seventeen-edge layout are `687`, `698`, `067`, `1782`, `2893`, `0496`, `07154`, `1235` and `3945`. Thus the marked corner has label 6. Layout 502 is distinguished combinatorially among the remaining layouts by the pentagonal bipyramid obtained after removing any independent triple of simple corners. [Corner-deletion census](seventeen-edge-corner-cores.md)
+
+For a hypothetical qualifying solid, orient a spanning tree toward its unstable corner and the complementary dual tree toward its stable face. The checker enumerates all 5,896 spanning trees of the given face map with corner 6 fixed. After testing rooted tree shapes and tetrahedral projection bounds, 186 marked trees remain, representing 607 possible combinations with a stable face. Tetrahedral volume and centroid identities exclude every remaining choice. The exact replay verifies 19,382 integer matrix blocks in these 186 proofs, another 2,550 in 32 shared certificates, six rational projection masks, and the included prerequisite classifications.
+
+Extract the proof archive and run `python -B -S e17dual_502_six_check.py`. An optional worker count after the filename parallelizes the independent final checks. The archive contains the geometric arguments, input face list and certificate data. Its SHA-256 digest is `ec31fec823ca449cb32edd89dc4425f80dee99b0fdc8b47c4b58d2760d1092a1`. [Standalone proof and replayer](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-seventeen-edge-502-triple-triangle-corner.zip) · [Earlier open family of realizations excluded at every corner](layout-502-unrestricted-affine-family.md)
