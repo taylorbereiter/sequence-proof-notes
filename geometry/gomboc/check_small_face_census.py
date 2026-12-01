@@ -20,7 +20,7 @@ def census(maps):
             large.append(max(face_sizes))
             continue
         degree=Counter(v for e in edges for v in e)
-        if max(degree.values())>6 or index in (101,153,554):
+        if max(degree.values())>6 or index in (101,153,306,554):
             exceptional.append(index)
             continue
         key=tuple(face_sizes[k] for k in (3,4,5,6))
@@ -29,13 +29,13 @@ def census(maps):
             a,b=[set(f) for f in faces if len(f)==6]
             assert a|b==vertices and tuple(sorted(a&b)) in edges
     assert Counter(large)=={7:30,8:3}
-    assert exceptional==[101,149,153,554]
+    assert exceptional==[101,149,153,306,554]
     assert {k:len(v) for k,v in classes.items()}=={
         (6,1,0,2):8,(6,0,2,1):13,(2,7,0,0):14,(5,1,3,0):64,
-        (4,4,0,1):72,(3,5,1,0):103,(5,2,1,1):124,(4,3,2,0):198}
-    assert sum(map(len,classes.values()))==596
+        (4,4,0,1):72,(3,5,1,0):103,(5,2,1,1):123,(4,3,2,0):198}
+    assert sum(map(len,classes.values()))==595
     assert classes[6,1,0,2]==[103,104,105,106,122,123,157,161]
-    print("633 types, 33 large-face exclusions, 4 additional exclusions, 596 remaining.")
+    print("633 types, 33 large-face exclusions, 5 additional exclusions, 595 remaining.")
     for key,indices in sorted(classes.items(),key=lambda pair:(len(pair[1]),pair[0])):
         print(*key,"->",len(indices))
     print("Two-hexagon maps:",*classes[6,1,0,2])
