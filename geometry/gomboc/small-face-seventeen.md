@@ -2,17 +2,19 @@
 
 Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 1, 2026. These are computational research results awaiting external review.
 
-Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Thirteen further excluded patterns have smaller faces. These include all nine layouts with two hexagons. The **587 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Map 101 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-101-exclusion.zip) · [Map 306 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-306-exclusion.zip) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
+Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Fourteen further excluded patterns have smaller faces. These include all nine layouts with two hexagons. The **586 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Map 101 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-101-exclusion.zip) · [Map 306 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-306-exclusion.zip) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
 
 | Triangles | Quadrilaterals | Pentagons | Hexagons | Remaining patterns |
 |---:|---:|---:|---:|---:|
 | 6 | 0 | 2 | 1 | 13 |
 | 2 | 7 | 0 | 0 | 14 |
 | 5 | 1 | 3 | 0 | 64 |
-| 4 | 4 | 0 | 1 | 72 |
+| 4 | 4 | 0 | 1 | 71 |
 | 3 | 5 | 1 | 0 | 103 |
 | 5 | 2 | 1 | 1 | 123 |
 | 4 | 3 | 2 | 0 | 198 |
+
+Map 327 has one hexagon, four quadrilaterals and four triangles. Its separate certificate covers all 4,896 spanning trees, discharges all 24,758 residual choices of stable face and checks 147,246 positive definite integer matrix blocks before shared prerequisites. [Map 327 proof and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-327-exclusion.zip)
 
 ## Why two hexagons are impossible at 17 edges
 
