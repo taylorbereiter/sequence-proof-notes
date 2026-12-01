@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Proof development and exact computation with OpenAI Codex. December 2026. Research note awaiting external mathematical review.
 
+**Subsequent result.** The project has excluded every realization of all ten layouts from having one strictly unstable corner. A ten-vertex solid with precisely one such corner therefore has at most seven vertices in any face. [Complete family proof and exact replay](ten-vertex-octagonal-face-family.md)
+
 If a homogeneous ten-vertex convex solid has a unique strictly unstable corner, its largest face has at most eight corners: a nine-corner face would make it a pyramid, already excluded. **At the eight-corner maximum there are exactly ten possible layouts**, without any restriction on the number of stable faces. Three have seventeen edges, three have eighteen edges, and four have nineteen edges. The archive gives integer coordinates for a full-dimensional convex realization of every layout. These examples certify the face incidences. Their equilibria are unrestricted. [Pyramid exclusion](https://github.com/taylorbereiter/sequence-proof-notes/blob/main/geometry/gomboc/pyramids-through-nine-sides.md)
 
 ## Four triangulated caps suffice

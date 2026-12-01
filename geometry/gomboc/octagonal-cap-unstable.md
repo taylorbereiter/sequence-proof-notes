@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 2, 2026. Computational preprint awaiting external mathematical review.
 
+**Subsequent result.** The remaining three triangulations also have complete certificates. The exterior-degree restriction can be removed. [All ten supporting-face layouts](ten-vertex-octagonal-face-family.md)
+
 **Suppose a homogeneous convex polyhedron has ten corners and an octagonal face. If one of the two remaining corners meets precisely three edges, the solid has at least two strictly unstable corners.** This holds for every realization, regardless of the number of stable resting faces. It covers three of the ten possible layouts with an octagonal face.
 
 | True edges | Edges at the two exterior corners |
