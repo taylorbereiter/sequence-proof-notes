@@ -1,0 +1,9 @@
+# Seven compact examples with one extra stable face or unstable corner
+
+Research directed by Taylor Bereiter. Constructions and exact computation with OpenAI Codex. December 1, 2026. Research note awaiting external mathematical review.
+
+Two homogeneous 35-edge polyhedra have the same nonpyramidal pattern of faces, edges and vertices. One has two stable resting faces and one unstable corner. The other has one stable resting face and two unstable corners. Each has one saddle. Truncating a corresponding rim corner of two 32-edge pyramids with opposite counts connects the 35-edge examples by a continuous path. At parameter $7/16$ of the middle stage the shape has two stable faces, two unstable corners and two saddles. A width theorem excludes every single rim truncation throughout this path. [Reference pyramids](opposite-32-edge-pyramids.md) · [Complete-path obstruction](thirty-five-edge-path-width.md)
+
+Five further examples with 37, 37, 40, 43 and 60 edges all have two stable faces, one saddle and one unstable corner. The 60-edge specimen passes both the centered-radius and consecutive covariance-ratio tests. Its centered outer radius divided by its inner radius lies between 6.822814 and 6.822815. The ratios of successive principal standard deviations, in ascending order, lie in [2.997145, 2.997146] and [1.083124, 1.083125]. Its remaining extra stable face is certified at the true homogeneous centroid. [Covariance proof](affine-spectral-covariance.md)
+
+The archive includes exact halfspaces, two equilibrium verifiers, the path reconstruction, covariance and radius checks, and measurements of persistence of the extra resting face. Run **python -B replay.py** with NumPy and SciPy installed. Archive SHA-256 is **29384bfadfc38df0bee30672d3a1b9296b1e6bc431bae315c8094c940a82191d**. [Seven examples and exact checks](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-compact-35-to-60-edge-near-misses.zip)
