@@ -1,4 +1,4 @@
-"""Identify the cube and triangular-prism layout from the 633-type atlas JSON."""
+"""Classify the two-triangle, seven-quadrilateral layouts in the 633-type atlas."""
 from collections import Counter
 from pathlib import Path
 import json,sys
@@ -15,9 +15,13 @@ def cycle(f):
 
 def check(maps):
     assert len(maps)==633
-    cross_counts=Counter();selected=[];separated=[]
+    cross_counts=Counter();selected=[];separated=[];five=Counter();double=[]
     for m,faces in enumerate(maps):
         if sorted(map(len,faces))!=[3,3,4,4,4,4,4,4,4]:continue
+        degree=Counter(v for e in edges(faces) for v in e)
+        assert max(degree.values())<=5
+        heavy=sum(v==5 for v in degree.values());five[heavy]+=1
+        if heavy>=2:double.append(m)
         tri=[set(f) for f in faces if len(f)==3];a,b=tri
         if a&b:cross_counts['touch']+=1;continue
         count=sum((v in a and w in b) or (v in b and w in a) for v,w in edges(faces))
@@ -25,6 +29,7 @@ def check(maps):
         if count>=3:selected.append(m)
         if count==0:separated.append(m)
     assert cross_counts=={'touch':5,0:1,1:4,2:3,3:1} and selected==[620] and separated==[593]
+    assert five=={0:8,1:5,2:1} and double==[567]
     faces=maps[620]
     prism=[(0,1,2),(3,4,5),(0,1,4,3),(2,0,3,5),(1,2,5,4)]
     seam=prism.pop();new=(6,7,8,9)
@@ -35,6 +40,8 @@ def check(maps):
     print('Disjoint triangle pairs joined by 0, 1, 2, 3 edges:',*[cross_counts[k] for k in range(4)])
     print('Only layout 593 has no edge joining the disjoint triangles.')
     print('Only layout 620 has three joining edges. Its face cycles equal the glued prism and cube.')
+    print('Layouts with zero, one, and two degree-five corners:',*[five[k] for k in range(3)])
+    print('Only layout 567 has two degree-five corners.')
 
 
 if __name__=='__main__':
