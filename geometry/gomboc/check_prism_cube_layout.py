@@ -16,6 +16,7 @@ def cycle(f):
 def check(maps):
     assert len(maps)==633
     cross_counts=Counter();selected=[];separated=[];five=Counter();double=[]
+    disjoint_by_count={}
     triangles_with_three_simple_corners=[]
     triangles_without_simple_corners=[]
     one_common_corner=[]
@@ -40,6 +41,7 @@ def check(maps):
             one_common_corner.append(m)
         if a&b:cross_counts['touch']+=1;continue
         count=sum((v in a and w in b) or (v in b and w in a) for v,w in edges(faces))
+        disjoint_by_count.setdefault(count,[]).append(m)
         cross_counts[count]+=1
         if count>=3:selected.append(m)
         if count==0:separated.append(m)
@@ -49,6 +51,7 @@ def check(maps):
     assert triangles_without_simple_corners==[(530,(6,7,9))]
     assert shared_edge_degrees=={406:((3,5),(3,4)),522:((4,5),(3,3)),530:((4,4),(3,4))}
     assert one_common_corner==[565,626]
+    assert disjoint_by_count=={0:[593],1:[557,558,562,622],2:[567,592,623],3:[620]}
     faces=maps[620]
     prism=[(0,1,2),(3,4,5),(0,1,4,3),(2,0,3,5),(1,2,5,4)]
     seam=prism.pop();new=(6,7,8,9)
@@ -65,6 +68,7 @@ def check(maps):
     print('Only layout 530 has a triangular face with all three corners of degree four or more.')
     print('Three layouts have triangles sharing an edge. Only 522 has degree three at both unshared corners.')
     print('Triangles share an edge on precisely 406, 522 and 530; they meet in just one corner on 565 and 626.')
+    print('After the nine complete exclusions, one joining edge occurs on 557, 558 and 622; two occur on 592 and 623.')
 
 
 if __name__=='__main__':
