@@ -1,0 +1,31 @@
+# Removing a corner from a putative seventeen-edge Gömböcedron
+
+Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 1, 2026. External mathematical review is pending.
+
+Any homogeneous seventeen-edge polyhedron in the nondegenerate prize class would have ten vertices and nine faces. At least seven of its ten vertices have the following property. Delete the vertex, take the convex hull of the other nine vertices, and recalculate its uniform-density centroid. The remainder has **at least two strictly unstable corners**. For 549 of the 628 ten-vertex combinatorial types outside the first five complete type exclusions, this follows for every choice of deleted corner just from its degree and the number of incident triangular faces.
+
+## How many edges can deletion add?
+
+Let $v$ be a vertex of a three-polyhedron with $e$ edges. Write $d$ for its degree and $t$ for the number of triangle faces containing it. Suppose removing $v$ leaves a full-dimensional body $Q$. Then
+
+$$E(Q)\le e+d-3-t.$$
+
+Every old edge with endpoints different from $v$ survives because its exposing linear functional still exposes it. Any new edge of $Q$ has both endpoints among the neighbors of $v$. Indeed at any other retained vertex all the old tangent-cone rays still exist, so its tangent cone and incident edge directions are unchanged.
+
+Project centrally from $v$ onto a plane cutting all rays of its pointed tangent cone. The neighbor directions form the $d$ corners of a convex polygon in cyclic order. Each genuinely new edge of $Q$ is visible from $v$. To see this, take a linear functional exposing precisely that edge in $Q$. Its value at $v$ must be strictly greater than its value on the edge: a smaller value exposes the old edge also in the original polyhedron, and equality puts $v$ and the edge in a triangular exposed face of the original polyhedron. In the equality case the vertices cannot be collinear since they were all original extreme points. Thus every point of the new edge is the first intersection with $Q$ on its ray from $v$. The projected new edges consequently give noncrossing chords or sides of the $d$-gon. In addition, the $t$ original triangle faces give $t$ distinct existing polygon sides between consecutive neighbors, none a new edge. A polygon triangulation has $2d-3$ sides and diagonals together. Hence at most $2d-3-t$ new edges can be added to the $e-d$ surviving old edges. For a simple vertex, $d=3$ and deletion replaces its corner tetrahedron by the triangular base, giving equality $E(Q)=e-t$.
+
+For the ten-vertex seventeen-edge atlas every removal leaves a three-dimensional polyhedron. Otherwise all nine retained vertices would be coplanar and the original body a pyramid over a nine-gon with eighteen edges. When $d-t\le3$, the nine-vertex remainder has at most seventeen edges. The earlier proof covers at most sixteen and the full nine-vertex theorem covers seventeen, in each case for the unrestricted count of strictly unstable vertices. [At most sixteen edges](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/nine-vertex-ten-face-necessity.zip) · [All 633 types at seventeen edges](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-17-edge-nine-vertex-complete.zip)
+
+Among the 628 types under consideration, the number of vertices satisfying $d-t\le3$ is ten for 549 types, nine for 69, eight for eight and seven for two. This count uses the atlas after deleting types 149, 175, 186, 187 and 188, whose full equilibrium exclusions are already proved. It can be calculated directly from the face lists in the ten-vertex transfer archive. The number gives guaranteed removals; other removals may have the same property.
+
+In the 91 remaining choices of a deleted vertex the upper bound is 18. Reaching it requires a full triangulation of the projected neighbor polygon with every available new diagonal present. The unchanged faces consist of the old faces shortened by deleting $v$, omitting old incident triangles. Enumerating all compatible cap triangulations yields 110 possible nine-vertex types with eighteen edges, up to isomorphism. The earlier four triangular-family theorems directly exclude a unique unstable vertex on 41 of these types. This accounts for all possible eighteen-edge children for another 20 of the 91 choices. The resulting guaranteed removal counts are **ten on 568 types, nine on 51, eight on seven and seven on two**. These transfers can be checked with the 347-type base archive and the deletion census. [Four triangular-family proofs](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-17-edge-nine-vertex-347.zip) · [Deletion census and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-corner-deletion-census.zip)
+
+## A constraint on any proposed geometry
+
+Put the original volume centroid at zero and consider a rooted shadow tree on the ten vertices, rooted at the unstable corner. An arrow $i\to j$ means $x_i\cdot(x_j-x_i)\ge0$. Suppose a nonroot leaf $v$ has degree three in the original polyhedron. The deleted part is exactly the tetrahedron with vertices $v$ and its three original neighbors. Its centroid $b$ is their arithmetic mean. Let $0<\mu<1$ be its fraction of the original volume. The centroid of the remaining solid is $c'=-\mu b/(1-\mu)$.
+
+Deleting the leaf leaves a tree on nine vertices with the old parent edges. The remainder has two or more strictly unstable vertices about $c'$. Some such vertex $i$ must differ from the old root. If $j$ is its surviving old parent then $(x_i-c')\cdot(x_j-x_i)<0$. With $e_{ij}=x_j-x_i$ this gives
+
+$$0\le (1-\mu)x_i\cdot e_{ij}< -\mu b\cdot e_{ij}.$$
+
+In particular at least one surviving arrow must satisfy $b\cdot(x_j-x_i)<0$. The four corner-tetrahedron vectors determining $b$ are known from the face lattice. Thus the signs to test are linear in the Gram matrix $G_{ij}=x_i\cdot x_j$, even before the removed volume is known. Each removable simple leaf supplies one such requirement. It constrains a candidate's geometry without excluding all seventeen-edge candidates.
