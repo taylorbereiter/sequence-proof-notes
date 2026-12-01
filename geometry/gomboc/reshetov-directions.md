@@ -20,6 +20,12 @@ For the independent wall tilts take a second axis w=(1000,156,42). A rotation th
 
 for all 91 pairs. Its two squared comparisons are exact and include the sign check before the final squaring. The perturbed lines remain strictly within 45 degrees of w. Every extremal vertex of the new solid therefore passes the edge-direction test.
 
+## Two other wall families
+
+The original paper also provides integer coordinates for printed examples with 16 and 17 faces. For each of these two sets of wall directions, all parallel repositionings likewise force at least two strictly unstable corners for every interior reference point.
+
+For the 16-wall set take u=(1000,−60,−210), and for the 17-wall set take u=(−158,1000,−210). Neither axis lies in the span of any independent pair of wall normals. The maxima of ±u·x are therefore distinct vertices. At either vertex the maximizing direction belongs to the cone of active outward normals. Conic Carathéodory in three dimensions supplies three independent active normals whose positive span contains that direction in its interior. The cone cut out by these three walls contains the entire feasible tangent cone of the vertex. Its three extreme rays are signed cross products of the three pairs of normals. The checker enumerates every possible such triple and verifies all three pairwise dot products of the inward rays are nonnegative. The argument for an arbitrary interior point above now applies. It examines 119 and 49 triples at the two ends for the 16-wall set, and 101 and 96 for the 17-wall set. This conclusion permits removal of walls and changes of incidence. The 0.4-degree rotation bound was checked for the 14-wall set only. [Integer replay for the two companion systems](check_reshetov_companions.py)
+
 ## Stretching the original solid
 
 A separate computation covers every invertible affine transformation of Reshetov’s original solid at its uniform volume centroid. Across 1,358 boxes, 1,031 primal graph tests, 54 polar graph tests and 273 covariance tests together exclude every admissible metric. Two independent certificate replays and two checks of the original equilibrium counts are supplied. The perspective extension and its numerical radius are specified in the accompanying archive. [Coordinates and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-reshetov-and-projective-families.zip)
