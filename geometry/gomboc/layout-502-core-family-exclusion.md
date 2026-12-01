@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 2026. Computational preprint awaiting external mathematical review.
 
+A subsequent proof establishes two unstable corners throughout this family under every invertible affine transformation. The result below additionally identifies three particular unstable corners in the stated original coordinates. [Unrestricted affine-family exclusion](layout-502-unrestricted-affine-family.md)
+
 **Every realization of layout 502 over the specified seven fixed integer corners can balance unstably on corners 6, 7 and 8.** Allow an arbitrary invertible affine transformation whose largest singular value is at most $5/4$ times its smallest. Corners 6 and 8 are still both strictly unstable for every member. Consequently this entire family, including its stated distortions, is excluded from the Gömböc prize. Other seven-corner cores and larger distortions remain open.
 
 ## Bounding all three moving corners

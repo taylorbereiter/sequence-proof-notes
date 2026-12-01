@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 2026. Research preprint awaiting external mathematical review.
 
+A subsequent proof shows that every affine image of every realization over the specified integer core has at least two unstable corners. It also covers nearby affine-normalized cores. [Unrestricted affine-family exclusion](layout-502-unrestricted-affine-family.md)
+
 Fix the seven marked corners of the pentagonal bipyramid obtained by deleting corners 0, 1 and 3 from the ten-corner, seventeen-edge layout 502. **Two real numbers determine all three missing corners.** One parameter moves corner 0 along a line. Increasing the other parameter strictly reduces the tetrahedral volume at corner 1 and strictly increases the tetrahedral volume at corner 3. For the integer bipyramid supplied here we determine exactly which parameter pairs give the desired polyhedron. The equilibrium question for layout 502 remains open.
 
 ## The fixed core and its three lines
