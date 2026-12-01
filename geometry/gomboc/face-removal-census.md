@@ -11,3 +11,18 @@ The search also screened 157 pairs of removals selected by small added mass or n
 The archive contains the starting solid, a report for all 128 single removals and the specified double removal, and an exact all-pairs verifier. For each deletion it enumerates the genuine edges again, recomputes the centroid by tetrahedral integration, and tests supporting contacts on faces, edges and corners. Run `python -B replay_face_deletions.py E278.json exact-single-face-deletions.json` with NumPy installed. The two numerical experiments additionally require SciPy. [Coordinates, experiments and exact replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-face-removal-census.zip)
 
 For all eleven single-deletion near misses and nine subsequent slides, a second verifier tests how far the reference point can move while at least two stable faces or at least two unstable corners persist. Write R for the body's farthest vertex distance from its uniform volume centroid. For deletion 24, two corners remain strictly unstable for every interior point within 0.031684 R of that centroid. After a slide along an edge of the solid, the corresponding certificate gives 0.014962 R. After a slide along an edge of the polar of the original deletion, it gives 0.008222 R. Both modifications have 277 edges and a surplus unstable corner. The proof gives necessary displacements for each fixed shape. The checker integrates each true centroid and verifies that two features keep their strict supporting conditions everywhere in the stated ball. [Twenty solids, proof and complete replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-20-centroid-repair-radii.zip)
+
+## All two-step removals
+
+Starting from the published 278-edge coordinates, we removed every possible pair of faces, every pair of vertices and every mixed pair in both orders. Each step operates on the resulting hull, including any features just created. For two faces or two vertices the order has the same result, so the table counts unordered pairs in those two rows. Each resulting solid uses its own uniform volume centroid.
+
+| Operations | Cases | Cases with fewer than 278 edges | Qualifying cases |
+|---|---:|---:|---:|
+| Remove two faces | 8,128 | 7,016 | 0 |
+| Remove two vertices | 11,476 | 8,350 | 0 |
+| Remove a face and then a vertex | 19,444 | 15,597 | 18 |
+| Remove a vertex and then a face | 19,507 | 15,535 | 52 |
+
+Of the 58,555 cases, 68 recover the original shape with exactly the same supporting planes. Two give distinct 279-edge solids. None gives a smaller qualifying example. Every single vertex removal also fails. A face removal drops its supporting inequality. A vertex removal takes the convex hull of all remaining vertices. The census leaves 37 cases below 278 edges with just one extra resting face or unstable corner. Among them, a 274-edge shape has one unstable corner and two stable faces. Two other 274-edge cases have one stable face and two unstable corners. [Starting coordinates, counts and complete replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-two-removal-census.zip)
+
+A later calculation shows why the smallest one-corner displacement can underestimate the obstacle to repair. On a refined 277-edge shape, an adjacent corner can take over. Even a reference-point shift of 26% of the outer radius cannot produce both required counts there. [Exact center regions and geometric deformations](centers-and-clusters.md)

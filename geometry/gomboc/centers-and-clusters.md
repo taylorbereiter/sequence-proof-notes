@@ -1,0 +1,31 @@
+# When a neighboring corner takes over
+
+Research directed by Taylor Bereiter with OpenAI Codex. December 2026. External mathematical review is pending. The constructions descend from Tancredi Schettini Gherardini’s rational polyhedron. [Original construction](https://arxiv.org/abs/2609.07827)
+
+One 277-edge solid nearly loses an unstable equilibrium at a particular corner. As that corner becomes easier to tip, a neighboring corner can take its place. Exact arithmetic shows that every interior reference point within **26% of the maximum vertex radius** of the uniform centroid still fails to give a unique stable face and a unique unstable corner together. At the distant point $(3/4,3/4,-1/4)$ the same solid does have the desired equilibrium counts. A second solid with 274 edges also has the desired counts at $(7/8,3/4,1/8)$. Each actual homogeneous solid has two unstable corners.
+
+## Which reference points can work?
+
+For each of five fixed shapes, the verification excludes every reference point in the entire region defined by the standard three-dimensional centroid depth bounds. The inputs comprise two 274-edge solids and three 277-edge solids. For a facet inequality $n\cdot x\le h$ of the solid $P$, let $l=\min_{x\in P}n\cdot x$. The region consists of the interior points $c$ satisfying $4n\cdot c\le 3h+l$ for every facet. Equivalently, $-(P-c)\subseteq 3(P-c)$.
+
+The uniform centroid belongs to this region. To see why, write one height coordinate as $z\in[0,L]$. Contracting $P$ about a point at height $L$ by a factor $1-t/L$ puts a copy of $P$ inside the part at height at least $t$. This part therefore occupies a volume fraction of at least $(1-t/L)^3$. Integrating from $0$ to $L$ gives a mean height of at least $L/4$. Reversing the direction gives the upper bound $3L/4$.
+
+To exclude reference points, take two disjoint nonempty groups of vertices. Suppose every edge pointing from either group to its exterior strictly decreases squared distance at its starting vertex. In each group a vertex farthest from the reference point also has strictly negative initial derivative on every internal incident edge. This follows from the squared-distance difference between the endpoints and the positive squared edge length. Each group therefore contains a strictly unstable vertex. For stable faces, use the identical argument on the polar whose origin is the reference point. The outward derivative sign for each fixed edge or adjacent facet pair is the sign of an affine function of the reference point.
+
+The proof partitions a cube containing the hull into smaller cubes. For each box it identifies two groups that enforce extra equilibria throughout the box, or a face or depth inequality that excludes the box. The independent checker reconstructs the boundary, checks all eight corners of every box and verifies that the subdivisions cover the claimed region, including the boundary of the depth constraints. The five certificates contain 337, 337, 337, 361 and 361 tree nodes. A separate 169-node certificate covers a cube about the centroid of the 277-edge example described above. The two off-center examples were checked directly on every face, edge and vertex. [Coordinates, proof trees and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-five-center-kernels.zip)
+
+## Which deformations preserve the obstruction?
+
+For two particular 277-edge solids, the original outward slope on every crossing edge of the two given groups is strictly less than $-mR$ per unit edge length. Here $R$ is the farthest vertex distance from the uniform centroid, and the certificates give $m=0.0316533724$ and $m=0.0359528999$, respectively. This statement only needs the edges that leave each group. If the labeled incidence graph stays the same, moving each starting vertex by at most $0.01R$ in centroid-centered coordinates and turning each crossing edge by at most one degree preserves two unstable corners. Indeed the change of the dot product of a centroid-centered vertex and its outward unit edge direction is bounded by $(0.01+\pi/180)R$. [Seven exact group certificates](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-two-equilibrium-traps.zip)
+
+The same groups persist under every affine transformation of singular-value ratio at most $1.03$. They also persist under the projective transformations $x\mapsto A x/(1+p\cdot x)$, with coordinates taken about the original volume centroid, whenever $R\|p\|\le 1/500$ and the singular-value ratio of $A$ is at most $203/200$. These claims use the uniform centroid of the **transformed** body.
+
+For the proof set $\eta=R\|p\|$, $K=s_{\max}(A)/s_{\min}(A)$ and $\delta=(K^2-1)/(K^2+1)$. Write $y=x/(1+p\cdot x)$. Its Jacobian determinant is $(1+p\cdot x)^{-4}$. The mean of $x$ in the original body is zero. In the numerator of the new centroid one may therefore subtract the midpoint of the range of $(1+p\cdot x)^{-5}$ from its weight. Bounding the denominator below by $(1+\eta)^{-4}$ gives the following bound for the new centroid $g$ before the linear transformation:
+
+$$\|g\|/R\le B=\tfrac12(1+\eta)^4\big[(1-\eta)^{-5}-(1+\eta)^{-5}\big].$$
+
+For an original unit edge direction $e$ leaving $x$, the projective image of the edge points in the direction $e'=e-y(p\cdot e)$. The omitted scale is positive. After multiplying $A^\mathsf{T}A$ by a positive scalar we obtain a matrix $M$ with $\|M-I\|_2\le\delta$. We have $\|y-x\|/R\le\eta/(1-\eta)$, $\|y-g\|/R\le(1-\eta)^{-1}+B$, and $\|e'-e\|\le\eta/(1-\eta)$. Adding these errors gives
+
+$$\frac{(y-g)^\mathsf{T}Me'-x\cdot e}{R}\le \frac{\eta}{1-\eta}+B+\left(\frac{1}{1-\eta}+B\right)\frac{\eta+\delta}{1-\eta}.$$
+
+The right side increases with both parameters. At the stated projective limits it is less than $0.029211$, below both certified crossing margins. At $\eta=0$ and $K=1.03$ it is also below both margins. Thus in both families every crossing edge still points strictly downhill at its initial vertex. The archive checks the parameter comparisons by rational arithmetic. These are exclusions for descendants of the specified solids. The minimum edge count remains open.
