@@ -16,7 +16,7 @@ An explicit smooth solid of uniform density has the same width between parallel 
 
 ## Bounds on the Gömböcedron
 
-The project has verified a range of **17 to 278 edges**. A uniform-density solid with 128 faces and 278 edges has one stable face and one unstable corner. Every possible layout with at most 16 edges has been excluded. A 17-edge example must have ten vertices, nine faces, and a centered radius ratio strictly between 4.775 and 20.5. The prize minimum remains open and external mathematical review is pending. [Geometry papers, exact data and replay programs](geometry/gomboc/README.md)
+The project has verified a range of **17 to 278 edges**. A uniform-density solid with 128 faces and 278 edges has one stable face and one unstable corner. Every possible layout with at most 16 edges has been excluded. A 17-edge example must have ten vertices, nine faces, and a centered radius ratio strictly between 4.85 and 20.5. The prize minimum remains open and external mathematical review is pending. [Geometry papers, exact data and replay programs](geometry/gomboc/README.md)
 
 ## When moving one lattice point improves a square count
 
