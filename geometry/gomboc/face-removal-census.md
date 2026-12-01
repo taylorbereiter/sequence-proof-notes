@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter with OpenAI Codex. December 1, 2026. External mathematical review is pending.
 
+Of all 280 ways to remove one defining face or one corner from the specified 278-edge solid, 172 reduce the number of edges. None of those 172 resulting shapes can have just one nondegenerate stable face and one nondegenerate unstable corner under any invertible affine transformation. Each test uses the solid’s own uniform volume centroid. This rules out every single edge-saving deletion followed by arbitrary stretching or shearing. Moving individual walls gives additional possibilities. [Complete affine certificates and two replay checkers](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-all-edge-saving-single-affine-orbits.zip)
+
 Deleting any single defining halfspace from our 278-edge rational polyhedron leaves a bounded homogeneous polyhedron with excess equilibria. All 128 single deletions were checked exactly. Eleven leave just one extra stable face or unstable corner, together with one saddle. Two of these have 277 edges and one extra stable face. The other nine have 275 or 276 edges and one extra unstable vertex.
 
 We tested the minimum-added-volume criterion used by Alec Jacobson for progressive hull simplification. In our numerical volume ranking, removing face 110 (zero based) adds about 0.00000649% to the volume. The result has exactly 275 edges, one stable face, one saddle, and two unstable corners. Removing faces 76 and 110 together gives 272 edges, one stable face, two saddles, and three unstable corners. Both sets of equilibrium counts are exact. The volume ranking is numerical. [Jacobson’s paper](https://doi.org/10.1111/cgf.70518)
