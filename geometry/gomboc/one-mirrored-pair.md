@@ -24,6 +24,8 @@ For the cyclic-section conclusion, one may also allow arbitrarily many exchanged
 
 A unique strictly stable face must be the unique closest supporting face plane to the volume centroid. Indeed every nearest plane touches the centered inscribed ball at a point in the relative interior of its face. Reflection therefore fixes the unique nearest face. It is vertical, and its intersection with the mirror plane is an edge $E$ of $K$ containing $p$. A nonvertical facet is exchanged with a distinct partner.
 
+**Every qualifying solid in this reflection class has at least 27 edges.** Let the section have $k$ sides, with $k\ge10$ by the planar theorem. If $p$ is a section corner, the solid has $k+1$ vertices and $2k-2$ triangular faces, giving $3k-3\ge27$ edges. If $p$ is inside a section edge, it has $k+2$ vertices, one vertical quadrilateral and $2k-2$ triangular faces. This gives $3k-1\ge29$ edges. An interior point $p$ would leave all faces in reflected pairs.
+
 Let $n$ be the outward unit normal of $E$ in the mirror plane. With coordinates based at $g$, define $a=\max_{w\in K}n\cdot w$ and $b=-\min_{w\in K}n\cdot w$. Then $p\cdot n=a$. One has $a/2\le b\le2a$. For example, triangulate $K$ from an extreme vertex $v$. Averaging the triangle-centroid equations gives $-v/2$ as a convex combination of the opposite edge midpoints, so $-K/2\subseteq K$.
 
 Now put the origin at $c$. The distance to $E$ is $r=3a/4$, and the support distance in the opposite direction is $Br=b+a/4$. The plane
