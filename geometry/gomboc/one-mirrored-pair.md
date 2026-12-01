@@ -2,7 +2,7 @@
 
 Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 2, 2026. Research preprint awaiting external review.
 
-Consider a uniform convex polyhedron with a reflection plane and exactly two vertices outside that plane. Reflection exchanges those two vertices. **If the solid has one strictly stable resting face and one strictly unstable corner, its mirror section must extend over 1.64748 times as far in one direction as in the opposite direction from its area centroid.** This test survives every invertible planar stretch and shear. It excludes all centrally symmetric sections, including arbitrarily elongated ones. The section must also have at least ten sides, and its greatest corner distance from its area centroid must exceed $\sqrt7$ times its least edge-line distance. A section with all its corners on one circle is impossible at every size.
+Consider a uniform convex polyhedron with a reflection plane and exactly two vertices outside that plane. Reflection exchanges those two vertices. **If the solid has one strictly stable resting face and one strictly unstable corner, its mirror section must extend more than $(1+\sqrt6)/2\approx1.72474$ times as far in one direction as in the opposite direction from its area centroid.** This test survives every invertible planar stretch and shear. It excludes all centrally symmetric sections, including arbitrarily elongated ones. The section must also have at least ten sides, and its greatest corner distance from its area centroid must exceed $\sqrt7$ times its least edge-line distance. A section with all its corners on one circle is impossible at every size.
 
 The 15-sided mirror section obtained by reflecting the project's new lattice pyramid has opposite-direction ratio below 1.148. The 17-sided section from Regős's examples has ratio below 1.117. **Both complete families are excluded for all tip positions, all positive heights and every invertible affine deformation of the mirror polygon.** [The fifteen-vertex lattice pyramid](mono-unstable-lattice-pyramids.md) · [Regős's seventeen-sided lattice pyramids](https://doi.org/10.1556/096.2025.00142)
 
@@ -84,6 +84,46 @@ $$
 The left side increases, the right side decreases, and exact rational endpoint tests give $1.64748<\sigma_*<1.64749$. At this root the common value is below 4. If $\sigma\le\sigma_*$, the two displayed corner-distance bounds are both strictly greater than the maximum distance on the separating plane. This also uses $4(\sigma+4)/(3\sigma^2)\ge2$ for $\sigma\le2$.
 
 Maximize squared distance over each closed half of the solid. The two maxima must lie strictly off the cut. Each is a strictly unstable true corner. Indeed a short segment from such a maximizer toward any other point stays on its side, and a nonnegative first derivative would give an immediate strict increase by the quadratic term. The two corners are distinct. This proves the necessary inequality $\sigma>\sigma_*$.
+
+## A stronger bound from one shadowing corner and its opposite point
+
+Translate the planar origin to the volume centroid $c$ and use the same coordinate directions. Write $p=(r,T)$ for the projection of the tips, where $T=3t/4>0$. The section's area centroid is now $g=-p/3$. Some fixed corner $w=(x,Y)$ prevents the upper tip from being strictly unstable. The supporting line gives $x\le r$, and the tip comparison gives
+
+$$
+T(Y-T)\ge H^2+r^2-rx.
+$$
+
+In particular $Y>0$. Let $s=\sigma$, $u=(1+1/s)/3$ and $C=u+1/s=(s+4)/(3s)$. By the definition of $s$, the point $z=g-(w-g)/s=-up-w/s$ belongs to the section. Its $y$ coordinate is negative. Squaring the bound for $Y$ and applying the arithmetic–geometric mean inequality gives
+
+$$
+|w|^2\ge x^2+4(H^2+r^2-rx)\ge r^2+4H^2.
+$$
+
+The same argument applied to $uT+Y/s$ gives
+
+$$
+|z|^2\ge(ur+x/s)^2+\frac{4C}{s}(H^2+r^2-rx)
+\ge C^2r^2+\frac{4C}{s}H^2.
+$$
+
+For both lines the expression before the last inequality decreases as $x$ increases to $r$. In the second line its derivative is at most $-2Cr/s$.
+
+Squared distance on the separating plane $y=0$ is at most $\max\{B^2r^2,r^2+H^2\}$. From $1<B\le3$ and $H^2/r^2>(B+1)/(B-1)$ we get $r^2+4H^2>B^2r^2$. Thus the positive side always contains a strictly unstable vertex. **When there is only one unstable vertex it must lie on the tangential side of the separating plane that contains the two tips.**
+
+The negative side also gives a strictly unstable vertex if
+
+$$
+B^2\le C^2+\frac{4C}{s}\frac{B+1}{B-1}.
+$$
+
+Indeed the strict height bound then gives $|z|^2>B^2r^2$. Also $C\ge1$ and $4C/s\ge2$ for $1\le s\le2$, so $|z|^2>r^2+H^2$. The left side of this test increases in $B$ and the right side decreases. Substitute its largest possible value $B=(4s+1)/3$. At this value the difference, after multiplication by $B-1$, factors as
+
+$$
+(B^2-C^2)(B-1)-\frac{4C}{s}(B+1)
+=\frac{16(s+1)(s^2+2)(4s^2-4s-5)}{27s^2}.
+$$
+
+It is nonpositive whenever $s\le(1+\sqrt6)/2$. This proves the stated strict lower bound, including exclusion at equality.
 
 ## Solving every height for a fixed section and tip
 
