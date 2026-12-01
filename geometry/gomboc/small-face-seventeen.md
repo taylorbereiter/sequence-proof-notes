@@ -2,7 +2,7 @@
 
 Research directed by Taylor Bereiter. Proof development and computation with OpenAI Codex. December 1, 2026. These are computational research results awaiting external review.
 
-Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Fourteen further excluded patterns have smaller faces. These include all nine layouts with two hexagons. The **586 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Map 101 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-101-exclusion.zip) · [Map 306 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-306-exclusion.zip) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
+Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-vertex branch was previously excluded, and the ten-vertex atlas has 633 face patterns. Complete exclusions cover all 30 patterns with a seven-sided face and all three with an eight-sided face. Eight is the largest face in this atlas. Fifteen further excluded patterns have smaller faces. These include all nine layouts with two hexagons. The **585 remaining layouts** have at most one hexagonal face, at most six sides per face and at most six edges at each vertex. A qualifying realization would also have to be asymmetric. [Nine-vertex proof](seventeen-edges.pdf) · [Map 101 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-101-exclusion.zip) · [Map 306 replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-306-exclusion.zip) · [Degree and facet exclusions](README.md) · [Symmetry proof](symmetry-twenty.md)
 
 | Triangles | Quadrilaterals | Pentagons | Hexagons | Remaining patterns |
 |---:|---:|---:|---:|---:|
@@ -11,10 +11,18 @@ Any qualifying 17-edge solid must have ten vertices and nine faces. The nine-ver
 | 5 | 1 | 3 | 0 | 64 |
 | 4 | 4 | 0 | 1 | 71 |
 | 3 | 5 | 1 | 0 | 103 |
-| 5 | 2 | 1 | 1 | 123 |
+| 5 | 2 | 1 | 1 | 122 |
 | 4 | 3 | 2 | 0 | 198 |
 
 Map 327 has one hexagon, four quadrilaterals and four triangles. Its separate certificate covers all 4,896 spanning trees, discharges all 24,758 residual choices of stable face and checks 147,246 positive definite integer matrix blocks before shared prerequisites. [Map 327 proof and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-327-exclusion.zip)
+
+Map 514 has one hexagon, one pentagon, two quadrilaterals and five triangles. The complete exclusion checks 5,220 spanning trees, 24,558 remaining choices of stable face after the initial filters, and 144,965 further positive definite integer matrices. [Map 514 proof and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-hexagonal-514-exclusion.zip)
+
+The layouts with one hexagon and two pentagons admit 46 marked presentations on 14 underlying types, including the previously excluded map 101. The surface projects to a triangle and three otherwise separate height comparisons share a sign. Exact checks use this restriction to exclude specified choices in maps 225 and 485. Five 22-edge subdivisions can each represent every one of the 14 original types. One geometric certificate for a subdivision transfers to 24 rooted placements across 13 types. [Triangular projection](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/three-facet-triangular-projection.zip) · [Minimal common subdivisions](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/three-facet-minimal-common-subdivisions.zip)
+
+For a hexagon and two pentagons, the greatest distances from all three supporting planes can be sought on the same cap. This gave two more exact rooted exclusions across maps 225 and 485. [Height-envelope proof and replay](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/three-facet-height-envelopes.zip)
+
+For the 14 layouts with two triangles and seven quadrilaterals, a complete census of 30,618 marked subdivisions gives a minimum of two triangulated hosts to cover the group. Three examples transfer to 37 rooted placements covering 333 stable-face choices. Of the 91 pairs of original types, seven can never share a subdivision by face diagonals. Each such pair contains type 562. [Subdivision census and exact examples](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-quadrilateral-common-refinements.zip) · [Pair census and type 562](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/seventeen-edge-quadrilateral-pair-compatibility.zip)
 
 ## Why two hexagons are impossible at 17 edges
 
