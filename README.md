@@ -16,7 +16,7 @@ An explicit smooth solid of uniform density has the same width between parallel 
 
 ## Bounds on the Gömböcedron
 
-Our verified bounds on the minimum remain **17 through 278 edges**. At 17 edges, **526 of 633 layouts** retain a candidate. The **84,938** remaining assignments use **114 pairs** of corner-tree and face-tree shapes. A second checked 278-edge solid shortens one edge by 22.34% relative to the mean change of its corresponding edges. External mathematical review is pending. [Current census and proofs](geometry/gomboc/polygon-path-census.md) · [278-edge examples](geometry/gomboc/278-edge-compression.md)
+Our verified bounds on the minimum remain **17 through 278 edges**. At 17 edges, **522 of the original 633 layouts** retain a candidate. The **81,508 assignments** use 113 pairs of corner-tree and face-tree shapes. All twelve layouts admitting an order-two relabeling that fixes five faces have been ruled out. The calculations and proofs await external mathematical review. [Latest proof and census](geometry/gomboc/522-layout-contact-census.md) · [144 positions for the surplus balance on a 277-edge layout](geometry/gomboc/277-edge-prescribed-surplus.md)
 
 ## When moving one lattice point improves a square count
 
