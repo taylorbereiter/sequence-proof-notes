@@ -47,6 +47,8 @@ Indeed \(M_0X=Y\). Any symmetric difference annihilating both columns of \(X\) i
 
 ## Fixing the two global extreme features
 
+For completeness, the range omitted by the strict hypothesis also has an exact test. If \(\lambda s^2>1\), Cauchy–Schwarz on the two physical contact directions excludes a metric. If \(\lambda s^2=1\), equality forces \(z=v/s\) and \(p=q/s\). The two strict contacts exist precisely if those points lie in the relative interiors of \(F\) and \(Q_v\) respectively. To see sufficiency, take \(M=pp^T+I-vv^T/(v\cdot v)\). This is positive definite, has \(Mv=p\) and satisfies \(Mz=\lambda q\). A regular tetrahedron gives an equality example at a corner and its opposite face, with \(s=-3\) and \(\lambda=1/9\). For the rest of this section retain \(\lambda s^2<1\).
+
 For fixed \(p,z,\lambda\), the designated vertex is uniquely farthest and the designated face uniquely nearest exactly for those positive \(\tau\) satisfying the following strict inequalities for every other vertex and face respectively:
 
 \[
@@ -56,8 +58,22 @@ x_i^TM_0x_i+\tau(n\cdot x_i)^2<1,\qquad
 
 Their intersection is a single open interval, possibly empty or unbounded. Inside it, all adjacent vertex and polar-face comparisons are linear in \(\tau\) after multiplying inverse-metric comparisons by \(\tau\). Thus all additional local equilibria can also be checked along the remaining scalar parameter.
 
+## Moving the solid while preserving its two marked contacts
+
+In the independent-direction case, a small deformation of an entire labeled solid can preserve both strict contacts and their exact radius ratio by a continuous change of metric. Recompute the volume centroid after the deformation. Express the original \(p\) as a positive combination of the incident polar vertices, with coefficients summing to one, and use the same coefficients after the move. Express \(z\) in the same way in its face and call the initial transported value \(z_*\).
+
+Some two corners \(x_i,x_j\) on the marked face have \(p\cdot(x_i-x_j)\ne0\). Otherwise \(p\) is parallel to \(q\), forcing the excluded equality \(\lambda s^2=1\). Add to the coefficient of \(i\) and subtract from the coefficient of \(j\) the amount
+
+\[
+\eta=\frac{\lambda(q\cdot v)-p\cdot z_*}{p\cdot(x_i-x_j)}.
+\]
+
+At the starting point \(\eta=0\); for sufficiently small moves both coefficients remain positive. The adjusted foot now satisfies the exact compatibility equation. Use the reconstruction above, keeping \(\tau\) at its initial positive value, to obtain the new metric. The original normalization is recovered at the starting point. If the original two contacts were also the unique global extreme features, their strict inequalities persist locally. Other local equilibria still require direct checks.
+
 ## Exact checks
 
 On the integer reference solids for the 549 open seventeen-edge layouts, 13,489 of 49,410 marked pairs fail the local interval test for every possible affine metric in the required radius range. These include 7,926 incident and 5,563 nonincident corner–face pairs. Each layout uses one reference geometry and its affine images in these counts. No complete layout is excluded. The underlying starting solids already had an independent affine obstruction to a unique unstable corner. [Volume chart atlas](chain-chart-atlas.md) · [Earlier affine obstruction on these reference shapes](affine-peak-atlas.md)
 
 The replay constructs both strict contacts at a prescribed rational radius ratio on every specimen, checks the inverse metric by multiplication, and independently recovers a known metric and its two unique global extreme features on all 549 specimens. Extract the archive and run `python -B -S contact_metric_check.py`. [Code, input data and exact checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-prescribed-contacts.zip)
+
+A companion check exactly recovers the original metric on layout 0 and then changes all corner coordinates by two rational perspective transformations. It recomputes the volume centroid, transports the metric, and verifies that both designated features remain uniquely extreme with precisely the original radius ratio. It also checks the regular tetrahedron equality case. Run `python -B -S contact_transport_check.py` after extraction. [Transport code and exact controls](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-contact-transport.zip)
