@@ -11,7 +11,7 @@ Among the 555 layouts still eligible in our seventeen-edge Gömböcedron census 
 
 **December 2 census update.** Complete exclusions of layouts [429](layout-429-complete.md) and [605](layout-605-complete.md) leave 553 layouts. Both deleted layouts belonged to the seven-tetrahedron group, leaving 467 layouts in that group and 86 in the eight-tetrahedron group. Eighteen templates still suffice and are necessary. The eighteen witnesses still cover the subset, and neither deleted layout has positive weight in the rational lower-bound certificate below. The archived 555-layout computation records the original census.
 
-The subsequent exclusions of layouts 553 and 555 leave 551 layouts. Three eight-cell templates now suffice, and the new exact minimum is fourteen seven-cell templates plus three eight-cell templates. [551-layout proof and thirteen covering triples](551-volume-portfolio.md)
+The subsequent exclusions of layouts 553 and 555 left 551 layouts. At that stage the minimum was fourteen seven-cell templates plus three eight-cell templates. The further exclusions of layouts 512 and 589 reduce the eight-cell group to 83 layouts. Two templates cover them all, bringing the total minimum to sixteen. [551-layout proof and thirteen covering triples](551-volume-portfolio.md) · [549-layout proof and minimum covering pair](axial-fan-exceptions.md)
 
 ## Why the enumeration covers all minimum partitions
 
