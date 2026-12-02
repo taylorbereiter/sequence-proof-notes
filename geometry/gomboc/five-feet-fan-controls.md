@@ -1,0 +1,17 @@
+# Testing five forced edge feet against shared volume decompositions
+
+Research directed by Taylor Bereiter. Proof development, computation and independent integer replay by OpenAI Codex. December 3, 2026. Computational preprint awaiting external review.
+
+**A collection of 18 volume tests excludes 200 previously surviving marked equilibrium assignments.** Each assignment specifies a seventeen-edge layout, a rooted tree of uphill corner edges, and the resting face. The starting ledger contained 84,938 assignments on 526 layouts. The count here excludes all assignments already removed by the concurrent normal-contact, paired-rim and four-layout proofs. The unrestricted minimum remains open. [Starting ledger](polygon-path-census.md) · [Normal contacts](normal-cone-contact-trees.md) · [Paired rim feet](paired-rim-feet.md)
+
+We began with a face tree that has a six-step arm and a two-step arm. An earlier theorem forces a line contact at the first five nonroot vertices of its long arm. On each corresponding physical edge with endpoints $x,y$, the perpendicular from the true volume centroid lands on the segment. Consequently $x$ and $y$ satisfy $x\cdot y\le\min(|x|^2,|y|^2)$ in centroid coordinates. There were 20,114 eligible assignments in 9,190 groups sharing a labeled physical corner tree, a resting polygon and the same five edges after the prior contact and paired-rim exclusions.
+
+We tested high-frequency groups. For each member, triangulate each facet away from the peak by a fan from its least-numbered corner in the rooted chart. Coning those boundary triangles to the peak partitions the solid. Pool all resulting corner triples within the group. Every member then has a volume decomposition using a subset of this menu. For each allowed triple $i,j,k$, give the tetrahedron from the peak $x_0$ its nonnegative volume fraction $m_{ijk}$, with zero allowed for unused triples. These fractions sum to one and obey
+
+$$\sum m_{ijk}(x_0+x_i+x_j+x_k)=0.$$
+
+The proof enforces these equations with each volume-weighted Gram matrix. The same model enforces the physical tree inequalities, the true resting-plane foot and its supporting inequalities. In the full tests it also imposes the ten downhill inequalities of the five forced edges simultaneously. These 18 certificates directly cover 200 marked assignments.
+
+**Matched control.** We removed all ten downhill inequalities and kept the groups, volume menus, and remaining assumptions fixed. All 18 controls again gave exact contradictions. Their wider scope allows any physical rooted chart with the same resting polygon whose fan uses a subset of the menu, regardless of the face-tree shape or the five contacts. This release counts the original 200 assignments. The five forced contacts showed no additional exclusions among these matched successful tests.
+
+The supplied standard-Python verifier rebuilds each labeling and menu inclusion and rechecks 381 integer matrices with the edge conditions and 381 without them. Its largest rounding charge was 0 against $10^{23}$. Extract the archive and run **python -B -S replay.py**. The files direct.json.gz and excluded.json.gz both record the 200 original matches. The controls are included so additional transfers can be independently tested. [Archive and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-five-feet-fan-controls.zip)
