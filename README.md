@@ -16,7 +16,7 @@ An explicit smooth solid of uniform density has the same width between parallel 
 
 ## Bounds on the Gömböcedron
 
-Our verified bounds on the minimum remain **17 through 278 edges**. At 17 edges, **76,544 assignments on 522 of the original 633 layouts** survive. In certain layouts the resting face forces three distant corners to form a triangular face. The latest proofs remove 4,964 assignments and one entire pairing of tree shapes. The proofs await external mathematical review. [Forced triangles and latest census](geometry/gomboc/forced-opposite-triangles.md) · [A 276-edge experiment with slightly varying density](geometry/gomboc/276-edge-affine-density.md)
+Our verified bounds on the minimum remain **17 through 278 edges**. At 17 edges, **74,694 assignments on 519 of the original 633 layouts** survive. Three more layouts are impossible. For a common ten-corner tree, removing three specified corners takes away more than one quarter of the solid’s volume. The computations await external mathematical review. [Latest proof and reconciled count](geometry/gomboc/peak-path-and-pentagon-census.md) · [Quarter-volume theorem](geometry/gomboc/two-arm-quarter-volume.md) · [Exact 278-edge construction](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-278-edge-certificate.zip)
 
 ## When moving one lattice point improves a square count
 
