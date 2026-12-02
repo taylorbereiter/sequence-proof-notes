@@ -4,7 +4,7 @@ Research directed by Taylor Bereiter, with proof development and exact computati
 
 **Every one of the 549 layouts at the published cutoff can be built from an eight-vertex convex core by attaching tetrahedra to two disjoint triangular faces.** Once the physical core and the desired face incidences are fixed, the allowed positions of the two new corners form exactly a Cartesian product of two relatively open polyhedral sets. Either position can be chosen independently of the other. Their volumes and first moments add to those of the core. [Cutoff and exact input solids](chain-chart-atlas.md) · [Standalone proof, exact coordinates and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-disjoint-ear-products.zip)
 
-For one **fixed physical core**, twelve still-open layouts are achieved by changing only the two new corners. Twelve is also the largest coverage of any one marked core *type* in this census. The common core gives a family on which to compare equilibrium conditions. Its uniform center of mass changes as the two corners move. The theorem supplies no new equilibrium exclusion.
+For one **fixed physical core**, twelve still-open layouts are achieved by changing only the two new corners. Twelve is also the largest coverage of any one marked core *type* in this census. The uniform center of mass changes with the two corners. On all thirteen displayed completions, one common edge can be ruled out as the pair of farthest corners under every invertible affine change.
 
 ## Independent attachments to a fixed core
 
@@ -83,3 +83,11 @@ $$
 These are the eight retained vertices of the layout-57 coordinate example. The archived rational tips give thirteen labeled completions on this core across the twelve listed layouts. For each recipient the checker steps a rational distance outward from a base interior point, edge midpoint or corner while preserving the specified equalities, or intersects the three prescribed planes for a fully determined apex. It then recomputes the exact convex hull of the ten resulting points and verifies every labeled facet.
 
 Extract the archive and run **python -B -S replay.py**. It regenerates every marked type and checks every recipient binding and coordinate example. **python -B -S replay.py --full** also reruns the published input atlas. It uses only the Python standard library. [Download the archive](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-disjoint-ear-products.zip)
+
+## A shared restriction on the two farthest corners
+
+Edge 5–7 occurs in all thirteen displayed completions of the layout-57 core. In each one, **some third corner is strictly farther from the uniform volume centroid than at least one of 5 and 7**, for every positive definite metric. Thus neither ordering of this edge can give the two farthest corners. This applies to these coordinates and their affine images. Other choices of the tip coordinates and the twelve layouts themselves remain open.
+
+Write $x_i$ for corner $i$ minus the centroid of its own solid. In ten completions, $x_5$ is a linear combination of $x_1,x_2,x_8$ whose coefficients have absolute values summing to less than 0.855. In the other three completions, on layouts 166 and 173, the corresponding sum for $x_7$ in the basis $x_0,x_3,x_8$ is less than 0.807. The triangle inequality shows that at least one vector of the indicated basis has strictly greater norm than the represented vector in every positive definite metric. The checker integrates each centroid from the physical boundary and verifies the coefficients with rational arithmetic.
+
+With the original archive downloaded, run `python -B -S check_shared_core_edge.py gomboc-disjoint-ear-products.zip`. [Standalone checker](check_shared_core_edge.py)
