@@ -1,0 +1,23 @@
+# When a shadow tree forces an edge between its leaves
+
+Research directed by Taylor Bereiter. Proof development, computation and exact replay by OpenAI Codex. December 3, 2026. Computational preprint awaiting external mathematical review.
+
+**In one of the possible ten-corner trees, two particular corners of a seventeen-edge Gömböcedron must share an edge.** Start at the unstable corner. One arm runs for two steps. The other runs for five steps to a fork, and the two children of the fork are both six steps from the unstable corner. The required edge joins these children. This conclusion removes 8,447 previously surviving choices of tree and resting face on 4,886 rooted trees, with examples on all 544 layouts in the starting inventory. [Starting atlas](shared-tetrahedra-atlas.md) · [Exact proof archive](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-physical-resting-face-atlas.zip)
+
+## Why the two leaves must meet
+
+Use the [physical shadow tree](shadow-pair.tex) and put the origin at the volume centroid. The depth of a corner is its edge distance to the root in this tree. Triangulate every physical face disjoint from the root and join each triangle to the root. The resulting tetrahedra fill the solid. Their centroids, averaged using their shares of the total volume, must give the origin.
+
+An exact matrix certificate shows that for this particular rooted tree it is impossible for all base triangles of such a decomposition to have sorted corner depths at most (4, 5, 6), coordinate by coordinate. The certificate permits every triangle within those depth ranges. Its weights express necessary upper bounds on the aggregate contribution of the deep corners to the centroid. The integer certificate `depth/23-caps.json.gz` and its reconstruction are in the archive.
+
+Now suppose the two leaves do not share a physical edge. There are just three vertices at depth five or greater, namely the fork and its two children. A face made entirely of these vertices would have to be a triangle and would contain the missing edge. Every face disjoint from the root therefore has a corner at depth four or less. In each such face, triangulate from one of these shallower corners. The other two vertices of each triangle are consecutive on the original face boundary, so at most one of them is a depth-six leaf. Every base triangle would satisfy (4, 5, 6), contradicting the certificate. This argument allows arbitrary dimensions and angles for the solid.
+
+## The resting face and physical volume
+
+The broader calculation uses the actual resting plane. Its perpendicular foot lies in the relative interior of its polygon and is expressible as a convex combination of its vertices. A separate convex combination of tetrahedron centroids expresses the solid's uniform center of mass. Using the same vertex vectors for both combinations constrains the allowable pairs of resting face and rooted tree. For the apex-depth tests, the topology of the physical facets determines which bounds on triangle depths can actually hold.
+
+One detail matters at a polygon corner. The direction from a corner to the resting foot is a positive combination of the two rim rays and strictly decreases squared distance to the volume centroid. If a chosen tree arrow points uphill along one ray, the other ray points downhill. A preliminary search assigned downhill signs to both ends of every rim edge omitted from the tree. A missing edge can still slope uphill, so we withdrew that preliminary count. The released models use the justified corner test and the separate two-interior-feet theorem for triangles. All released certificates were checked again with these rules. [Complementary shadow trees](shadow-pair.tex) · [Triangular resting faces](triangular-rest-two-return-walls.md)
+
+Starting from 266,837 assignments, the physical results exclude **69,310** and leave **197,527**. The disjoint contributions are 51,397 from the resting-face certificates, 15,292 more from the apex-depth certificates, and 2,621 more from applying the depth and resting-face constraints together.
+
+The verifier checks 253 certificate files and 5,757 positive definite integer matrices. Python and JavaScript independently reconstruct the marked case masks on all 544 layouts. One triangulation implementation removes polygon ears. The other splits each polygon along diagonals. The ZIP has SHA-256 `80917648ff0d97cf33db8e82f818ed64bcad6e3335436c89e5def9cd5925fe53`. Extract it and run `python -B -S replay.py --workers 4` with Node.js available. [Download the data and replay programs](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-physical-resting-face-atlas.zip)

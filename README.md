@@ -16,7 +16,7 @@ An explicit smooth solid of uniform density has the same width between parallel 
 
 ## Bounds on the Gömböcedron
 
-The project bounds remain **17 to 278 edges**. At 17 edges, **544 of 633 layouts** still have a candidate. The nearest-polar-face theorem, shared tetrahedral proofs, and the complete exclusion of layout 615 reduce the previously recorded 686,763 marked assignments to **266,837**. Each mark specifies a tree, an unstable corner and a resting face. A 278-edge solid satisfies the prize equilibrium conditions. The minimum remains open, and external mathematical review is pending. [Joint proofs and inventory](geometry/gomboc/shared-tetrahedra-atlas.md) · [Geometry papers, exact data and replay programs](geometry/gomboc/README.md)
+The verified minimum remains **between 17 and 278 edges**. At 17 edges, **540 of the original 633 layouts** still have a candidate, with **168,825** distinct assignments of a tree, unstable corner and resting face. The latest results exclude every realization of layouts 214, 231, 235 and 468. A 278-edge uniform solid qualifies. External mathematical review is pending. [Joint proofs and new inventory](geometry/gomboc/physical-and-polar-joint-census.md) · [Geometry papers and verification data](geometry/gomboc/README.md)
 
 ## When moving one lattice point improves a square count
 
