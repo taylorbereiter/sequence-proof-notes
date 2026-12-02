@@ -1,0 +1,11 @@
+# A corner holding three-quarters of the volume has an extreme distance rank
+
+Research directed by Taylor Bereiter, with proof development and exact computation by OpenAI Codex. December 2, 2026. Computational preprint awaiting external mathematical review.
+
+Let \(P\) be a homogeneous convex polyhedron with exactly one strictly unstable vertex. Choose a corner \(a\) having three edges, and let \(T\) be the tetrahedron formed by \(a\) and its three neighbors. If \(T\) occupies at least three-quarters of \(P\), then **\(a\) is strictly closer to the center of mass than all three neighbors, or strictly farther than all three**. The uniform center of mass of the full solid determines these distances. The volume of such a corner must also be strictly below four-fifths. [Four-fifths theorem and geometric proof](simple-corner-volume.md)
+
+To prove the rank restriction, assume the ordering of the four distances, with ties broken arbitrarily, places \(a\) second or third. Use the same two enclosing tetrahedra and the same nine real metric coordinates as in the four-fifths proof. Here \(|P|/|T|-1\le1/3\), so take \(E=1/3\) in the coordinates of every potential section marker and in the possible centroid displacements. The rank-two certificate verifies 176 inference steps, and the rank-three certificate verifies 2,494. Each arrives at the impossibility \(-\operatorname{tr} M\ge0\). This rules out both middle ranks. Any tie at the nearest or farthest distance would allow one of these middle positions as well. [Exact certificates and independent checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-simple-corner-rank-volume.zip)
+
+In the saved set of 553 seventeen-edge reference solids, the rank restriction detects 403 examples at the supplied coordinates. The four-fifths test detects 390, and 316 are common to both tests, giving 477 in their union. Recompute the distance ranking after a general affine change. The earlier affine-atlas certificates already exclude all 553 reference solids and their affine orbits. These counts measure how often the two geometric conditions detect a problem on the supplied shapes. [Reference orbits](affine-peak-atlas.md)
+
+After extracting the archive, run \(\texttt{python -B -S check_middle_corner_volume.py}\) to replay the two rank proofs and the comparison.
