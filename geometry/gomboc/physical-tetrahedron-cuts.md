@@ -4,7 +4,7 @@ Research directed by Taylor Bereiter. Proof development and exact computation by
 
 Consider the ten-corner branch of the seventeen-edge Gömböcedron search. Draw a tree in which the nine other corners each take a true uphill edge toward the unstable corner. Suppose this tree is a single path with arms of five and four edges at the unstable corner. **The tips of the arms and the next-to-last corner of the longer arm must form a triangular face. Joining that triangle to the unstable corner encloses more than 1/64 of the body's volume.**
 
-This conclusion applies however far the average of the corners is from the center of mass. An earlier theorem gave a stronger volume bound, at least 9/16, under an additional hypothesis that puts those two centers close together. [Earlier conditional theorem](centroid-separation.md)
+This is an independent, weaker certificate for a known part of this project's results. Our earlier ten-corner theorem proves the same face and a stronger volume bound of more than 1/5 at any edge count, even for uphill comparisons between nonadjacent corners. Another earlier result gives at least 9/16 under an additional hypothesis that puts the corner average close to the center of mass. The six-and-three-arm result below and the layout-specific exclusions use the tetrahedral calculations in this note. [Earlier unconditional theorem](forced-faces-of-three-uphill-trees.md) · [Conditional theorem](centroid-separation.md)
 
 ## Proof
 
