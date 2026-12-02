@@ -92,6 +92,8 @@ Write $x_i$ for corner $i$ minus the centroid of its own solid. In ten completio
 
 With the original archive downloaded, run `python -B -S check_shared_core_edge.py gomboc-disjoint-ear-products.zip`. [Standalone checker](check_shared_core_edge.py)
 
+Allowing a projective change of shape reverses the fixed-coordinate restriction. Explicit integer images of the layout-166 specimen put corners 5 and 7 first and second in either order, with a strictly uphill step to the farthest corner. Each image has a second unstable corner elsewhere. The general criterion characterizes exactly when this can be done on any labeled edge. [Ordered-edge theorem and exact examples](ordered-edge-facet.md)
+
 ## How many marked cores cover the search?
 
 A list of **128 marked core types** covers all 549 layouts. **At least 124** are necessary if each group is defined by one eight-corner core type and one marked pair of attachment triangles. For the lower bound, assign nonnegative rational weights to 172 layouts. The sum of the weights is $23789/192$, and none of the 609 possible groups contains more than one unit of weight. Any cover therefore needs at least 124 groups. The checker verifies these inequalities and the union of the 128 groups in the explicit list. This measures the number of groups. The number of equilibrium proofs and their computational cost depend on whether an argument can cover varying shapes within or across those groups.
