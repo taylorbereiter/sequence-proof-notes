@@ -2,7 +2,7 @@
 
 Research directed by Taylor Bereiter, with proof development and computational verification by OpenAI Codex. December 2, 2026. External mathematical review is pending.
 
-The common-centroid proof from layout 519 also excludes four specified assignments on seventeen-edge layout 201. The assignments fix a tree of uphill corner steps, an unstable corner and a resting face. Each exclusion covers every shape with the specified incidences and assignment. Layout 201 remains open. [Complete layout-519 proof and definitions](layout-519-complete.md)
+The common-centroid proof from layout 519 also excludes four specified assignments on seventeen-edge layout 201. The assignments fix a tree of uphill corner steps, an unstable corner and a resting face. Each exclusion covers every shape with the specified incidences and assignment. The subsequent complete proof covers all assignments on layout 201. [Complete layout-201 proof](layout-201-complete.md) · [Layout-519 proof and definitions](layout-519-complete.md)
 
 | Tree mask | Unstable corner | Resting face | Positive matrix blocks | Error charge, denominator ten billion |
 |---:|---:|---:|---:|---:|
