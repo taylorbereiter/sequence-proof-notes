@@ -22,6 +22,14 @@ Two previous centroid certificates for individual rooted shapes and facet triang
 
 At $C$, the only remaining atlas trees have codes **95537 and 124209**. In both, the paths $9\to0\to8\to2\to6\to4\to3\to1$ and $7\to1$ point uphill. The remaining corner 5 must step to 4 in the first tree, or to 6 in the second. These are necessary configurations for the specified eight-corner core. Other physical realizations of this seventeen-edge layout remain open.
 
+### Why the tetrahedron-volume tests cannot close the remaining sector
+
+Throughout the entire midpoint sector at $C$, for every placement of the other moving corner, **every inscribed tetrahedron holds less than 71% of the solid, and each simple-corner tetrahedron holds less than 45%**. This applies also after every invertible affine transformation. Thus the published thresholds of ten elevenths and three quarters cannot rule out any of the remaining parameter values.
+
+Indeed each signed corner-quadruple determinant is affine separately in the ratio $t$ and the opposite tip coordinates $q$, since each tip affects just one row. The total volume has the same interpolation property by the fixed positively oriented tetrahedral partition and is positive even at the tested endpoints. Both signs of every determinant divided by total volume are therefore bounded above by their largest endpoint ratio, using the nonnegative product interpolation weights multiplied by the endpoint volumes. The largest inscribed tetrahedron can be chosen among vertex quadruples, by maximizing the absolute determinant over each argument in turn. The checker measures all 210 quadruples at the eight endpoints of the interval-times-tetrahedron sector. The largest ratio is $24932535369525/35554289979337$ for a tetrahedron and $15977967767325/35554289979337$ for a simple-corner tetrahedron. These are endpoint suprema for the sector closure.
+
+Place the supplemental checker in the extracted seven-eighths archive and run `python -B -S check_remaining_sector_volumes.py gomboc-chain19-geometry.zip`. [Supplemental checker](check_remaining_sector_volumes.py) · [General tetrahedron threshold](one-eleventh-outside.md) · [Simple-corner threshold](simple-corner-three-quarters.md)
+
 Extract the archive and run the following command to verify every dependency and the two-tip calculation using the Python standard library.
 
 ~~~console
