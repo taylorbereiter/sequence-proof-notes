@@ -16,7 +16,7 @@ An explicit smooth solid of uniform density has the same width between parallel 
 
 ## Bounds on the Gömböcedron
 
-Our verified bounds on the minimum remain **17 through 278 edges**. At 17 edges, **74,526 assignments on 516 of the original 633 layouts** survive. Any qualifying solid must extend more than 2.32 times as far from its center of mass on one side as on the other in some direction. All 549 reference solids are excluded, including their affine deformations and a neighborhood of other shapes preserving each face layout. The computations await external mathematical review. [Latest proofs and reconciled count](geometry/gomboc/hexagon-width-and-benchmark-census.md) · [Exact 278-edge construction](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-278-edge-certificate.zip)
+Our verified bounds on the minimum remain **17 through 278 edges**. At 17 edges, **74,237 assignments on 515 of the original 633 layouts** survive. Standing on its stable face, a qualifying seventeen-edge solid must have its center of mass below 32.52% of its height. At least one interior angle where a side meets the base must exceed 116.75°. The computations await external mathematical review. [Latest proofs and reconciled count](geometry/gomboc/upright-height-and-corner-domains.md) · [Exact 278-edge construction](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-278-edge-certificate.zip)
 
 ## When moving one lattice point improves a square count
 
