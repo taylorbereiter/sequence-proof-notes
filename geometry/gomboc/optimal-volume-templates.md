@@ -11,6 +11,8 @@ Among the 555 layouts still eligible in our seventeen-edge Gömböcedron census 
 
 **December 2 census update.** Complete exclusions of layouts [429](layout-429-complete.md) and [605](layout-605-complete.md) leave 553 layouts. Both deleted layouts belonged to the seven-tetrahedron group, leaving 467 layouts in that group and 86 in the eight-tetrahedron group. Eighteen templates still suffice and are necessary. The eighteen witnesses still cover the subset, and neither deleted layout has positive weight in the rational lower-bound certificate below. The archived 555-layout computation records the original census.
 
+The subsequent exclusions of layouts 553 and 555 leave 551 layouts. Three eight-cell templates now suffice, and the new exact minimum is fourteen seven-cell templates plus three eight-cell templates. [551-layout proof and thirteen covering triples](551-volume-portfolio.md)
+
 ## Why the enumeration covers all minimum partitions
 
 Consider a face-to-face tetrahedralization of a full-dimensional convex polyhedron using only its original vertices and nonflat tetrahedra. The boundary is a triangulated sphere with \(3V-6\) edges and \(2V-4\) triangles, where \(V\) is the number of vertices. If \(I\) edges run through the interior, counting face incidences and applying Euler's formula for the solid ball gives \(t=V-3+I\) tetrahedra and \(t-1+I\) internal triangular faces. For ten vertices, seven and eight tetrahedra correspond to zero and one interior edge.
