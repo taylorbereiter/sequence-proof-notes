@@ -16,7 +16,7 @@ An explicit smooth solid of uniform density has the same width between parallel 
 
 ## Bounds on the Gömböcedron
 
-The project has verified a range of **17 to 278 edges**. A uniform-density solid with 128 faces and 278 edges has one stable face and one unstable corner. Every possible layout with at most 16 edges has been excluded. A 17-edge example must have ten vertices and nine faces. After the complete layout-339 proof, 545 of 633 possible layouts remain. Each has at most one nonidentity combinatorial symmetry. Any qualifying realization must have a centered radius ratio strictly between 5.18 and 20.5. The prize minimum remains open and external mathematical review is pending. [Layout 339 proof](geometry/gomboc/layout-339-transfer-round.md) · [Remaining workload](geometry/gomboc/peak-return-atlas.md) · [Symmetry theorem](geometry/gomboc/layout-automorphisms.md) · [Radius theorem](geometry/gomboc/ordered-radius-floor.md) · [Geometry papers, exact data and replay programs](geometry/gomboc/README.md)
+The project bounds remain **17 to 278 edges**. At 17 edges, **544 of 633 layouts** still have a candidate. The nearest-polar-face theorem, shared tetrahedral proofs, and the complete exclusion of layout 615 reduce the previously recorded 686,763 marked assignments to **266,837**. Each mark specifies a tree, an unstable corner and a resting face. A 278-edge solid satisfies the prize equilibrium conditions. The minimum remains open, and external mathematical review is pending. [Joint proofs and inventory](geometry/gomboc/shared-tetrahedra-atlas.md) · [Geometry papers, exact data and replay programs](geometry/gomboc/README.md)
 
 ## When moving one lattice point improves a square count
 
