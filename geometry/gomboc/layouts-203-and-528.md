@@ -1,0 +1,23 @@
+# Seventeen-edge layouts 203 and 528 and shared four-diagonal refinements
+
+Research directed by Taylor Bereiter. Mathematical development and internal verification by OpenAI Codex. December 4, 2026. External mathematical review is pending.
+
+Of the 54,780 candidate assignments in the preceding unrestricted census, **1,331 are impossible**, across 267 layouts. The census now has **53,449 assignments on 504 of the original 633 layouts**. The newly exhausted layout IDs are **203, 528**. No parallelism or special metric shape is assumed. The unrestricted minimum remains between 17 and 278 edges. [Preceding census](https://github.com/taylorbereiter/sequence-proof-notes/blob/main/geometry/gomboc/layouts-165-and-362.md)
+
+A layout records which vertices, edges and faces meet. A marked assignment also chooses the edges of a tree pointing toward the proposed sole unstable corner, its root, and the proposed sole resting face. Eliminating a layout means that every assignment on it has been excluded under the uniform-density, convex, nondegenerate equilibrium hypotheses.
+
+## Selecting and sharing the geometric tests
+
+We ranked the 506 remaining layouts by number of assignments, then by atlas ID. Layout 528 began with 38 assignments and layout 203 with 44. Layout 528 now retains 0, and layout 203 retains 0. First we added diagonals inside existing faces. The refined surface allows neighboring pieces to lie in the same plane. Other genuine polyhedra can fit that same surface by merging different pieces. We enumerated the legal mergers before solving any metric equations. Selecting two diagonals and then a third gave 42 rooted surfaces. We also tried every fourth diagonal in each selected surface and greedily chose 10 distinct parent jobs for their coverage outside the initial batch.
+
+The metric model uses the actual volume centroid. A nonnegative tetrahedral volume times the vertex Gram matrix is positive semidefinite. The common supporting-plane signs, centroid identities, necessary uphill inequalities and, when available, the restrictions from deleting a simple corner all hold in each admitted physical realization. For each certificate the checker reconstructs these constraints, verifies the integer residual and tests the matrices in forward and reverse pivot order. The fourth diagonal adds further possible mergers while keeping the specified uphill tree among the physical edges. [Underlying geometric model and signed-volume proof](https://github.com/taylorbereiter/sequence-proof-notes/blob/main/geometry/gomboc/layouts-165-and-362.md)
+
+There are 52 certificates, and 52 proposed refined surfaces have certificates on the full selected surface, including 10 with four diagonals. The first batch excludes 955 marks. The additional jobs account for 376 further marks after overlap. All candidate counts use set unions. Rebuilding the inputs gives 7,384 positive matrices in each pivot order and maximum integer residual 4,221,985,746 against denominator 10,000,000,000.
+
+One four-diagonal surface required an additional use of the corner-deletion identities. A vertex of degree three even on the refined surface keeps all three incident edges in any legal merger. For each such vertex, apply the centroid relation for the solid obtained by removing its corner tetrahedron. Each deletion has its own four nonnegative auxiliary weights, and all use the same Gram and original volume variables. The tetrahedra for separate deletions can overlap because each identity concerns a different retained solid. The checker appends the 55 Gram equalities and ten centroid equalities for each additional deletion, then verifies the relabeling back to the selected surface.
+
+## Reproduction
+
+Extract the archive and run `python -I -B -S choose.py`, `python -I -B -S route.py`, `python -I -B -S extra.py`, `python -I -B -S check_layout.py` and `python -I -B -S graph_check.py`. The last program independently enumerates graph isomorphisms, removed diagonals, trees and roots and must recover exactly the same exclusions. The archive contains both ledgers and the sorted lists of removed and surviving assignments in compact form. The input compressed ledger SHA-256 is `1ce2965c3f7ad550a35b52e775449d5072f7ba16a9c4aab79254da295ddf7924`. The SHA-256 of the uncompressed sorted surviving four-tuples is `ad72c6362e5b421270a642bcaab0603db75856c4b3799699a46a287200d6a262`. [Download the exact certificates and updated ledger](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-four-diagonals-203-528.zip)
+
+The proof archive has 17,174,823 bytes. SHA-256 is `7696c91192cff8e1f56d3b53ab033b486900502c91abc9251a3eaad8f216ea85`.
