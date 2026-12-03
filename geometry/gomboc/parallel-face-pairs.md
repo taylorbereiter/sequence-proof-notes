@@ -8,6 +8,8 @@ For construction, a 17-edge target cannot be produced from a parallelepiped by c
 
 ## The elementary two-pair bound
 
+A subsequent test of the common direction of the four paired faces narrows the 2,044 assignments to 372 on 137 layouts. [Common direction theorem and reproducible list](parallel-pair-common-axis.md)
+
 Write the facet inequalities about the volume centroid as $q_i\cdot x\le1$ and scale to $\|q_0\|=1$. Parallel facets have opposite outward normals, so write $q_a=-s q_b$. The distance to face $b$ divided by that to face $a$ is $s$. Centroid asymmetry gives $1/3\le s\le3$. The resting face has already been excluded from every possible pair. Two siblings in the polar ascent tree have positive dot products with their common parent, so they cannot be antipodal. [Resting-face exclusion](https://github.com/taylorbereiter/sequence-proof-notes/blob/main/geometry/gomboc/no-parallel-resting-face.md)
 
 Along a path from an ancestor to a descendant, the child-to-parent radius ratio on each edge is at most the cosine of the turn. Between antipodal endpoints the turns total at least $\pi$. Concavity of log cosine bounds the radius ratio by $\cos^d(\pi/d)$ on a path of $d$ steps when such a path is possible. Four steps or fewer contradict $s\le3$. Five steps force $s>72/25$, and six force $s\ge64/27$.
