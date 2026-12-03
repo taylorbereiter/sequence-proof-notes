@@ -4,6 +4,8 @@ Our verified bounds on the minimum remain **17 through 278 edges**. At 17 edges,
 
 A 276-edge candidate balances as desired with a small density gradient. A proposed perspective deformation of that shape at uniform density retains at least 59 unstable corners throughout the full prescribed motion. Allowing four times the displacement in either direction retains at least 33. [Continuous deformation and exact checker](projective-prescription-at-276.md)
 
+A separate deformation of Reshetov’s 36-edge solid reduces the smaller unstable-corner clearance by a factor between 1,843 and 1,844. It gains a second stable resting face and ends with two stable faces, two saddle edges and two unstable corners at uniform density. [Exact 36-edge comparison](36-edge-inversive-tradeoff.md)
+
 A 17-edge candidate standing on its stable face must share more than **81.30% of its volume** with a cone of the same height and volume. The bound exceeds **89.29%** for one of the four possible face trees. The cone may extend outside the candidate. [Equal-volume cone theorem and checker](cone-overlap-and-asymmetry.md)
 
 A nine-faced prize solid resting on a quadrilateral needs exactly two neighboring walls with a direct uphill comparison to the resting wall in the polar. A triangular resting face must be obtuse. If the resting face is a pentagon and just one neighbor has that direct comparison, neither endpoint of the shared edge can be the unstable corner. These conclusions hold at every edge count for nine-faced prize bodies. [Pentagonal resting faces](pentagonal-rest-endpoints.md) · [Quadrilateral theorem](nine-face-quadrilateral-returns.md) · [Edge-distance bound](quadrilateral-rest-edge-distance.md) · [Triangle proof](triangular-rest-two-return-walls.md)
