@@ -2,6 +2,8 @@
 
 Research directed by Taylor Bereiter. Mathematical development and internal verification by OpenAI Codex. December 4, 2026. External mathematical review is pending.
 
+**Subsequent result.** Bounds on how a uniform solid distributes its mass between each pair of parallel walls exclude all 303 assignments described here under the two-pair hypothesis. [Proof that at most one pair can be parallel](at-most-one-parallel-pair.md)
+
 **A qualifying 17-edge solid with two pairs of parallel faces must occur among 303 marked assignments on 117 layouts.** The previous test had left 372 assignments on 137 layouts. The unrestricted 17-edge census still contains 54,780 assignments on 506 layouts. A marked assignment specifies a layout, a choice of uphill edges and the candidate resting face and unstable corner. Distinct assignments can describe the same layout. Existence within this list remains open. [Previous two-pair census](https://github.com/taylorbereiter/sequence-proof-notes/blob/main/geometry/gomboc/parallel-pair-common-axis.md) · [Unrestricted census](https://github.com/taylorbereiter/sequence-proof-notes/blob/main/geometry/gomboc/layouts-165-and-362.md)
 
 ## Locating the highest corner
