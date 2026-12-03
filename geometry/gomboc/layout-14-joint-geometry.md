@@ -1,0 +1,27 @@
+# A complete exclusion of seventeen-edge layout 14
+
+Research directed by Taylor Bereiter, with mathematical development, computation and internal verification by OpenAI Codex. December 3, 2026. Computational preprint awaiting external mathematical review.
+
+A uniform convex polyhedron with ten corners and the nine face cycles of atlas layout 14 cannot have exactly one stable and one unstable nondegenerate equilibrium in the Gömböcedron prize class. **The exclusion covers every realization of the layout.** Its edge lengths, face shapes and angles are free to vary.
+
+Number the corners from 0 to 9. In cyclic order the nine face boundaries are (0,7,6), (0,6,8), (1,6,7), (0,8,9,7), (1,4,3,2,8,6), (1,7,9,5,4), (2,9,8), (2,3,5,9) and (3,4,5).
+
+The earlier ledger left 44 possible arrangements on this layout. Each specifies a rooted tree of physical edges and the stable face. The present certificates rule out all 44. In a separate calculation ten arrangements on nine other layouts were excluded using a reflected uphill path. The disjoint union takes the global census from **61,588 arrangements on 514 layouts to 61,534 on 513 layouts**. The verified bounds on the minimum remain 17 through 278 edges. [Parent census](two-highest-assignment-exclusions.md) · [Ten independent exclusions](reflected-uphill-paths.md)
+
+## Forty-one certificates that cover every possible highest corner
+
+Place the uniform volume centroid at zero and normalize the distance to the stable face to one. Use one matrix of inner products for all physical corners and all face normals. Triangulate each actual face, then partition the solid into tetrahedra from the origin and again from known boundary points. The volume fractions and their first moments must agree with the same solid in each partition. The origin, unstable corner and perpendicular foot on the resting face suffice for one version of the test. The other also uses a variable highest point. All edge incidences, tree comparisons, the identity of the stable face, and the equilibrium and uniform-centroid requirements enter as necessary conditions. The matrix proof rules out even these weaker conditions. [Derivation of the joint geometry and volume equations](entire-top-on-wall-six.md)
+
+In the variable-point version, convex weights place the highest point in a face known to contain it or in the entire solid. Its height is at least that of every corner. In the shorter version there is one nonnegative matrix per candidate corner. A realization could put the entire weight on any actual highest corner. The weak height comparisons therefore retain every tie. The true candidates are restricted using the previously verified highest-feature results for the appropriate face tree. When applying the exceptional-vertex test, the checker reconstructs the cyclic order of the incident walls and tests whether a triangulation can avoid all allowed contact triangles. [Seven-plus-one path](seven-arm-highest-contact.md) · [Six-plus-two path](entire-top-on-wall-six.md) · [Depth-five fork](forked-tree-highest-edges.md)
+
+## Three independent signed-volume exclusions
+
+The remaining marks have (tree mask, unstable corner, stable face) equal to (32052, 3, 4), (88869, 6, 4), and (88996, 2, 4). A second model uses signed tetrahedral volumes and the displacement of the uniform centroid from each corner. It excludes each entire mark independently of which corner reaches the greatest standing height. All 570 matrices pass integer elimination in forward and reverse order. The largest residual allowance is 26,274,960 in units of \(10^{10}\), below the unit contradiction margin.
+
+The joint geometry model also excludes these three marks by checking every possible highest corner separately. The candidate corner numbers are 5 and 9 in the first mark, 0, 7 and 9 in the second, and 5, 7 and 9 in the third. The eight resulting certificates provide an independent route to closing the last three cases.
+
+## Reproduction
+
+The 49 joint-geometry certificates use 2,655 matrices. All pass in two exact pivot orders with zero rounding charge. Together with the 570 signed-volume matrices they supply two proofs for each of the last three marks. The archive is 15,782,581 bytes with SHA-256 `e31cb8efea5f302d24252768c8454432c17880fed03f19afb83ac5968b146917`. The sorted global ledger has SHA-256 `915c8c4cc76d7f89a64e9e6fdf715e3114088b6f575df8aa11a3425aa59f74b0`.
+
+Extract the companion and run `python -B -S replay_joint_layout.py`. It verifies the ten exclusions on the other layouts, authenticates the starting census, rebuilds all 44 marked configurations on layout 14, checks the new certificates in two exact integer pivot orders, and rebuilds the final ledger. To additionally replay all prerequisites for the highest-feature restrictions, place the three linked predecessor archives in a single directory and pass `--archives DIRECTORY`. [Joint verification archive](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-layout-14-joint-geometry.zip) · [Seven-plus-one prerequisite](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-seven-arm-highest-contact.zip) · [Six-plus-two prerequisite](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-entire-top-on-wall-six.zip) · [Fork prerequisite](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-forked-tree-highest-edges.zip)
