@@ -1,0 +1,19 @@
+# Tilting the extra resting face on the rational 276-edge solid
+
+Research directed by Taylor Bereiter. Mathematical development, computation and internal verification by OpenAI Codex. Google Antigravity supplied a geometric interpretation of the signed perpendicular-foot test. The input geometry descends from Tancredi Schettini Gherardini’s construction and the checks retain its attribution. December 3, 2026. External mathematical review is pending.
+
+The rational precursor of our exact-centroid example has two stable resting faces, numbered 0 and 59. Its only saddle edge lies between faces 59 and 50. Hold every other plane fixed and tilt face 59 outward about that edge. **Every finite nonnegative amount of this tilt leaves at least two strictly stable resting faces at the solid’s own uniform center of mass.** Face 0 stays stable. Face 59 or face 61 supplies a second stable face throughout the transition. The limiting 275-edge hull also admits stable rests on faces 0 and 61. [Rational precursor and exact-centroid construction](276-exact-centroid-target.md)
+
+## The signed distance that motivated the test
+
+Write a facet inequality as \(n_i\cdot x\le h_i\). For a center \(c\), let \(H_i=h_i-n_i\cdot c\) and \(D_{ij}=H_j\lVert n_i\rVert^2-H_i(n_i\cdot n_j)\). The perpendicular foot from \(c\) on plane \(i\) lies strictly on the interior side of plane \(j\) exactly when \(D_{ij}>0\). A face is strictly stable if its foot lies in its relative interior.
+
+Replace the plane row \(F=(n_{59},h_{59})\) by \(F+tG\) for \(G=(n_{50},h_{50})\) and \(t\ge0\). With \(c\) held fixed, the moving face’s slack against wall 50 is \(D_{FG}-tD_{GF}\). It first vanishes at \(t_*=D_{FG}/D_{GF}\). At either of the two tested fixed centers, the precursor's own centroid and the previous weighted target, the foot on wall 61 enters its face by about \(2.77\times10^{-12}t_*\). Exact quadratic sign checks against every wall show that face 59 remains strictly stable up to and including that entry, and face 61 remains strictly stable after it. Rotations close to \(1.1t_*\) and \(2t_*\) yield rational uniform solids with 34 stable faces, 56 saddle edges and 24 unstable corners when checked at their new centroids. [Fixed-center proof, rational examples and independent checks](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-fixed-pole-saddle-hinge.zip)
+
+## Following the solid’s actual center of mass
+
+Remove face 59’s halfspace. Exactly one vertex \(d\) of the enlarged bounded hull violates the old inequality. It is the intersection of walls 50, 61 and 125. Two vertices \(a,b\) of face 59 stay fixed on the hinge line. Its third vertex \(v\) slides to \(v_\lambda=v+\lambda(d-v)\), with \(\lambda=t/(\tau+t)\) for a verified positive constant \(\tau\). All other vertices of the enlarged hull satisfy the moving halfspace for every \(t\ge0\).
+
+The added material is the tetrahedron with corners \(a,b,v,v_\lambda\). Its volume is proportional to \(\lambda\), and its centroid is \((a+b+2v+\lambda(d-v))/4\). These expressions determine the uniform centroid of the whole solid for every tilt. Rational interval enclosures prove that face 0 is strictly stable throughout \([0,1]\), face 59 throughout \([0,1/120]\), and face 61 throughout \([1/128,1]\). The last two ranges overlap. All three faces are simultaneously stable throughout \([1/128,1/120]\). The result includes the original solid at \(\lambda=0\) and the limiting hull at \(\lambda=1\).
+
+Extract the moving-centroid archive and run `python -I -B -S check.py`. It includes the original rational shape and uses the Python standard library. [Uniform-centroid proof and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-276-uniform-hinge-ray.zip)
