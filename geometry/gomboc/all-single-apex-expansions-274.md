@@ -1,0 +1,41 @@
+# Complete one-point expansion obstruction for a 274-edge core
+
+Research directed by Taylor Bereiter. Mathematical development and internal verification by OpenAI Codex, December 3, 2026. The rational core descends from Tancredi Schettini Gherardini's construction. The archive retains the source attribution and license. External mathematical review is pending.
+
+**Theorem.** Let Q be the specified uniform convex polyhedron with 274 edges, with plane-data SHA-256 `530e8f98614447a62758972a5304f941bd9409fd783c44d6e084279ca8628e34`. For **every point** V in three-dimensional space, the uniformly filled convex hull of Q and V either has at least 278 edges, has at least two nondegenerate stable resting faces, or has at least two nondegenerate unstable corners. This includes points on any number of the original supporting planes. The original core has 46 stable and 58 unstable equilibria. Other 274-edge polyhedra can behave differently.
+
+### A finite search region with a proof for the exterior
+
+The origin is interior to Q and all its vertices have norm strictly below 2. For an exterior apex V, triangulate the enlarged hull into tetrahedra from V to its retained base faces. The uniform centroid therefore has the form G=(V+3z)/4 for some z in Q. Write L for the norm of V and suppose L≥14. For every old point u, the vectors V−z and V−u have positive dot product, since the distance from V to u exceeds 12 and the distance between u and z is below 4. This gives a strict unstable equilibrium at V.
+
+Choose an old vertex w farthest from G among all points of Q. Comparison with the origin gives w·G≤|w|²/2. Against every distinct old vertex u, (w−G)·(w−u)≥|w−u|²/2>0. It remains to compare w with the new apex. In the direction e=V/L we have e·G>(L−6)/4 and e·w<2. Hence
+
+$$ (G-w)\cdot(V-w) > L\big((L-6)/4-2\big)+|w|^2/2 \ge 0. $$
+
+Thus w also gives a nondegenerate unstable equilibrium. The remaining cube [−14,14]³ contains every location still needing a test.
+
+### Uniform centroid while visibility changes
+
+Number the old wall planes as nᵢ·x=bᵢ, with bᵢ positive. Normalize the old mass to 1. Write pᵢ for the area centroid of the polygon and let hᵢ(V) be the positive part of its signed pyramid volume relative to the core. The coefficient of the signed volume is computed by exact triangulation of that polygon. The pyramids from the visible faces have disjoint interiors and give all the added material. If H is the sum of their masses, the new centroid satisfies
+
+$$4(1+H)G=4g_0+\sum_i h_i(V)(3p_i+V).$$
+
+For a closed coordinate box with midpoint X, subtract the identity at X and use G(X) as a reference. The difference, after multiplication by 4(1+H(V)), is the sum of (hᵢ(V)−hᵢ(X))(3pᵢ+X−4G(X)) and H(V)(V−X). Faces definitely visible contribute their exact linear slopes. Other positive-part changes use enclosure of their possible heights. The Rust checker evaluates these bounds by outward-rounded integer arithmetic, with checked overflow. It also tests the true orthogonal feet and strict radial support inequalities. An old corner whose adjacent directions and direction toward V all satisfy its strictly supporting radial plane remains an unstable corner. A farthest old vertex can also serve when its identity changes inside a box.
+
+For an edge between a strictly visible and a strictly negative old wall, the new triangular face is distinct and its two endpoints survive. A plane supporting Q along exactly this edge can be formed by a positive combination of the two supporting inequalities that is tight at V. Distinct crossing edges therefore produce distinct faces. Each strictly retained wall is still a face. An old corner survives if all its incident walls are retained. Euler's formula applied to these guaranteed features supplies a lower edge count. Two strict stable feet or two strict unstable vertices also suffice to close a box.
+
+### Exhaustion of contacts at wall crossings
+
+The bisection checker visits 463,193 boxes. At total bisection depth 36 it passes the remaining 95,513 boxes to an exact plane arrangement calculation. For each box, evaluate the original integer plane sign at the midpoint plus or minus the exact maximum variation. This produces lower and upper masks for the set of strictly visible walls. Removing redundant mask intervals leaves 57. Split the cube by every original supporting plane using exact homogeneous vertices. Keep every full-dimensional sign cell still consistent with at least one interval. If V lies on one or more planes, move it an arbitrarily small distance toward the interior origin. Every zero sign becomes negative and every strict sign persists, so the actual strictly visible set belongs to a retained full-dimensional cell. Its closure contains the original V.
+
+There are 3,095 relevant sign cells. In a cell with strictly visible set S, compute a lower edge bound using all retained original facets, unmerged horizon triangles and their endpoints, and old corners with three independent retained support planes. To cover all boundary mergers, evaluate the possible merged walls at every vertex of the cell. The active walls at an arbitrary point are a subset of those at some vertex of its minimal face. All these edge-count tests are applied to positions whose actual strictly visible set is S. The centroid and contact enclosures extend continuously to the closed cell.
+
+On each such cell, H is affine. The numerator of the centroid formula is quadratic. Write the apex as a convex combination of cell vertices. The quadratic Bernstein controls of the first moment divided by the corresponding positive, degree-elevated controls of the mass enclose the actual centroid in their convex hull. This permits whole-cell tests of stable faces and unstable corners. Prior pinned certificates apply to the empty and single-visible-face cases, adjacent triangles, and specified complete vertex stars. Eleven cells remain. Divide their polyhedra into 49 tetrahedra and certify the polynomial face and corner signs by exact Bernstein interpolation and subdivision. A moving triangular face may merge with its retained neighbor on the boundary; the checker counts distinct supporting faces using the label of that retained neighbor. Two disjoint labels cannot describe the same support plane. For a fixed face a strictly interior foot in the old polygon stays interior in any enlarged supporting polygon.
+
+All eleven final cells close. Three independent controls reconstruct the actual hull and integrate its material directly. A remote tip gives 209 edges, seven stable positions and three unstable positions. A rational interior apex in the difficult cell with visible walls 19, 50 and 125 gives 277 edges, 33 stable positions and 32 unstable positions. Moving the apex onto wall 50 gives 276 edges with the same equilibrium counts. The proof covers the full continuum of single-point expansions on this core. Smaller constructions based on different old vertices or on moving multiple new points remain possible. The overall minimum is still between 17 and 278 edges.
+
+### Reproduction
+
+A separate experiment moves two tips at once on this core. One replaces an old four-triangle corner and the other lies beyond face 125. An exact 277-edge example has one unstable corner and two resting faces. Its remaining extra rest lies on the triangle over the old edge between faces 50 and 125. [Two-apex control and checker](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-two-apex-277-control.zip)
+
+Extract the archive, then run `python -B -S whole-apex-space/replay.py`. Python 3.10 or later and the Rust compiler are required. The checker uses Python's standard library and Rust's standard library, and enables overflow checks on the optimized build. It regenerates all the geometry, dyadic bounds, sign cells and final positivity certificates. The default run also extracts and replays the three prerequisite certificates. [Complete source, core and certificates](https://github.com/taylorbereiter/sequence-proof-notes/releases/download/v2026.12.01.2/gomboc-all-single-apex-expansions-274.zip) · [Prize problem as stated by Domokos and coauthors](https://arxiv.org/abs/1810.05382)
